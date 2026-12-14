@@ -327,7 +327,7 @@ function draw(){{const st0=stage();$("ph").style.setProperty("--fy",st0<3?(st0==
 function setMouth(n,f){if(n===mouth&&!f)return;mouth=n;const m=$("mouth");if(!m)return;if(n){m.src=IM(n);m.style.display=""}else m.style.display="none"}
 // 무대 배경별 연근이 발 위치(이미지 높이 비율)·크기
 const STG_POS={busk:[.70,1],small:[.70,1],fest:[.76,1],hall:[.67,1],dome:[.75,1]};
-function setBg(){const b=YG.BGS.find(b=>b.id===S.bg)||YG.BGS[0],im=$("bgimg");im.onload=()=>{try{fit()}catch(e){}};im.src=IM("bg_"+b.id);if(b.id==="studio")studioWall(im)}
+function setBg(){if(/^tb_\d+$/.test(S.bg||"")){const im=$("bgimg");im.onload=()=>{try{fit()}catch(e){}};im.src=IM(S.bg+"_s");return}const b=YG.BGS.find(b=>b.id===S.bg)||YG.BGS[0],im=$("bgimg");im.onload=()=>{try{fit()}catch(e){}};im.src=IM("bg_"+b.id);if(b.id==="studio")studioWall(im)}
 // 작업실 벽: 받은 기타를 벽에 걸어 둠
 const WALLG=["acoustic","chojang","wguitar","chunjang"];
 function studioWall(im){const own=YG.owned(S),L=WALLG.filter(g=>own.includes(g));if(!L.length)return;
@@ -492,7 +492,7 @@ function render(){setTimeout(()=>{if(curSheet)fit()},0);const b=$("shBody");
 let rc=0;function el_confirm(){rc++;if(rc<2){msg("한 번 더 누르면 초기화돼요",1600);setTimeout(()=>rc=0,1800);return false}rc=0;return true}
 tap($("nShow"),()=>{if(S.hint){S.hint="";YG.save(S)}$("nShow").classList.remove("pulse");openSheet("show")});
 tap($("nItems"),()=>{const nw=(S.lastNew||[]).find(id=>YG.SLOT[id]);openSheet("items",nw?YG.SLOT[nw]:"set")});tap($("nBgs"),()=>openSheet("bgs"));tap($("grow"),()=>openSheet("show"));tap($("dev"),()=>openSheet("dev"));tap($("alb"),()=>openSheet("album"));
-tap($("goGame"),()=>{clearTimeout(ptT);$("goGame").classList.remove("pulse");if(pointAt===$("goGame")){pointAt=null;placePoint()}bgmOff();setTimeout(()=>{location.href="game.html"},320)});
+tap($("goGame"),()=>{clearTimeout(ptT);$("goGame").classList.remove("pulse");if(pointAt===$("goGame")){pointAt=null;placePoint()}bgmOff();YG.leave("game.html")});
 // 👇 안내 손가락
 let pointAt=null;function placePoint(){document.querySelectorAll(".guideOn").forEach(e=>{if(e!==pointAt||curSheet)e.classList.remove("guideOn")});if(pointAt&&pointAt!==$("yg")&&!curSheet)pointAt.classList.add("guideOn");const p=$("point");if(!pointAt||curSheet){p.style.display="none";return}const r=pointAt.getBoundingClientRect(),pr=$("ph").getBoundingClientRect();p.style.display="block";if(pointAt===$("yg")){p.innerHTML='<img src="i_arrow.webp">';p.className="";p.style.left=(r.left-pr.left+r.width/2-17)+"px";p.style.top=(r.bottom-pr.top-r.height*.5-50)+"px";return}if(pointAt.closest("#side")){p.innerHTML='<img src="i_arrow.webp">';p.className="rt";p.style.left=(r.left-pr.left-46)+"px";p.style.top=(r.top-pr.top+r.height/2-19)+"px"}else{p.innerHTML='<img src="i_arrow.webp">';p.className="";p.style.left=(r.left-pr.left+r.width/2-17)+"px";p.style.top=(r.top-pr.top-46)+"px"}}
 // 모습 바꾸기: 지나온 성장 모습을 차례로
@@ -569,7 +569,7 @@ function reward(r){const L=YG.LEVELS[r.lv],grew=r.lv>0&&L.st>YG.LEVELS[r.lv-1].s
  $("wake").classList.add("on");try{sessionStorage.removeItem("ygAutoShow")}catch(e){}$("wake")._t=Date.now();
  tap($("wkX"),()=>{if(Date.now()-($("wake")._t||0)<700)return;$("wake").classList.remove("on");setTimeout(()=>{if(!G&&!YG.canGrow(S)&&!r.venue)talk()},350);if(!YG.canGrow(S))setTimeout(()=>{if(!G)bgShowcase()},900);if(YG.canGrow(S)){setTimeout(startGrow,500);return}if(r.venue)guideShow()});
  if(canS)tap($("wkS"),()=>{if(Date.now()-($("wake")._t||0)<700)return;$("wake").classList.remove("on");if(S.hint===r.venue){S.hint="";YG.save(S)}goShow("show.html#"+r.venue+"&go")})}
-function goShow(u){bgmOff();setTimeout(()=>{location.href=u},330)}
+function goShow(u){bgmOff();YG.leave(u)}
 function guideShow(){$("nShow").classList.add("pulse");say("공연 버튼을 눌러 봐!");pointLater($("nShow"))}
 // 📔 일기장
 const DV=YG.VENUES.map(v=>v.id);let dI=0,dMode="a";
@@ -610,7 +610,7 @@ async function polaroid(p,sc){sc=sc||1;const W=900*sc,H=1080*sc,c=document.creat
  let sd=p.t%9973;const rnd=()=>{sd=(sd*9301+49297)%233280;return sd/233280};
  g.fillStyle=FRAMES[p.fr||0];g.fillRect(0,0,W,H);const m=48*sc,PW=W-2*m,PH=PW;
  g.save();g.beginPath();g.rect(m,m,PW,PH);g.clip();
- const bi=await li_(IM("bg_"+p.bg));if(bi){const s=Math.max(PW/bi.width,PH/bi.height)*1.05,w=bi.width*s,h=bi.height*s;g.drawImage(bi,m+(PW-w)/2,m+PH-h+h*.08,w,h)}else{g.fillStyle="#BFE0D4";g.fillRect(m,m,PW,PH)}
+ const bi=await li_(/^tb_\d+$/.test(p.bg||"")?IM(p.bg+"_s"):IM("bg_"+p.bg));if(bi){const s=Math.max(PW/bi.width,PH/bi.height)*1.05,w=bi.width*s,h=bi.height*s;g.drawImage(bi,m+(PW-w)/2,m+PH-h+h*.08,w,h)}else{g.fillStyle="#BFE0D4";g.fillRect(m,m,PW,PH)}
  let ch=PH*.86,fy=m+PH*.985;if(p.pose==="zoom"){ch=PH*1.45;fy=m+PH*1.38}if(p.pose==="tiny"){ch=PH*.46}const cw=ch*.75,fx=m+PW/2+(p.pose==="tiny"?(rnd()-.5)*PW*.4:0);let dy=0,rot=0,flip=1;
  if(p.pose==="jump")dy=-PH*.07;if(p.pose==="tilt")rot=-.16;if(p.pose==="mirror"){flip=-1;rot=.06}if(p.pose==="wink")rot=.1;if(p.pose==="peek"){rot=-.28}if(p.pose==="spin"){rot=.34;dy=-PH*.03}
  g.fillStyle="rgba(20,30,20,.28)";g.beginPath();g.ellipse(fx,fy-ch*.06,cw*(p.pose==="jump"?.2:.28),ch*.025,0,0,7);g.fill();
@@ -680,7 +680,7 @@ function busyUI(){return !!(curSheet||BUR||document.querySelector(".modal.on,#di
 function bgShowcase(){try{const nn=bgNew().filter(x=>!(S.bgShow||[]).includes(x));if(!nn.length)return false;if(busyUI()||$("wake").classList.contains("on")){setTimeout(bgShowcase,1500);return true}
  S.bgShow=(S.bgShow||[]).concat(nn);YG.save(S);const id=nn[nn.length-1],g=YG.BGS.find(b=>b.id===id)||{name:""},im=$("bgimg");
  const swap=(src,cb)=>{im.style.transition="opacity .35s";im.style.opacity=0;setTimeout(()=>{im.onload=()=>{try{fit()}catch(e){}im.style.opacity=1;cb&&cb()};im.src=src},360)};
- const back=()=>swap(IM("bg_"+((YG.BGS.find(b=>b.id===S.bg)||YG.BGS[0]).id)));
+ const back=()=>swap(/^tb_\d+$/.test(S.bg||"")?IM(S.bg+"_s"):IM("bg_"+((YG.BGS.find(b=>b.id===S.bg)||YG.BGS[0]).id)));
  swap(IM("bg_"+id),()=>{try{YG.sfx("unlock")}catch(e){}puff(["✨","💗"],8);boing();
   setTimeout(()=>{$("wkI").innerHTML=`<img src="${IM("t_bg_"+id)}" style="width:78%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,.2)">`;$("wkT").textContent="새 배경이 열렸어요!";$("wkG").innerHTML="";$("wkP").textContent=g.name+" · 배경에서 언제든 바꿀 수 있어요";
    $("wkB").innerHTML=`<button class="x" id="wkS" style="background:#D6F0D0;color:#2F6B2A">이 배경으로 바꾸기</button><button class="x" id="wkX">나중에</button>`;$("wake").classList.add("on");$("wake")._t=Date.now();
