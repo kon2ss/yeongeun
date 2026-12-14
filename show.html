@@ -232,7 +232,7 @@ const STRING=["acoustic","chojang","chunjang","jazzmaster","ukulele","wguitar","
 const TOUR_I=location.hash.includes("tour")?YG.load().tourGo:null,TOUR_T=TOUR_I!=null?YG.TOUR[TOUR_I]:null,TOUR_B=TOUR_T&&TOUR_T.b?TOUR_T.b+"_s":null;
 const VN=id=>TOUR_T?TOUR_T.c:YG.VENUES.find(v=>v.id===id).name;
 let ac=null,OUT=null,timers=[],loops=[],K="busk";const BUF={},RAW={},LIVE=[];
-window.__snd=()=>[ac&&ac.state,Object.keys(BUF),LIVE.length];function ensureAC(){if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}if(ac){OUT=ac.createGain();OUT.gain.value=.85*YG.MV();{const cp=ac.createDynamicsCompressor();cp.threshold.value=-10;cp.knee.value=8;cp.ratio.value=8;cp.attack.value=.003;cp.release.value=.2;OUT.connect(cp);cp.connect(ac.destination)}}}if(ac&&ac.state!=="running"&&ac.__want!==0)ac.resume();return ac}
+window.__snd=()=>[ac&&ac.state,Object.keys(BUF),LIVE.length];function ensureAC(){if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}if(ac){OUT=ac.createGain();OUT.gain.value=.85*YG.MV();{const cp=ac.createDynamicsCompressor();cp.threshold.value=-10;cp.knee.value=8;cp.ratio.value=8;cp.attack.value=.003;cp.release.value=.2;OUT.connect(cp);cp.connect(ac.destination)}try{YG.useCtx(ac)}catch(e){}}}if(ac&&ac.state!=="running"&&ac.__want!==0)ac.resume();return ac}
 // 돔 소리: 웹오디오로 재생 (아이폰에서 늦게 시작해도 막히지 않게)
 function b64buf(u){const s=atob(u.slice(u.indexOf(",")+1)),n=s.length,a=new Uint8Array(n);for(let i=0;i<n;i++)a[i]=s.charCodeAt(i);return a.buffer}
 let pend=0;const ready=()=>{if(!pend)decodeAll()};
