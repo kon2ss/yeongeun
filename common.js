@@ -1,0 +1,269 @@
+// 연근이 키우기 공통: 저장, 성장·해금 규칙, 캐릭터 레이어, 효과음
+(function(){
+const VER="v3.6.0";
+const SLOTS=[["head","머리"],["face","얼굴"],["neck","목장식"],["clothes","상의"],["legs","하의"],["hand","손"]];
+const NAMES={silkhat:"금빛 리본 실크햇",gpants:"금줄 무대 바지",starband:"별 머리띠",goldtie:"금빛 넥타이",navyjacket:"밤하늘 재킷",navypants:"밤하늘 바지",starwand:"별 요술봉",flowercrown:"벚꽃 화관",pinkvest:"벚꽃 니트 조끼",creamshorts:"크림 반바지",lightstick:"분홍 응원봉",wguitar:"화이트 골드 기타",laptop:"연잎 노트북",bucket:"벙거지 모자",catphone:"고양이 헤드폰",cap:"분홍 야구모자",blacksg:"까만 선글라스",heartsg:"하트 선글라스",raincoat:"노란 우비",goldjacket:"반짝 금빛 재킷",micstand:"스탠드 마이크",keytar:"키타",straw:"밀짚모자",pick:"피크 목걸이",overall:"멜빵바지",chojang:"초장이",beanie:"털모자",glasses:"동그란 안경",pianoscarf:"건반 목도리",knitvest:"니트 조끼",chunjang:"춘장이",noteclip:"음표 핀",headset:"헤드셋 마이크",medal:"금메달",cape:"망토",crown:"왕관",sunglasses:"선글라스",bowtie:"나비넥타이",sequin:"스팽글 조끼",mic:"마이크",
+ acoustic:"통기타",headphone:"헤드폰",beret:"베레모",scarf:"목도리",ukulele:"우쿨렐레",jazzmaster:"재즈마스터",notebook:"작곡 노트",lp:"LP판",apron:"앞치마",hoodie:"후드티",bouquet:"꽃다발",suit:"정장 재킷",tie:"넥타이",leather:"가죽 재킷",starglasses:"별 선글라스",
+ pcord:"코듀로이 바지",pjeans:"찢어진 청바지",psuit:"정장 바지",psequin:"스팽글 바지"};
+const SLOT={silkhat:"head",gpants:"legs",starband:"head",goldtie:"neck",navyjacket:"clothes",navypants:"legs",starwand:"hand",flowercrown:"head",pinkvest:"clothes",creamshorts:"legs",lightstick:"hand",wguitar:"hand",laptop:"hand",bucket:"head",catphone:"head",cap:"head",blacksg:"face",heartsg:"face",raincoat:"clothes",goldjacket:"clothes",micstand:"hand",keytar:"hand",straw:"head",beanie:"head",noteclip:"head",crown:"head",headphone:"head",beret:"head",
+ glasses:"face",headset:"face",sunglasses:"face",starglasses:"face",
+ pick:"neck",pianoscarf:"neck",medal:"neck",bowtie:"neck",scarf:"neck",tie:"neck",
+ chojang:"hand",chunjang:"hand",mic:"hand",acoustic:"hand",ukulele:"hand",jazzmaster:"hand",notebook:"hand",lp:"hand",bouquet:"hand",
+ overall:"legs",knitvest:"clothes",cape:"clothes",sequin:"clothes",apron:"clothes",hoodie:"clothes",suit:"clothes",leather:"clothes",
+ pcord:"legs",pjeans:"legs",psuit:"legs",psequin:"legs"};
+// 공연장 순서와 기타: 버스킹(통기타) → 소규모(초장이) → 락페(춘장이) → 콘서트홀(춘장이) → 돔
+const VSET={busk:["straw","pick","overall","acoustic"],
+ small:["beanie","glasses","pianoscarf","knitvest","pcord","chojang"],
+ fest:["headphone","starglasses","scarf","leather","pjeans","chunjang"],
+ hall:["noteclip","tie","suit","psuit","chunjang"],
+ dome:["crown","sunglasses","bowtie","sequin","psequin","mic"]};
+const VG={busk:"acoustic",small:"chojang",fest:"chunjang",hall:"chunjang",dome:"mic"};
+// 처음 두 단계는 한두 판이면 자라서 금방 첫 공연(튜토리얼). 성장: 모은 물방울(누적)이 at 에 닿으면 한 단계 자람 → 그 단계의 공연장 + 소품 세트가 함께 열림
+// st: 보이는 모습 — 3단계만 씀: 0 씨앗 → 2 아기연근 → 3 연근이
+const LEVELS=[
+ {n:"씨앗",st:0,at:0,icon:"🌰"},
+ {n:"아기연근이",st:2,at:120,icon:"👶",gift:["hoodie"]},
+ {n:"버스킹",st:3,at:320,icon:"🎸",venue:"busk",gift:["notebook","beret"]},
+ {n:"소규모 공연장",st:3,at:650,icon:"🏠",venue:"small"},
+ {n:"락 페스티벌",st:3,at:1150,icon:"⚡",venue:"fest",gift:["cape"]},
+ {n:"콘서트홀",st:3,at:1850,icon:"🎻",venue:"hall",gift:["medal"]},
+ {n:"돔 공연장",st:3,at:2800,icon:"👑",venue:"dome",gift:["bouquet"]}];
+const LAST=LEVELS.length-1;
+const VENUES=LEVELS.map((L,i)=>L.venue?{id:L.venue,name:L.n==="버스킹"?"버스킹":L.n,lv:i,items:VSET[L.venue],guitar:VG[L.venue]}:null).filter(Boolean);
+const ITEMS=[];LEVELS.forEach((L,i)=>{(L.venue?VSET[L.venue]:[]).concat(L.gift||[]).forEach(id=>{if(!ITEMS.some(x=>x.id===id))ITEMS.push({id,lv:i,venue:L.venue&&VSET[L.venue].includes(id)?L.venue:null,name:NAMES[id],slot:SLOT[id]})})});
+// 연근이 일기장: a = 처음 일기(연근이가 공연한 것처럼), b = 돔 이후 다시 펼치면 글씨가 바뀐 일기(사실은 관객이었던 연근이, 대놓고 말하지 않음)
+// 엔딩 뒤 앙코르 투어: 하루에 한 곳씩 열리고, 물방울을 모아 공연하면 투어 일기가 써짐
+const TOUR=[
+ {c:"바닷가 마을",b:"tb_0",r:{t:"바닷가 마을 가는 길",l:["창밖으로 바다가 보이기 시작하자 창문을 열었다.","짠 바람이 머리카락을 자꾸 헝클어뜨렸다.","오늘은 파도 소리랑 같이 하는 무대다."]},v:"busk",t:"해 질 녘, 파도 소리 위로 첫 곡이 시작됐다.\n모래 위에 앉은 사람들이 조용히 따라 흥얼거렸다.\n나도 그 틈에 앉아 바람처럼 박수를 보냈다.",x:{both:"오늘은 나도 YJ 옆에서 바람에 목소리를 실었다.",yg:"오늘은 YJ가 모래 위에 앉아 내 노래를 들어 주었다."}},
+ {c:"동네 도서관",b:"tb_9",r:{t:"동네 도서관 가는 길",l:["도서관 앞 계단에 낙엽이 소복이 쌓여 있었다.","조용히 해야 하는 곳에서 소리를 내는 날이라니.","오늘만큼은 속삭이듯이, 그래도 또렷하게."]},v:"small",t:"열람실 한쪽에 작은 무대가 마련돼 있었다.\n책장 넘기는 소리가 박자처럼 들렸다.\n맨 뒷자리에서 숨죽여 듣다가 책갈피를 하나 꽂았다.",x:{both:"속삭이듯 화음을 넣자 YJ가 눈을 찡긋했다.",yg:"떨려서 작게 불렀는데, 맨 앞줄의 YJ가 고개를 끄덕여 줬다."}},
+ {c:"골목 책방",b:"tb_1",r:{t:"골목 책방 가는 길",l:["좁은 골목을 몇 번이나 돌고 나서야 간판이 보였다.","유리문 너머로 의자 몇 개가 가지런히 놓여 있었다.","조용한 곳이니까 오늘은 목소리도 살살."]},v:"small",t:"책장 사이에 의자 몇 개가 놓여 있었다.\n책 냄새 사이로 기타 소리가 천천히 번졌다.\n작은 공간이라 YJ의 숨소리까지 노래 같았다.",x:{both:"의자 하나를 사이에 두고 YJ와 나란히 노래했다.",yg:"책장에 기대 선 YJ가 끝까지 내 노래를 들어 줬다."}},
+ {c:"여름 캠핑장",b:"tb_2",r:{t:"여름 캠핑장 가는 길",l:["트렁크에 짐을 가득 싣고 산길을 올랐다.","해가 지면 모닥불부터 피워야지.","풀벌레 소리가 벌써 리허설을 하는 것 같았다."]},v:"fest",t:"모닥불 옆에서 다 같이 후렴을 따라 불렀다.\n불꽃이 튈 때마다 웃음소리도 같이 튀었다.\n별이 늘어날 때마다 나도 목청껏 따라 불렀다.",x:{both:"모닥불 건너편이 아니라 YJ 바로 옆에서 노래했다.",yg:"모닥불 너머에서 YJ가 내 노래에 박수를 쳐 줬다."}},
+ {c:"비 오는 오후",b:"tb_3",r:{t:"비 오는 오후",l:["아침부터 창문에 빗방울이 맺혔다.","우산을 쓰고 걸으니 발걸음이 저절로 느려졌다.","이런 날엔 조용한 노래가 더 잘 들린다."]},v:"small",t:"창밖에 비가 와서 조용한 노래들이 이어졌다.\n우산을 접고 들어온 사람들이 하나둘 자리를 채웠다.\n창가 자리에서 빗소리랑 YJ 목소리를 같이 들었다.",x:{both:"빗소리에 맞춰 YJ와 둘이서 천천히 노래했다.",yg:"창가에 앉은 YJ가 빗소리처럼 조용히 박자를 맞춰 줬다."}},
+ {c:"별빛 언덕",b:"tb_4",r:{t:"별빛 언덕 가는 길",l:["해 질 녘에 언덕길을 천천히 올랐다.","정상에 닿자 하늘이 통째로 무대 같았다.","별이 다 뜨기 전에 준비를 마쳐야지."]},v:"busk",t:"언덕 위에선 하늘이 무대 조명 같았다.\n바람이 멈춘 순간, 노래만 또렷하게 남았다.\n노래가 끝나고도 한참 별과 YJ를 번갈아 올려다봤다.",x:{both:"별 아래에서 YJ와 같은 노래를 불렀다. 꿈인 줄 알았다.",yg:"별빛 아래 앉은 YJ가 내 노래를 들으며 웃었다."}},
+ {c:"대학 축제",b:"tb_5",r:{t:"대학 축제 가는 길",l:["정문부터 노점 냄새와 음악 소리가 가득했다.","운동장 쪽에서 리허설 소리가 쿵쿵 울렸다.","처음 보는 얼굴들 앞이라 손끝이 간질거렸다."]},v:"fest",t:"처음 보는 사람들이 무대를 향해 손을 흔들었다.\n앙코르 소리가 운동장 끝까지 울렸다.\n나도 목이 쉬도록 앙코르를 외쳤다.",x:{both:"앙코르는 YJ와 내가 같이 불렀다.",yg:"앙코르를 외치는 사람들 사이에 YJ도 있었다."}},
+ {c:"오래된 극장",b:"tb_6",r:{t:"오래된 극장 가는 길",l:["시내 한복판에 낡은 간판이 반짝였다.","삐걱이는 문을 밀자 오래된 나무 냄새가 났다.","이 무대에 섰던 사람들을 잠깐 떠올렸다."]},v:"hall",t:"붉은 의자가 가득한 낡은 극장이었다.\n삐걱이는 무대 바닥마저 박자를 맞추는 것 같았다.\n붉은 의자에 파묻혀, 오래된 무대가 품어 주는 노래를 들었다.",x:{both:"낡은 무대 위에 YJ와 나란히 서서 인사했다.",yg:"맨 앞줄의 YJ가 일어나서 박수를 쳐 줬다."}},
+ {c:"섬마을 선착장",b:"tb_7",r:{t:"섬마을 가는 길",l:["배를 타고 한참을 흔들리며 건넜다.","선착장에 내리자 갈매기가 먼저 반겨 줬다.","배 시간 전까지, 짧지만 꽉 찬 무대가 될 거다."]},v:"busk",t:"배를 기다리던 사람들이 하나둘 모였다.\n뱃고동 소리가 마지막 후렴을 대신 불러 줬다.\n떠나는 배 위에서도 나는 손을 흔들었다.",x:{both:"떠나는 배를 향해 YJ와 같이 손을 흔들었다.",yg:"배에 오른 YJ가 멀어질 때까지 손을 흔들어 줬다."}},
+ {c:"처음 그 거리",b:"tb_8",r:{t:"처음 그 거리로",l:["익숙한 정류장에서 내리자 마음이 이상하게 떨렸다.","처음 그날 서 있던 자리가 그대로였다.","그때보다 조금은 단단해졌을까."]},v:"busk",t:"모든 게 시작된 그 거리로 다시 돌아왔다.\n그날처럼 사람들이 하나둘 걸음을 멈췄다.\n그날 멈춰 섰던 나는, 오늘도 같은 자리에 서 있었다.",x:{both:"그날은 관객이었던 내가, 오늘은 YJ 옆에 서 있었다.",yg:"그날 YJ가 노래하던 자리에 오늘은 내가 서고, YJ가 멈춰 섰다."}},
+ {c:"다시, 돔",r:{t:"다시, 돔으로",l:["투어 동안 걸어온 길이 하나씩 떠올랐다.","저 멀리 둥근 지붕 위로 불빛이 다시 피어올랐다.","마지막 밤이니까, 아끼지 말고 다 쏟아내자."]},v:"dome",t:"투어의 마지막 밤, 다시 돔에 불이 켜졌다.\n투어 내내 모은 불빛이 객석을 가득 채웠다.\n그 불빛 중 하나가 나였다는 게 좋았다.",x:{both:"이번엔 무대 위에서, YJ와 같이 그 불빛을 바라봤다.",yg:"객석 한가운데서 YJ가 불빛 하나를 흔들어 줬다."}}];
+function tourText(T,c){const L=T.t.split("\n");if(c&&c!=="yj"&&T.x&&T.x[c])L[L.length-1]=T.x[c];return L.join("\n")}
+function tourFee(i){return 150+i*25}
+function tourOpen(s){if(s.dev)return TOUR.length;if(!s.ending)return 0;const t=s.tour||{};if(!t.s)return 1;const d0=new Date(t.s+"T00:00:00"),d1=new Date(today2()+"T00:00:00");return Math.min(TOUR.length,Math.max(1,Math.round((d1-d0)/864e5)+1))}
+const DIARY={
+ busk:{t:"버스킹",a:"노래가 퍼지자 사람들이 하나둘 멈춰 섰다.\n기타 케이스 위로 작은 박수가 쌓여 갔다.\n다음에도 이 거리에서 또 만날 수 있을까.",
+  b:"노래가 퍼지자 사람들이 하나둘 멈춰 섰다.\n기타 케이스 위로 작은 박수가 쌓여 갔다.\n나도 그 사람들 중 하나였다."},
+ small:{t:"소규모 공연장",a:"무대와 맨 앞줄이 이렇게 가까운 줄 몰랐다.\n작은 방이 노래 하나로 꽉 찼다.\n노래하다 눈이 마주친 것 같았다.",
+  b:"무대와 맨 앞줄이 이렇게 가까운 줄 몰랐다.\n작은 방이 노래 하나로 꽉 찼다.\n맨 앞줄에서 올려다본 얼굴이 아직도 생생하다."},
+ fest:{t:"락 페스티벌",a:"음악이 터지자 땅이 흔들렸다!\n후렴이 오자 모두가 한목소리가 됐다.\n목이 다 쉬었는데 하나도 안 아깝다.",
+  b:"음악이 터지자 땅이 흔들렸다!\n후렴이 오자 모두가 한목소리가 됐다.\n무대 아래, 수많은 손 사이에 내 손도 있었다."},
+ hall:{t:"콘서트홀",a:"객석 불이 꺼지자 무대만 환하게 빛났다.\n첫 음이 울리자 홀 전체가 숨을 죽였다.\n여기까지 오다니, 가슴이 벅찼다.",
+  b:"객석 불이 꺼지자 무대만 환하게 빛났다.\n첫 음이 울리자 홀 전체가 숨을 죽였다.\n버스킹 때부터 지켜본 무대라 내 일처럼 벅찼다."},
+ dome:{t:"돔 공연장",a:"불빛이 바다처럼 반짝였다.\n마지막 곡이 끝나고도 그 빛은 한참 동안 꺼지지 않았다.\n작은 거리 공연에서 여기까지, 먼 길이었는데 꼭 하루 같았다.\n오늘을 평생 기억할 거야.",
+  b:"불빛이 바다처럼 반짝였다.\n마지막 곡이 끝나고도 그 빛은 한참 동안 꺼지지 않았다.\n작은 거리 공연에서 여기까지, 먼 길이었는데 꼭 하루 같았다.\n그 먼 길 내내, 나는 객석에서 작은 불빛 하나를 들고 있었다."}};
+function dset(el,s,k,noHl){if(k==null)k=s.length;if(noHl){el.textContent=s.slice(0,k);return}const i=s.lastIndexOf("\n"),E=x=>x.replace(/&/g,"&amp;").replace(/</g,"&lt;");if(i<0||k<=i){el.textContent=s.slice(0,k);return}el.innerHTML=E(s.slice(0,i))+"\n"+'<span class="hl">'+E(s.slice(i+1,k))+"</span>"}
+function dday(s,k){const v=(s.sd||{})[k];const d=v?new Date(v+"T12:00:00"):new Date();return d.getFullYear()+"년 "+(d.getMonth()+1)+"월 "+d.getDate()+"일 "+"일월화수목금토"[d.getDay()]+"요일"}
+function today2(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+const BGS=[
+ {id:"pond",name:"연못 무대",req:null},
+ {id:"busk",name:"버스킹",venue:"busk"},{id:"small",name:"소규모 공연장",venue:"small"},{id:"fest",name:"락 페스티벌",venue:"fest"},
+ {id:"hall",name:"콘서트홀",venue:"hall"},{id:"dome",name:"돔 공연장",venue:"dome"},
+ {id:"studio",name:"작업실",req:{lv:1}}];
+const BDAY=null; // YJ 생일 "MM-DD" 로 넣으면 그날 열림 (확인된 날짜만)
+const STAGES=[{n:"씨앗"},{n:"싹틈"},{n:"아기연근이"},{n:"연근이"},{n:"연잎 난 연근"},{n:"연꽃 핀 연근"}];
+const KEY="ygState";
+const EMPTY={head:"",face:"",neck:"",hand:"",clothes:"",legs:""};
+const DEF={eco:1,lv:0,st:{},total:0,best:0,plays:0,pets:0,got:[],wear:EMPTY,bg:"pond",dev:false,shown:[],mute:false,sfx:true,view:null,lastNew:[],gain:0,album:[],hint:"",twist:0,dnew:0};
+function load(){let s={},raw=null;try{raw=localStorage.getItem(KEY);s=JSON.parse(raw||"{}")}catch(e){}try{if(s.tour&&!s.tour.v2){const sh=i=>i>=1?i+1:i;s.tour.done=(s.tour.done||[]).map(sh);["w","dt"].forEach(k=>{if(s.tour[k]){const o={};Object.keys(s.tour[k]).forEach(i=>o[sh(+i)]=s.tour[k][i]);s.tour[k]=o}});if(s.tourGo!=null)s.tourGo=sh(s.tourGo);s.tour.v2=1}}catch(e){}
+ try{if(raw==null&&window.__cloud){const c=JSON.parse(window.__cloud);if(c&&(c.total||c.lv)){s=c;localStorage.setItem(KEY,JSON.stringify(c))}}}catch(e){}const o=Object.assign({},DEF,s);o.wear=Object.assign({},EMPTY,s.wear||{});o.album=s.album||[];
+ o.st=Object.assign({ph:-1,gold:0,pour:0,rain:0,block:0,abd:0,mag:0,heal:0,days:[],f:{}},s.st||{});
+ if(o.lv>LEVELS.length-1)o.lv=LEVELS.length-1;if(o.total<LEVELS[o.lv].at)o.total=LEVELS[o.lv].at; // 예전 저장 이어받기
+ if(!s.eco){o.total=LEVELS[o.lv].at;o.spent=0;delete o.endBase;o.eco=1}
+ if(o.wear.clothes==="apron")o.wear.clothes="";
+ if(o.wear.clothes==="overall"){o.wear.clothes="";o.wear.legs="overall"}
+ if(o.wear.hand==="lp")o.wear.hand="";
+ return o}
+let _cT=0;function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}
+ try{if(window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.cloudSave){clearTimeout(_cT);_cT=setTimeout(()=>{const c=Object.assign({},s);delete c.album;c._t=Date.now();webkit.messageHandlers.cloudSave.postMessage(JSON.stringify(c))},1500)}}catch(e){}}
+function reqOk(r,s){if(!r)return true;if(r.lv!=null)return s.lv>=r.lv;if(r.months)return r.months.includes(new Date().getMonth()+1);
+ if(r.bday){if(!BDAY)return false;const d=new Date(),m=String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");return m===BDAY}return false}
+function reqText(r){if(!r)return "처음부터";if(r.lv!=null)return LEVELS[r.lv].n+" 때 열려요";if(r.months)return "겨울(12~2월)에 열려요";if(r.bday)return "생일에 열려요";return ""}
+function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function next(s){return LEVELS[s.lv+1]||null}
+// 공연장은 하나씩: 지금 열린 공연장의 첫 공연을 봐야 다음 공연장이 열림
+function waitShow(s){if(s.dev)return null;const c=LEVELS[s.lv],n=next(s);return n&&n.venue&&c&&c.venue&&!(s.shown||[]).includes(c.venue)?c:null}
+function canGrow(s){const n=next(s);return !!n&&s.total>=n.at&&!waitShow(s)}
+function nxLb(s){const n=next(s);if(!n)return "";return n.st>stageIdx(s)?"🌱 "+((STAGES[n.st]||{}).n||n.n):n.icon+" "+n.n}
+function toNext(s){const n=next(s);return n?Math.max(0,n.at-s.total):0}
+function prog(s){const n=next(s);if(!n)return 1;const a=LEVELS[s.lv].at;return Math.max(0,Math.min(1,(s.total-a)/(n.at-a)))}
+// 물 주기 결과 반영
+function addWater(s,n){s.total+=n;s.gain=(s.gain||0)+n;const d=today();if(!s.st.days.includes(d))s.st.days.push(d);return canGrow(s)}
+// 한 단계 자람 → 받은 것 반환
+function grow(s){if(!canGrow(s))return null;s.lv++;const L=LEVELS[s.lv];
+ const got=(L.venue?VSET[L.venue]:[]).concat(L.gift||[]).filter(id=>!s.got.includes(id));got.forEach(id=>s.got.push(id));s.lastNew=(s.lastNew||[]).concat(got);return {lv:s.lv,got,venue:L.venue}}
+function sync(s){const add=[];ITEMS.forEach(it=>{if(it.lv<=s.lv&&!s.got.includes(it.id)){s.got.push(it.id);add.push(it.id)}});return add}
+function venueOpen(v,s){return (s.dev&&s.dvVenue!==false)||LEVELS.findIndex(L=>L.venue===v)<=s.lv}
+const SHOP=[["cap",300],["blacksg",300],["bucket",400],["heartsg",500],["raincoat",600],["catphone",800],["laptop",700],["micstand",900],["goldjacket",1200],["silkhat",1000],["gpants",800],["starband",900],["goldtie",600],["navyjacket",1200],["navypants",800],["starwand",1000],["flowercrown",900],["pinkvest",1000],["creamshorts",700],["lightstick",900],["keytar",1500],["wguitar",2000]].map(([id,p])=>({id,price:p,slot:SLOT[id],name:NAMES[id]}));
+function water(s){return Math.max(0,(s.total||0)-LEVELS[s.lv].at)}
+function wallet(s){return water(s)}
+// 첫 공연 입장료(처음 한 번만): 물방울은 쓰면 사라져요
+const VFEE={busk:0,small:0,fest:0,hall:0,dome:0}; // 공연은 언제나 무료
+function payShow(s,v){if(s.dev||(s.shown||[]).includes(v)||(s.paid||[]).includes(v))return true;const f=VFEE[v]||0;if(water(s)<f)return false;s.total-=f;s.paid=(s.paid||[]).concat(v);return true}
+const CSETS=[{id:"curtain",name:"금빛 커튼콜 세트",d:"엔딩 무대의 마지막 인사를 위한 옷",items:["silkhat","heartsg","goldjacket","gpants","micstand"]},
+ {id:"starry",name:"별빛 세트",d:"밤하늘 아래 앙코르 무대",items:["starband","goldtie","navyjacket","navypants","starwand"]},
+ {id:"blossom",name:"벚꽃 세트",d:"봄바람 부는 날의 작은 공연",items:["flowercrown","pinkvest","creamshorts","lightstick"]}];
+const CURTAIN=CSETS[0];
+function ccSet(id){return CSETS.find(x=>x.id===id)||CSETS[0]}
+function ccPrice(s,id){const C=ccSet(id),own=s?owned(s):[];const miss=C.items.filter(i=>!own.includes(i));const full=miss.reduce((a,i)=>a+SHOP.find(x=>x.id===i).price,0);return {miss,full,set:Math.round(full*.9/10)*10}}
+function ccWear(id){const w=Object.assign({},EMPTY);ccSet(id).items.forEach(i=>w[SLOT[i]]=i);return w}
+function owned(s){return s.dev?ITEMS.map(i=>i.id).concat(SHOP.map(i=>i.id)):s.got}
+function bgOpen(b,s){if(s.dev)return true;if(b.venue)return LEVELS.findIndex(L=>L.venue===b.venue)<=s.lv;return reqOk(b.req,s)}
+function VNm(n){return /공연장$/.test(n)?n:n+" 공연장"}
+function ro(w){const c=w.charCodeAt(w.length-1)-44032;if(c<0||c>11171)return w+"(으)로";const j=c%28;return w+(j===0||j===8?"로":"으로")}
+function stageIdx(s){return LEVELS[s.lv].st}
+function setWear(v){const w=Object.assign({},EMPTY);VSET[v].forEach(id=>w[SLOT[id]]=id);return w}
+// 캐릭터 레이어 (아래 → 위). 특수 표시: SF 잠든 얼굴, MOUTH 입, SQ 눈 감기
+const ARMS=["acoustic","chojang","chunjang","mic","lp"];
+const LOOPS={bgm_home:[47.5,95.5],bgm:[31.5,63.5]};
+function seamless(ac,b,k){if(b._sl)return b._sl;const P=LOOPS[k],sr=b.sampleRate,F=Math.round(1.2*sr);let a=Math.round(P[0]*sr),e=Math.round(P[1]*sr);if(e>b.length||a<F){const LP=loopPts(b,k==="bgm"?118:104);a=Math.max(F,Math.round(LP[0]*sr));e=Math.round(LP[1]*sr)}
+ const o=ac.createBuffer(b.numberOfChannels,e,sr);for(let ch=0;ch<b.numberOfChannels;ch++){const d=b.getChannelData(ch),w=o.getChannelData(ch);w.set(d.subarray(0,e-F));for(let j=0;j<F;j++){const t=j/F;w[e-F+j]=d[e-F+j]*Math.cos(t*Math.PI/2)+d[a-F+j]*Math.sin(t*Math.PI/2)}}o._ls=a/sr;o._le=e/sr;b._sl=o;return o}
+function loopSrc(ac,b,k){const s=ac.createBufferSource();s.buffer=seamless(ac,b,k);s.loop=true;s.loopStart=s.buffer._ls;s.loopEnd=s.buffer._le;return s}
+function loopPts(b,bpm){const BAR=240/bpm,d=b.getChannelData(0),sr=b.sampleRate,lim=Math.min(d.length,sr*.3|0);let i=0;while(i<lim&&Math.abs(d[i])<2e-4)i++;const off=i<lim?i/sr:0,n=Math.floor((b.duration-off)/BAR+.02);return n>0?[off,Math.min(b.duration,off+n*BAR)]:[0,b.duration]}
+const HOODIE_ADULT=true; // 연근이용 후드티 그림이 오면 true
+const HSH=["acoustic","bouquet","chojang","chunjang","lp","mic","notebook"];
+function layers(st,w){if(st<3)return [["stage_seed_open","stage_sprout_st","stage_baby_hoodie"][st]];
+ if(w&&w.clothes==="hoodie"&&!HOODIE_ADULT)w=Object.assign({},w,{clothes:""});
+ if(w.legs==="overall"&&w.clothes==="hoodie")w=Object.assign({},w,{clothes:""});const HD=(!w.clothes||w.clothes==="hoodie")&&w.legs!=="overall";const L=[];const leaf=st===4&&!w.hand&&!HD,flower=st===5&&!w.head,sp=st===4?"sprout_leaf":"sprout";
+ const CUT=!!w.legs;L.push((HD?(CUT?"body_hoodie_cut":"body_hoodie"):leaf?"body_leaf":(CUT?"body_cut":"body"))+(w.head==="bucket"?"_bk":""));if(w.legs)L.push(w.legs+(w.clothes==="raincoat"?"_rc":(HD&&w.legs!=="overall")?"_hd":""));if(HD&&w.legs&&w.legs!=="overall")L.push("hoodie_hem");if(w.clothes&&w.clothes!=="hoodie")L.push(w.clothes);if(w.neck)L.push(w.neck);L.push(w.head==="bucket"?"hood_bucket":"hood");
+ const HT=["beret","straw","beanie","bucket","silkhat","starband","flowercrown"].includes(w.head);if(!HT)L.push(sp);L.push("SF","MOUTH","SQ");if(w.face)L.push(w.face);if(w.head)L.push(w.head);if(w.head==="straw")L.push("sprout_straw");if(flower)L.push("flower");if(w.hand)L.push(HD&&HSH.includes(w.hand)?w.hand+"_h":w.hand);if(leaf)L.push("leafobj","fist");return L}
+// 효과음
+try{if(navigator.audioSession)navigator.audioSession.type="ambient"}catch(e){}
+// 모든 오디오 컨텍스트에 마스터 볼륨을 붙여서, 멈춤·화면 이동 때 소리를 부드럽게 줄임 (뚝 끊기는 '틱' 소리 방지)
+(function(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC||AC.__w)return;const W=function(o){const c=o?new AC(o):new AC();try{const m=c.createGain();m.connect(c.destination);Object.defineProperty(c,"destination",{value:m,configurable:true});c.__m=m;W.all.push(c)}catch(e){}return c};W.prototype=AC.prototype;W.all=[];W.__w=1;window.AudioContext=W;window.webkitAudioContext=W})();
+function ramp(c,to,sec){const m=c&&c.__m;if(!m)return;try{const t=c.currentTime,g=m.gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(to,t+sec)}catch(e){}}
+function softAll(on){const L=(window.AudioContext&&window.AudioContext.all)||[];L.forEach(c=>{if(on){c.__want=1;try{const p=c.resume();if(p&&p.then)p.then(()=>ramp(c,1,.3));else ramp(c,1,.3)}catch(e){}ramp(c,1,.3)}else{c.__want=0;ramp(c,0,.12);setTimeout(()=>{if(c.__want===0)try{c.suspend()}catch(e){}},150)}})}
+function fadeAll(sec){((window.AudioContext&&window.AudioContext.all)||[]).forEach(c=>ramp(c,0,sec||.3))}
+let ac=null;function ctx(){if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state!=="running"&&ac.__want!==0){try{ac.resume()}catch(e){}ramp(ac,1,.3)}return ac}
+function MV(){const s=load();return s.bv==null?1:s.bv}function SV(){const s=load();return s.sv==null?1:s.sv}let _sv=1;
+function tone(f,t,d,type,v){v*=_sv;const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d+.02);return o}
+let _bz=0;function buzz(k){const s=load();if(s.vib===false)return;const n=performance.now();if(n-_bz<70)return;_bz=n;k=k||"light";
+ try{if(window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.haptic){webkit.messageHandlers.haptic.postMessage(k);return}}catch(e){}
+ try{if(navigator.vibrate)navigator.vibrate({light:12,medium:25,heavy:45,success:[20,40,30],error:[40,30,40]}[k]||12)}catch(e){}}
+const BZ={stamp:"heavy",coin:"light",fanfare:"success",pop:"light",gain:"light",grow:"medium",tap:"light",open:"light",close:"light",wear:"medium",lock:"error",drop:"light",shutter:"medium",poke:"light",unlock:"success",dig:"light",ppyong:"medium"};
+let _lastS=0;function sfx(kind,auto){if(auto&&Date.now()-_lastS<120)return;_lastS=Date.now();buzz(BZ[kind]);const s=load();if(!s.sfx)return;_sv=s.sv==null?1:s.sv;if(!ctx())return;const t=ac.currentTime;
+ if(kind==="tap"){const o=tone(620,t,.09,"sine",.12);o.frequency.exponentialRampToValueAtTime(940,t+.06)}
+ else if(kind==="open"){tone(523,t,.12,"triangle",.09);tone(784,t+.06,.16,"triangle",.08)}
+ else if(kind==="close"){tone(660,t,.1,"triangle",.08);tone(440,t+.05,.14,"triangle",.07)}
+ else if(kind==="wear"){tone(880,t,.18,"sine",.1);tone(1320,t+.05,.22,"sine",.06)}
+ else if(kind==="lock"){tone(220,t,.15,"square",.04)}
+ else if(kind==="drop"){const o=tone(900,t,.12,"sine",.08);o.frequency.exponentialRampToValueAtTime(1500,t+.08)}
+ else if(kind==="shutter"){tone(1800,t,.04,"square",.05);tone(1200,t+.06,.05,"square",.04)}
+ else if(kind==="poke"){const o=tone(520,t,.14,"sine",.14);o.frequency.exponentialRampToValueAtTime(1050,t+.09);tone(1560,t+.05,.08,"triangle",.04)}
+ else if(kind==="gain"){[1047,1319,1568,2093].forEach((f,i)=>tone(f,t+i*.06,.25,"sine",.07))}
+ else if(kind==="grow"){const o=tone(330,t,.55,"triangle",.09);o.frequency.exponentialRampToValueAtTime(990,t+.5);[1568,2093,2637].forEach((f,i)=>tone(f,t+.45+i*.07,.3,"sine",.05))}
+ else if(kind==="unlock"){[659,784,988,1319].forEach((f,i)=>tone(f,t+i*.08,.35,"triangle",.09))}
+ else if(kind==="dig"){const o=tone(170,t,.16,"sine",.22);o.frequency.exponentialRampToValueAtTime(70,t+.14);puffN(t,.10,900,.18)}
+ else if(kind==="stamp"){const o=tone(150,t,.22,"sine",.32);o.frequency.exponentialRampToValueAtTime(48,t+.18);puffN(t,.12,700,.5);tone(2400,t,.02,"square",.03)}
+ else if(kind==="page"){noiseF(t,.22,"bandpass",2600,.16,1.2)}
+ else if(kind==="type"){tone(1900+Math.random()*500,t,.025,"square",.012)}
+ else if(kind==="coin"){tone(988,t,.08,"square",.05);tone(1319,t+.07,.28,"square",.05)}
+ else if(kind==="sparkle"){[1568,2093,2637,3136,2637].forEach((f,i)=>tone(f,t+i*.05,.22,"sine",.045))}
+ else if(kind==="whoosh"){noiseF(t,.45,"bandpass",500,.2,.7,3200)}
+ else if(kind==="pop"){const o=tone(380,t,.1,"sine",.16);o.frequency.exponentialRampToValueAtTime(900,t+.07)}
+ else if(kind==="chime"){[1319,1760,2637].forEach((f,i)=>tone(f,t+i*.11,.9,"sine",.05))}
+ else if(kind==="fanfare"){[523,659,784,1047].forEach((f,i)=>tone(f,t+i*.12,.3,"triangle",.09));[1047,1319,1568].forEach(f=>tone(f,t+.5,.9,"triangle",.05))}
+ else if(kind==="step"){const o=tone(240,t,.06,"sine",.09);o.frequency.exponentialRampToValueAtTime(120,t+.05)}
+ else if(kind==="ppyong"){puffN(t,.22,1400,.35);const o=tone(260,t+.02,.26,"sine",.2);o.frequency.exponentialRampToValueAtTime(1500,t+.17);const o2=tone(520,t+.02,.2,"triangle",.06);o2.frequency.exponentialRampToValueAtTime(2600,t+.16);[1568,2093,2637].forEach((f,i)=>tone(f,t+.2+i*.06,.25,"sine",.05))}}
+function noiseF(t,d,type,f0,v,q,f1){try{const n=Math.floor(ac.sampleRate*d),b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/n);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type=type;f.frequency.setValueAtTime(f0,t);if(f1)f.frequency.exponentialRampToValueAtTime(f1,t+d);f.Q.value=q||1;g.gain.value=v*_sv;s.buffer=b;s.connect(f);f.connect(g);g.connect(ac.destination);s.start(t)}catch(e){}}
+function puffN(t,d,cut,v){try{const n=Math.floor(ac.sampleRate*d),b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type="lowpass";f.frequency.value=cut;g.gain.value=v*_sv;s.buffer=b;s.connect(f);f.connect(g);g.connect(ac.destination);s.start(t)}catch(e){}}
+function bindTap(root){let sx=0,sy=0,tg=null;const R=root||document;
+ R.addEventListener("pointerdown",e=>{sx=e.clientX;sy=e.clientY;tg=e.target.closest("button,.o,.chip,.tab,.it,.bgc,.stc,.vc,.set,.setc,.mv,.pk button,[data-sfx]")},true);
+ R.addEventListener("pointerup",e=>{const b=tg;tg=null;if(!b||b.dataset.nosfx)return;if(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10)return;const k=b.dataset.sfx||"tap",t0=Date.now();setTimeout(()=>{if(_lastS>t0-5)return;sfx(k,true)},60)},true)}
+// 앱을 나가면 소리 멈추고, 돌아오면 이어서
+const vis=[];function onVis(f){vis.push(f)}
+function __bgf(h){
+ document.querySelectorAll("audio").forEach(a=>{if(h){a._was=!a.paused;a.pause()}else if(a._was){const p=a.play();if(p&&p.catch)p.catch(()=>{})}});
+ softAll(!h);vis.forEach(f=>{try{f(h)}catch(e){}})}
+window.__bg=__bgf;document.addEventListener("visibilitychange",()=>__bgf(document.hidden));window.addEventListener("pagehide",()=>__bgf(true));
+// 이미지 꾹 누르기(저장·복사 메뉴) 막기
+document.addEventListener("contextmenu",e=>{if(!e.target.closest("[data-save]"))e.preventDefault()});
+
+
+// 이모티콘 → 직접 만든 점토 아이콘 그림 (화면에 글자로 넣은 이모티콘을 자동으로 바꿔 줌)
+const EMO={"👕":"costume","💧":"drop","🎤":"mic","🎀":"ribbon","🏞":"frame","⏻":"power","⚙":"gear","🛠":"gear","📸":"camera","📷":"camera","🖼":"album","📔":"diary","🔒":"lock","🎁":"gift","🏃":"exit","🚪":"door","🔊":"speaker","🔇":"mute","🎵":"note1","🎶":"note2","♪":"note1","♫":"note2","♬":"note2","🔔":"bell",
+ "🎸":"guitar","🏠":"house","⚡":"bolt","🎻":"violin","👑":"crown","🌰":"seed","👶":"baby","🏅":"badge","🏆":"trophy",
+ "🐛":"caterpillar","🐜":"ant","🪲":"ladybug","🍂":"leaf","🥀":"wilted","🪨":"rock","🔥":"fire","🌪":"tornado","👽":"alien","🛸":"ufo","🫧":"bubble","🧲":"magnet","⏳":"hourglass","🌈":"rainbow",
+ "❤":"heart_red","🤍":"heart_empty","💖":"heart_pink","💗":"heart_pink","💕":"heart_pink","💓":"heart_pink","💞":"twohearts","💜":"heart_purple","⭐":"star","🌟":"star","✨":"sparkle","🎯":"mission","✍":"pencil","✅":"check","👉":"point","🌸":"lotus","🪷":"lotus","🍀":"clover","🌱":"sprout","🍃":"wind","🌿":"sprout",
+ "🌙":"moon","☁":"cloud","💦":"splash","🎉":"popper","❓":"question","💭":"thought","💫":"spin","🌀":"spin","💤":"zzz","🤘":"rockhand","👏":"hands","☀":"sun","🌤":"suncloud","🌇":"sunset","⛈":"storm","🌌":"galaxy","🔆":"sun","🐣":"baby","⚠":"warn","🐝":"bee","🦇":"bat","👻":"ghost","👀":"eyes","👇":"point","💐":"bouquet","📅":"calendar","📖":"book","📤":"share","📳":"vibe","🎬":"clap","💛":"heart_yellow","💚":"heart_green","💙":"heart_blue","✕":"close","✔":"check","☀️":"sun","🌤️":"suncloud","⛈️":"storm","❄":"snow","❄️":"snow","🔁":"loop"};
+const EMRE=new RegExp("("+Object.keys(EMO).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")\uFE0F?","gu");
+function emoImg(ch){const v=EMO[ch.replace(/\uFE0F/g,"")];if(!v)return null;const [n,c]=v.split(":");const i=document.createElement("img");i.className="em"+(c?" "+c:"");i.alt="";i.src="i_"+n+".webp";return i}
+function emojify(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:t=>{const p=t.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA|TITLE|OPTION)$/.test(p.nodeName)||p.closest&&p.closest("[data-noemo]"))return NodeFilter.FILTER_REJECT;EMRE.lastIndex=0;return EMRE.test(t.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+ const L=[];while(w.nextNode())L.push(w.currentNode);
+ L.forEach(t=>{const s=t.nodeValue,f=document.createDocumentFragment();let last=0;EMRE.lastIndex=0;let m;while((m=EMRE.exec(s))){if(m.index>last)f.appendChild(document.createTextNode(s.slice(last,m.index)));const im=emoImg(m[0]);f.appendChild(im||document.createTextNode(m[0]));last=m.index+m[0].length}
+  if(last<s.length)f.appendChild(document.createTextNode(s.slice(last)));t.parentNode.replaceChild(f,t)})}
+(function(){const st=document.createElement("style");st.textContent="img.em{height:1.15em;width:auto;vertical-align:-.22em;display:inline-block;pointer-events:none;-webkit-user-drag:none}img.em.off{filter:grayscale(1) opacity(.35)}";(document.head||document.documentElement).appendChild(st);
+ const go=()=>{emojify(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type==="characterData"){if(m.target.parentNode)emojify(m.target.parentNode)}else m.addedNodes.forEach(n=>{if(n.nodeType===3){if(n.parentNode)emojify(n.parentNode)}else if(n.nodeType===1)emojify(n)})}}).observe(document.body,{childList:true,subtree:true,characterData:true})};
+ if(document.body)go();else document.addEventListener("DOMContentLoaded",go)})();
+
+// 일기장 사진: 반전 전엔 그 공연장의 연근이, 반전 후엔 YJ
+const YJPIC={busk:"yjp_acoustic",small:"yjp_chojang",fest:"yjp_chunjang",hall:"yjp_mic",dome:"yjp_bouquet"};
+const YJX={yjp_acoustic:.43,yjp_chojang:.405,yjp_chunjang:.396,yjp_mic:.408,yjp_bouquet:.4};
+function dphoto(v,who,IM,W,BG){const L=LEVELS.find(L=>L.venue===v);const GC={acoustic:[77.2,81.4],chojang:[79.9,80.4],chunjang:[80.5,79.5],acoustic_h:[71.2,83.7],chojang_h:[73.9,82.7],chunjang_h:[74.5,81.8]};const yg=layers(3,W||setWear(v)).filter(n=>!["SF","MOUTH","SQ"].includes(n)).map(n=>GC[n]?`<img src="${IM(n)}" style="transform-origin:${GC[n][0]}% ${GC[n][1]}%;transform:translate(${(50-GC[n][0]).toFixed(1)}%,${(71-GC[n][1]).toFixed(1)}%) rotate(50deg)">`:`<img src="${IM(n)}">`).join("");
+ const B=who==="both";return `<img class="pbg" src="${IM(BG||("t_bg_"+v))}"><div class="who yg${who==="yj"?" off":""}"${B?' style="left:33%;height:80%"':""}>${yg}</div><div class="who yj${who==="yj"||B?"":" off"}"${B?' style="left:67%;height:86%"':""}><img src="${IM(YJPIC[v])}" style="transform:translateX(${((.5-(YJX[YJPIC[v]]||.5))*100).toFixed(1)}%)"></div>`}
+
+// ── 악기 소리 (공연·보스 음악용): 8비트 느낌 대신 따뜻한 악기 톤 + 울림
+const SYN=(()=>{const F=m=>440*Math.pow(2,(m-69)/12);
+ function rev(c,dest,wet){const L=Math.floor(c.sampleRate*2.2),b=c.createBuffer(2,L,c.sampleRate);for(let ch=0;ch<2;ch++){const a=b.getChannelData(ch);for(let i=0;i<L;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/L,3.2)}const cv=c.createConvolver();cv.buffer=b;const g=c.createGain();g.gain.value=wet;cv.connect(g);g.connect(dest);return cv}
+ function env(c,g,t,a,d,v,sus){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);if(sus){g.gain.setValueAtTime(v,t+Math.max(a,d-.12));g.gain.linearRampToValueAtTime(0,t+d)}else g.gain.exponentialRampToValueAtTime(.0005,t+d)}
+ let SHP=null;function shaper(c){if(SHP&&SHP.context===c)return SHP;const n=1024,cu=new Float32Array(n);for(let i=0;i<n;i++){const x=i/(n-1)*2-1;cu[i]=Math.tanh(2.2*x)}SHP=c.createWaveShaper();SHP.curve=cu;return SHP}
+ function osc(c,type,f,det,t,d){const o=c.createOscillator();o.type=type;o.frequency.value=f;if(det)o.detune.value=det;o.start(t);o.stop(t+d+.1);return o}
+ function voice(c,dest,rv,kind,m,t,d,v,send){const f=F(m),g=c.createGain(),lp=c.createBiquadFilter();lp.type="lowpass";lp.Q.value=.7;lp.connect(g);g.connect(dest);if(rv){const s=c.createGain();s.gain.value=send==null?.35:send;g.connect(s);s.connect(rv)}
+  if(kind==="pluck"){d=Math.max(d,.5);[["sawtooth",0,.6],["triangle",1200,.4]].forEach(([ty,dt,a])=>{const o=osc(c,ty,f,dt,t,d),og=c.createGain();og.gain.value=a;o.connect(og);og.connect(lp)});lp.frequency.setValueAtTime(4200,t);lp.frequency.exponentialRampToValueAtTime(520,t+.35);env(c,g,t,.004,d,v)}
+  else if(kind==="ep"){d=Math.max(d,.7);[[1,1],[2,.28],[4,.08]].forEach(([h,a],i)=>{const o=osc(c,"sine",f*h,0,t,d),og=c.createGain();og.gain.setValueAtTime(a,t);if(i)og.gain.exponentialRampToValueAtTime(.001,t+.25*i+.2);o.connect(og);og.connect(lp)});lp.frequency.value=3200;env(c,g,t,.006,d,v)}
+  else if(kind==="lead"){[-9,9].forEach(dt=>{const o=osc(c,"sawtooth",f,dt,t,d);o.connect(lp)});lp.frequency.value=2400;const sh=c.createWaveShaper();sh.curve=shaper(c).curve;lp.disconnect();lp.connect(sh);sh.connect(g);env(c,g,t,.01,d,v*.55,true)}
+  else if(kind==="strings"){const lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=5.2;lg.gain.value=7;lfo.connect(lg);lfo.start(t);lfo.stop(t+d+.2);[-11,0,11].forEach(dt=>{const o=osc(c,"sawtooth",f,dt,t,d+.15);lg.connect(o.detune);o.connect(lp)});lp.frequency.value=1700;env(c,g,t,.14,d+.15,v*.42,true)}
+  else if(kind==="pad"){[-7,7].forEach(dt=>{const o=osc(c,"sawtooth",f,dt,t,d+.2);o.connect(lp)});lp.frequency.value=850;env(c,g,t,.28,d+.2,v*.5,true)}
+  else if(kind==="bass"){const o=osc(c,"triangle",f,0,t,d),o2=osc(c,"sine",f/2,0,t,d),g2=c.createGain();g2.gain.value=.5;o.connect(lp);o2.connect(g2);g2.connect(lp);lp.frequency.value=700;env(c,g,t,.008,d,v)}
+  else {const o=osc(c,"sine",f,0,t,d),o2=osc(c,"triangle",f*2,0,t,d),g2=c.createGain();g2.gain.value=.25;o.connect(lp);o2.connect(g2);g2.connect(lp);lp.frequency.value=4000;env(c,g,t,.006,d,v)}}
+ function nz(c,t,d){const b=c.createBuffer(1,Math.max(1,Math.floor(c.sampleRate*d)),c.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;const s=c.createBufferSource();s.buffer=b;s.start(t);return s}
+ function kick(c,dest,t,v){const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(42,t+.13);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.32);o.connect(g);g.connect(dest);o.start(t);o.stop(t+.34)}
+ function snare(c,dest,rv,t,v){const s=nz(c,t,.2),bp=c.createBiquadFilter(),g=c.createGain();bp.type="bandpass";bp.frequency.value=1900;bp.Q.value=.8;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);s.connect(bp);bp.connect(g);g.connect(dest);if(rv){const r=c.createGain();r.gain.value=.4;g.connect(r);r.connect(rv)}const o=c.createOscillator(),og=c.createGain();o.type="triangle";o.frequency.value=190;og.gain.setValueAtTime(v*.5,t);og.gain.exponentialRampToValueAtTime(.001,t+.08);o.connect(og);og.connect(dest);o.start(t);o.stop(t+.1)}
+ function hat(c,dest,t,v,d){d=d||.05;const s=nz(c,t,d),hp=c.createBiquadFilter(),g=c.createGain();hp.type="highpass";hp.frequency.value=7500;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(hp);hp.connect(g);g.connect(dest)}
+ function cym(c,dest,rv,t,v){const s=nz(c,t,1.8),hp=c.createBiquadFilter(),g=c.createGain();hp.type="highpass";hp.frequency.value=5000;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+1.8);s.connect(hp);hp.connect(g);g.connect(dest);if(rv)g.connect(rv)}
+ return {F,rev,voice,kick,snare,hat,cym}})();
+
+// 트랙패드·마우스로 끌 때 글자/그림이 선택되지 않게
+try{const st=document.createElement("style");st.textContent="*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}img{-webkit-user-drag:none;user-drag:none}";(document.head||document.documentElement).appendChild(st);
+ document.addEventListener("selectstart",e=>{const t=e.target;if(!(t&&t.closest&&t.closest("input,textarea")))e.preventDefault()});
+ document.addEventListener("dragstart",e=>e.preventDefault());}catch(e){}
+
+// 일기 날씨: 날짜로 정해지는 그날의 날씨 (같은 날은 늘 같은 날씨)
+function weather(ds){const d=ds?new Date(ds+"T12:00:00"):new Date(),m=d.getMonth()+1;let h=(d.getFullYear()*372+m*31+d.getDate())*2654435761%1000;
+ const W=(m===12||m<=2)?[["맑음","i_sun"],["흐림","i_cloud"],["눈","i_snow"],["바람","i_wind"],["구름 조금","i_suncloud"]]:(m>=6&&m<=8)?[["맑음","i_sun"],["소나기","i_raindrop"],["구름 조금","i_suncloud"],["무더움","i_sun"],["비","i_raindrop"]]:[["맑음","i_sun"],["구름 조금","i_suncloud"],["비","i_raindrop"],["바람","i_wind"],["흐림","i_cloud"]];
+ return W[h%W.length]}
+function wxHTML(ds){const w=weather(ds);return `<span class="wx"><img src="${w[1]}.webp" alt="">${w[0]}</span>`}
+// 공연장 가는 길 (스토리)
+const ROAD={
+ busk:{t:"거리로 가는 길",l:["물이 찰랑이는 연못을 지나 큰길로 나왔다.","첫 버스킹이라 그런지 자꾸만 설렌다.","연습한 만큼만 하면 돼, 스스로에게 말했다."]},
+ small:{t:"작은 공연장 가는 길",l:["버스를 두 번 갈아타고 골목 끝에 도착했다.","지하 계단을 내려가는데 리허설 소리가 새어 나왔다.","작은 무대라도 오늘은 꼭 특별할 것 같았다."]},
+ fest:{t:"페스티벌 가는 길",l:["햇볕이 쏟아지는 들판에 깃발이 펄럭였다.","출입증을 목에 거니 그제야 실감이 났다.","이렇게 큰 무대는 처음이라 손끝이 간질거렸다."]},
+ hall:{t:"콘서트홀 가는 길",l:["오늘은 제일 아끼는 옷을 꺼내 입었다.","뒷문으로 들어서자 무대 조명이 하나씩 켜지고 있었다.","조명 아래 서면 어떤 기분일까, 숨을 크게 쉬었다."]},
+ dome:{t:"돔 가는 길",l:["역에서부터 같은 노래를 흥얼거리는 사람들이 보였다.","저 멀리 둥근 지붕 위로 불빛이 피어올랐다.","작은 거리에서 시작한 길이 여기까지 이어졌다."]}};
+// 물 주기 전체 클리어 안내
+const ALLCLEAR=["아침부터 은하 너머까지, 모든 하늘을 지나왔어요.","연근이 혼자였다면 절대 못 왔을 길이에요.","이제 모든 단계와 콘텐츠가 열렸어요.","좋아하는 하늘을 골라 언제든 다시 물을 주러 와요."];
+// 크레딧 (아래에서 위로 올라가는 연출)
+const CREDITS=[["h","연근이 키우기"],["s","작은 씨앗이 꿈의 무대에 서기까지"],["g",""],["t","만든이"],["n","키노씽 대연정"],["g",""],["t","그린이"],["n","키노씽 대연정"],["g",""],["t","주인공"],["n","연근이"],["g",""],["t","특별 출연"],["n","YJ"],["g",""],["t","무대"],["n","버스킹 거리 · 소규모 공연장 · 락 페스티벌"],["n","콘서트홀 · 돔 공연장"],["g",""],["t","함께한 친구들"],["n","물방울, 무지개, 연잎, 그리고 반딧불"],["g",""],["t","고마운 사람"],["n","끝까지 물을 준 당신"],["g",""],["g",""],["m","노래는 계속됩니다"]];
+function credits(done){if(document.getElementById("credX"))return;const o=document.createElement("div");o.id="credX";
+ o.innerHTML=`<div class="crs"></div><div class="crw"><div class="crt">${CREDITS.map(([k,v])=>`<div class="c${k}">${v||"&nbsp;"}</div>`).join("")}</div></div><button class="crk">건너뛰기</button>`;
+ const st=document.createElement("style");st.textContent=`#credX{position:fixed;inset:0;z-index:99990;background:radial-gradient(ellipse at 50% 110%,#3a2a5a,#120c22 60%,#07050f);overflow:hidden;opacity:0;transition:opacity .8s;color:#FFE9C8;text-align:center;font-family:inherit}#credX.on{opacity:1}
+#credX .crs{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 70% 20%,#ffe,transparent),radial-gradient(1px 1px at 40% 70%,#fff,transparent),radial-gradient(1.5px 1.5px at 85% 60%,#fde,transparent),radial-gradient(1px 1px at 10% 85%,#fff,transparent),radial-gradient(1px 1px at 55% 45%,#fff,transparent);background-size:240px 240px;opacity:.7;animation:crTw 4s ease-in-out infinite alternate}@keyframes crTw{to{opacity:.35}}
+#credX .crw{position:absolute;left:0;right:0;top:0;bottom:0;mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+#credX .crt{position:absolute;left:0;right:0;top:100%;padding:0 24px}
+#credX .ch{font-size:30px;font-weight:900;letter-spacing:2px;color:#FFE9C8;text-shadow:0 0 18px rgba(255,200,140,.6)}#credX .cs{font-size:13px;opacity:.75;margin-top:6px}#credX .cg{height:34px}#credX .ct{font-size:12px;letter-spacing:3px;color:#C9B5F0;margin-bottom:6px}#credX .cn{font-size:17px;font-weight:700;line-height:1.7}#credX .cm{font-size:20px;font-weight:800;color:#FFD9A8;margin-top:40px}
+#credX .crk{position:absolute;right:16px;bottom:calc(env(safe-area-inset-bottom) + 16px);border:0;border-radius:999px;padding:8px 14px;background:rgba(255,255,255,.14);color:#fff;font:700 12px/1 inherit;font-family:inherit}`;
+ o.appendChild(st);document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add("on"));try{sfx("chime")}catch(e){}
+ let cm=null;try{dispatchEvent(new Event("credon"));if(!load().mute){cm=new Audio("credits_bgm.mp3");cm.loop=true;cm.volume=0;cm.play().catch(()=>{});const vT=.5*MV();let k=0;const fi=setInterval(()=>{k++;cm.volume=Math.min(vT,vT*k/20);if(k>=20)clearInterval(fi)},80)}}catch(e){}
+ const t=o.querySelector(".crt"),H=innerHeight,T=t.offsetHeight+H*.5,dur=Math.max(16,T/45);
+ t.animate([{transform:"translateY(0)"},{transform:`translateY(${-(T+H*.55)}px)`}],{duration:dur*1000,easing:"linear",fill:"forwards"});
+ let gone=0;const end=()=>{if(gone)return;gone=1;o.classList.remove("on");try{if(cm){const v0=cm.volume;let k=0;const fo=setInterval(()=>{k++;cm.volume=Math.max(0,v0*(1-k/10));if(k>=10){clearInterval(fo);cm.pause()}},70)}}catch(e){}setTimeout(()=>{try{dispatchEvent(new Event("credoff"))}catch(e){}},800);setTimeout(()=>{o.remove();done&&done()},800)};
+ o.querySelector(".crk").onclick=e=>{e.stopPropagation();end()};setTimeout(end,dur*1000+600)}
+window.YG={CSETS,weather,wxHTML,ROAD,ALLCLEAR,credits,CURTAIN,ccPrice,ccWear,softAll,fadeAll,TOUR,tourText,tourFee,tourOpen,nxLb,VNm,SYN,SHOP,wallet,water,payShow,VFEE,dset,waitShow,dphoto,YJPIC,buzz,MV,SV,dday,today2,EMO,emoImg,emojify,HOODIE_ADULT,HSH,loopPts,seamless,loopSrc,LAST,DIARY,ro,owned,VER,onVis,SLOTS,VENUES,ITEMS,LEVELS,VSET,VG,EMPTY,today,addWater,grow,canGrow,toNext,prog,next,BGS,STAGES,NAMES,SLOT,load,save,sync,venueOpen,bgOpen,reqText,reqOk,stageIdx,setWear,layers,sfx,bindTap,ctx};
+})();
