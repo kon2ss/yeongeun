@@ -1,6 +1,6 @@
 // 연근이 키우기 공통: 저장, 성장·해금 규칙, 캐릭터 레이어, 효과음
 (function(){
-const VER="v3.6.13";
+const VER="v3.6.14";
 const SLOTS=[["head","머리"],["face","얼굴"],["neck","목장식"],["clothes","상의"],["legs","하의"],["hand","손"]];
 const NAMES={silkhat:"금빛 리본 실크햇",gpants:"금줄 무대 바지",starband:"별 머리띠",goldtie:"금빛 넥타이",navyjacket:"밤하늘 재킷",navypants:"밤하늘 바지",starwand:"별 요술봉",flowercrown:"벚꽃 화관",pinkvest:"벚꽃 니트 조끼",creamshorts:"크림 반바지",lightstick:"분홍 응원봉",wguitar:"화이트 골드 기타",laptop:"연잎 노트북",bucket:"벙거지 모자",catphone:"고양이 헤드폰",cap:"분홍 야구모자",blacksg:"까만 선글라스",heartsg:"하트 선글라스",raincoat:"노란 우비",goldjacket:"반짝 금빛 재킷",micstand:"스탠드 마이크",keytar:"키타",straw:"밀짚모자",pick:"피크 목걸이",overall:"멜빵바지",chojang:"초장이",beanie:"털모자",glasses:"동그란 안경",pianoscarf:"건반 목도리",knitvest:"니트 조끼",chunjang:"춘장이",noteclip:"음표 핀",headset:"헤드셋 마이크",medal:"금메달",cape:"망토",crown:"왕관",sunglasses:"선글라스",bowtie:"나비넥타이",sequin:"스팽글 조끼",mic:"마이크",
  acoustic:"통기타",headphone:"헤드폰",beret:"베레모",scarf:"목도리",ukulele:"우쿨렐레",jazzmaster:"재즈마스터",notebook:"작곡 노트",lp:"LP판",apron:"앞치마",hoodie:"후드티",bouquet:"꽃다발",suit:"정장 재킷",tie:"넥타이",leather:"가죽 재킷",starglasses:"별 선글라스",
@@ -66,7 +66,7 @@ const BGS=[
  {id:"pond",name:"연못 무대",req:null},
  {id:"busk",name:"버스킹",venue:"busk"},{id:"small",name:"소규모 공연장",venue:"small"},{id:"fest",name:"락 페스티벌",venue:"fest"},
  {id:"hall",name:"콘서트홀",venue:"hall"},{id:"dome",name:"돔 공연장",venue:"dome"},
- {id:"studio",name:"작업실",req:{lv:1}}];
+ {id:"studio",name:"작업실",req:{lv:1}}];TOUR.forEach((T,i)=>BGS.push({id:T.b,name:T.c,tour:i}));
 const BDAY=null; // YJ 생일 "MM-DD" 로 넣으면 그날 열림 (확인된 날짜만)
 const STAGES=[{n:"씨앗"},{n:"싹틈"},{n:"아기연근이"},{n:"연근이"},{n:"연잎 난 연근"},{n:"연꽃 핀 연근"}];
 const KEY="ygState";
@@ -115,7 +115,7 @@ function ccSet(id){return CSETS.find(x=>x.id===id)||CSETS[0]}
 function ccPrice(s,id){const C=ccSet(id),own=s?owned(s):[];const miss=C.items.filter(i=>!own.includes(i));const full=miss.reduce((a,i)=>a+SHOP.find(x=>x.id===i).price,0);return {miss,full,set:Math.round(full*.9/10)*10}}
 function ccWear(id){const w=Object.assign({},EMPTY);ccSet(id).items.forEach(i=>w[SLOT[i]]=i);return w}
 function owned(s){return s.dev?ITEMS.map(i=>i.id).concat(SHOP.map(i=>i.id)):s.got}
-function bgOpen(b,s){if(s.dev)return true;if(b.venue)return LEVELS.findIndex(L=>L.venue===b.venue)<=s.lv;return reqOk(b.req,s)}
+function bgOpen(b,s){if(s.dev)return true;if(b.tour!=null)return ((s.tour||{}).done||[]).includes(b.tour);if(b.venue)return LEVELS.findIndex(L=>L.venue===b.venue)<=s.lv;return reqOk(b.req,s)}
 function VNm(n){return /공연장$/.test(n)?n:n+" 공연장"}
 function ro(w){const c=w.charCodeAt(w.length-1)-44032;if(c<0||c>11171)return w+"(으)로";const j=c%28;return w+(j===0||j===8?"로":"으로")}
 function stageIdx(s){return LEVELS[s.lv].st}
