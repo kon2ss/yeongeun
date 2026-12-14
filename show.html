@@ -445,4 +445,4 @@ tap($("use"),()=>{const s=YG.load();s.bg=K;YG.save(s);$("cp").textContent="í™ˆ ë
 YG.bindTap();
 const hh=location.hash.slice(1).split("&"),h=hh[0];if(h&&!S.dev&&!S.shown.includes(h)&&!(S.paid||[]).includes(h)&&YG.water(S)<(YG.VFEE[h]||0))location.replace("home.html");else if(h&&SET[h]&&YG.venueOpen(h,S)){if(hh.includes("go")){$("menu").style.display="none";quick(h)}else menu(h)}else menu();
 }
-</script><script>if(/^https?:/.test(location.protocol)&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script></body></html>
+</script><script>if(/^https?:/.test(location.protocol)&&"serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{});addEventListener("load",()=>setTimeout(()=>{navigator.serviceWorker.ready.then(r=>r.active&&r.active.postMessage("precache")).catch(()=>{})},8000))}</script></body></html>

@@ -747,4 +747,4 @@ tap($("bye"),()=>{$("bye").classList.remove("on");intro()});
  const check=()=>{if(imgsDone())requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(send,60)));else setTimeout(check,50)};
  if(document.readyState==="complete")check();else addEventListener("load",check);setTimeout(send,2500)})();
 </script>
-<script>if(/^https?:/.test(location.protocol)&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script></body></html>
+<script>if(/^https?:/.test(location.protocol)&&"serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{});addEventListener("load",()=>setTimeout(()=>{navigator.serviceWorker.ready.then(r=>r.active&&r.active.postMessage("precache")).catch(()=>{})},8000))}</script></body></html>
