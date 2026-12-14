@@ -695,6 +695,8 @@ FG.forEach(([id])=>{const el=$(id);if(el){el.addEventListener("touchend",()=>fgD
 // 공연장 바로가기로 이미 다녀왔으면 공연장 안내는 하지 않음
 if((S.shown||[]).length){S.fg=S.fg||{};S.fg.nShow=1}
 function a2hs(){try{const app=!!(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.ready);const sa=navigator.standalone||matchMedia("(display-mode: standalone)").matches;if(app||sa||localStorage.getItem("a2hs"))return;const d=document.createElement("div");d.id="a2hs";d.innerHTML=`<button>알겠어요</button>📲 <b>홈 화면에 추가</b>해서 앱처럼 열어 주세요. 세이브가 더 안전하게 지켜져요.<br><small>사파리: 아래 공유 버튼 → 홈 화면에 추가</small>`;document.body.appendChild(d);d.querySelector("button").onclick=()=>{localStorage.setItem("a2hs","1");d.remove()}}catch(e){}}
+function pendingWater(){try{const p=JSON.parse(localStorage.getItem("ygPending")||"null");if(!p||!(p.w>0))return;localStorage.removeItem("ygPending");S=YG.load();YG.addWater(S,p.w);YG.save(S);setTimeout(()=>{msg("지난번 물 주기에서 모은 물방울 "+p.w+"개를 챙겨 왔어요",2800);try{render()}catch(e){}},1500)}catch(e){}}
+pendingWater();
 function begin(){introDone=true;setTimeout(a2hs,5000);if(!S.dug&&!S.total&&!S.lv&&!(S.shown||[]).length)buryOn();shopUI();setTimeout(shopIntro,1400);bgmOn();fit();setTimeout(fit,400);
  if(!S.tutDone&&!S.total&&!S.shown.length)setTimeout(()=>tutorial(0),700);else S.tutDone=1;
  if(S.twist===1)setTimeout(pointDiary,600);
