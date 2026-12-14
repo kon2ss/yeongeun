@@ -192,6 +192,7 @@ body{animation:pgIn .4s ease-out}@keyframes pgIn{from{opacity:0}}
 #road .rbx{width:86%;max-width:360px;text-align:center;color:#FFE9C8;margin-top:18px}#road small{font-size:12px;letter-spacing:3px;color:#C9B5F0}#road h3{margin:6px 0 12px;font-size:22px}#road p{min-height:5.4em;margin:0 0 16px;font-size:15px;line-height:1.8;opacity:.92}
 #road button{border:0;border-radius:999px;padding:12px 30px;font:800 15px/1 inherit;font-family:inherit;background:#FFE9C8;color:#4A362A}
 .wx{display:inline-flex;align-items:center;gap:3px;margin-left:6px}.wx img{width:16px;height:16px;object-fit:contain}
+html,body{overscroll-behavior:none;overflow:hidden;height:100%;width:100%;position:fixed;inset:0}
 </style></head><body><div id="st">
 <div id="bg"><img id="bgimg" alt=""><div id="led">YJ</div><div class="beam" style="left:14%"></div><div class="beam r" style="right:14%"></div><div class="beam" style="left:39%;animation-delay:-.6s"></div></div>
 <div id="vig"></div><div id="dust"></div><div id="dim"></div><div id="lamp"></div><div id="flash"></div><div id="spot"></div><div id="shadow"></div>
@@ -443,4 +444,4 @@ tap($("use"),()=>{const s=YG.load();s.bg=K;YG.save(s);$("cp").textContent="í™ˆ ë
 YG.bindTap();
 const hh=location.hash.slice(1).split("&"),h=hh[0];if(h&&!S.dev&&!S.shown.includes(h)&&!(S.paid||[]).includes(h)&&YG.water(S)<(YG.VFEE[h]||0))location.replace("home.html");else if(h&&SET[h]&&YG.venueOpen(h,S)){if(hh.includes("go")){$("menu").style.display="none";quick(h)}else menu(h)}else menu();
 }
-</script></body></html>
+</script><script>if(/^https?:/.test(location.protocol)&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script></body></html>
