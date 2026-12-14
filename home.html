@@ -343,7 +343,7 @@ function giftIc(id){const it=YG.ITEMS.find(x=>x.id===id);if(!it)return "";const 
 function giftLb(lv){const L=YG.LEVELS[lv]||{};return L.venue?L.n+" 선물":"성장 선물"}
 function giftMsg(lv){const L=YG.LEVELS[lv]||{};return L.venue?YG.VNm(L.n)+"이 열리면 선물로 받아요":(YG.STAGES[L.st]||{}).n+" 모습이 되면 선물로 받아요"}
 function rewards(i){const L=YG.LEVELS[i];return (L.venue?YG.VSET[L.venue]:[]).concat(L.gift||[])}
-function growUI(total){try{shopUI()}catch(e){}const tot=total==null?S.total:total,nx=YG.next(S),cur=YG.LEVELS[S.lv];$("drops").textContent="💧 "+Math.max(0,tot-cur.at).toLocaleString();
+function growUI(total){try{shopUI()}catch(e){}const tot=total==null?S.total:total,nx=YG.next(S),cur=YG.LEVELS[S.lv];$("drops").textContent="💧 "+(S.inf&&S.dev?"∞":Math.max(0,tot-cur.at).toLocaleString());
  if(!nx){$("gl").innerHTML=`<b>${cur.icon} ${cur.n}</b> · 꿈의 무대 도착!`;$("gp").textContent="💗";$("gb").style.width="100%"}
  else{const a=cur.at,left=Math.max(0,nx.at-tot);$("gl").innerHTML=`${cur.icon} ${cur.n}${S.view!=null?" (미리보기)":""} <span style="color:#C9B193">→</span> <b>${YG.nxLb(S)}</b>`;
   {const wv=YG.waitShow(S),fee=wv?(YG.VFEE[wv.venue]||0):0,w=Math.max(0,tot-a);if(wv){$("gl").innerHTML=`<b>${cur.icon} ${cur.n}</b>`;$("gp").textContent=w>=fee?"🎤 공연장 가기!":"💧 "+(fee-w)+" 더";$("gb").style.width=Math.min(100,w/Math.max(1,fee)*100)+"%"}else{$("gp").textContent=left?"💧 "+left:"💧 준비 완료!";$("gb").style.width=Math.min(100,(tot-a)/(nx.at-a)*100)+"%"}}
@@ -473,12 +473,12 @@ function render(){setTimeout(()=>{if(curSheet)fit()},0);const b=$("shBody");
 }
  else if(curSheet==="dev"){$("shT").textContent="🛠 개발자";tabs([]);
   b.innerHTML=`<div class="sec">모드</div><div class="dv"><button id="dvOn" class="${S.dev?"on":""}">개발자 모드 ${S.dev?"켬":"끔"}</button><button id="dvSfx" class="${S.sfx?"on":""}">효과음 ${S.sfx?"켬":"끔"}</button></div>
-  <div class="sec">물방울 · 성장 (물 주기 끝나고 홈에 온 것처럼)</div><div class="dv"><button data-w="30">💧 +30</button><button id="dvNext">💧 다음 성장까지 채우기</button><button id="dvLvD">단계 -1</button><button id="dvLvU">단계 +1</button></div>
+  <div class="sec">물방울 · 성장 (물 주기 끝나고 홈에 온 것처럼)</div><div class="dv"><button id="dvInf" class="${S.inf?"on":""}">💧 물방울 무한 ${S.inf?"켬":"끔"}</button><button id="dvNext">💧 다음 성장까지 채우기</button><button id="dvLvD">단계 -1</button><button id="dvLvU">단계 +1</button></div>
   <div class="sec">성장 단계 미리보기</div><div class="dv">${[0,2,3].map(i=>`<button data-st="${i}" class="${S.view===i?"on":""}">${YG.STAGES[i].n}</button>`).join("")}<button data-st="-1">실제 단계</button></div>
   <div class="sec">일기장 · 공연</div><div class="dv"><button id="dvShown">첫 공연 다시 보기로 되돌리기</button><button id="dvTw1">돔 끝난 직후로 (일기 반짝)</button><button id="dvTw0">일기 반전 되돌리기</button></div>
   <div class="sec">해금 (개발자 모드일 때)</div><div class="dv">${[["dvDiary","📔 일기"],["dvVenue","🎤 공연장"],["dvShop","커튼콜 가게"]].map(([k,n])=>`<button data-dk="${k}" class="${S[k]!==false?"on":""}">${n} ${S[k]!==false?"열림":"잠금"}</button>`).join("")}</div><div class="dv"><button id="dvAll">전부 열기</button><button id="dvReset" class="warn">처음부터 (초기화)</button></div>`;
   b.querySelectorAll("[data-dk]").forEach(x=>tap(x,()=>{const k=x.dataset.dk;S[k]=S[k]===false?true:false;YG.save(S);shopUI();growUI();render()}));tap($("dvOn"),()=>{S.dev=!S.dev;YG.save(S);devChip();shopUI();$("ver").textContent=YG.VER+(S.dev?" · 개발자":"");if(!S.dev){YG.ITEMS.forEach(it=>{if(!S.got.includes(it.id)&&S.wear[it.slot]===it.id)S.wear[it.slot]=""});if(!YG.bgOpen(YG.BGS.find(b=>b.id===S.bg)||{},S))S.bg="pond";YG.save(S);setBg()}draw();growUI();msg(S.dev?"🛠 개발자 모드: 전부 열림":"원래 진행으로 돌아왔어요",1400);render()});
-  tap($("dvSfx"),()=>{S.sfx=!S.sfx;YG.save(S);render()});
+  tap($("dvSfx"),()=>{S.sfx=!S.sfx;YG.save(S);render()});tap($("dvInf"),()=>{S.inf=!S.inf;YG.save(S);shopUI();growUI();draw();msg(S.inf?"💧 물방울 무한":"물방울 무한 끔",1200);render()});
   b.querySelectorAll("button[data-w]").forEach(el=>tap(el,()=>{closeSheet();YG.addWater(S,+el.dataset.w);YG.save(S);arrive()}));
   tap($("dvNext"),()=>{const nx=YG.next(S);if(!nx){msg("이미 끝까지 자랐어요");return}closeSheet();YG.addWater(S,Math.max(1,nx.at-S.total));YG.save(S);arrive()});
   tap($("dvLvU"),()=>{S.lv=Math.min(YG.LAST,S.lv+1);S.total=Math.max(S.total,YG.LEVELS[S.lv].at);YG.sync(S);YG.save(S);growUI();draw();render()});

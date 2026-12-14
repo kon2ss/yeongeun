@@ -1,6 +1,6 @@
 // 연근이 키우기 공통: 저장, 성장·해금 규칙, 캐릭터 레이어, 효과음
 (function(){
-const VER="v3.6.6";
+const VER="v3.6.7";
 const SLOTS=[["head","머리"],["face","얼굴"],["neck","목장식"],["clothes","상의"],["legs","하의"],["hand","손"]];
 const NAMES={silkhat:"금빛 리본 실크햇",gpants:"금줄 무대 바지",starband:"별 머리띠",goldtie:"금빛 넥타이",navyjacket:"밤하늘 재킷",navypants:"밤하늘 바지",starwand:"별 요술봉",flowercrown:"벚꽃 화관",pinkvest:"벚꽃 니트 조끼",creamshorts:"크림 반바지",lightstick:"분홍 응원봉",wguitar:"화이트 골드 기타",laptop:"연잎 노트북",bucket:"벙거지 모자",catphone:"고양이 헤드폰",cap:"분홍 야구모자",blacksg:"까만 선글라스",heartsg:"하트 선글라스",raincoat:"노란 우비",goldjacket:"반짝 금빛 재킷",micstand:"스탠드 마이크",keytar:"키타",straw:"밀짚모자",pick:"피크 목걸이",overall:"멜빵바지",chojang:"초장이",beanie:"털모자",glasses:"동그란 안경",pianoscarf:"건반 목도리",knitvest:"니트 조끼",chunjang:"춘장이",noteclip:"음표 핀",headset:"헤드셋 마이크",medal:"금메달",cape:"망토",crown:"왕관",sunglasses:"선글라스",bowtie:"나비넥타이",sequin:"스팽글 조끼",mic:"마이크",
  acoustic:"통기타",headphone:"헤드폰",beret:"베레모",scarf:"목도리",ukulele:"우쿨렐레",jazzmaster:"재즈마스터",notebook:"작곡 노트",lp:"LP판",apron:"앞치마",hoodie:"후드티",bouquet:"꽃다발",suit:"정장 재킷",tie:"넥타이",leather:"가죽 재킷",starglasses:"별 선글라스",
@@ -81,7 +81,7 @@ function load(){let s={},raw=null;try{raw=localStorage.getItem(KEY);s=JSON.parse
  if(o.wear.clothes==="overall"){o.wear.clothes="";o.wear.legs="overall"}
  if(o.wear.hand==="lp")o.wear.hand="";
  return o}
-let _cT=0;function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}
+let _cT=0;function save(s){try{if(s&&s.inf&&s.dev&&LEVELS[s.lv]&&(s.total||0)<LEVELS[s.lv].at)s.total=LEVELS[s.lv].at}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}
  try{if(window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.cloudSave){clearTimeout(_cT);_cT=setTimeout(()=>{const c=Object.assign({},s);delete c.album;c._t=Date.now();webkit.messageHandlers.cloudSave.postMessage(JSON.stringify(c))},1500)}}catch(e){}}
 function reqOk(r,s){if(!r)return true;if(r.lv!=null)return s.lv>=r.lv;if(r.months)return r.months.includes(new Date().getMonth()+1);
  if(r.bday){if(!BDAY)return false;const d=new Date(),m=String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");return m===BDAY}return false}
@@ -102,7 +102,7 @@ function grow(s){if(!canGrow(s))return null;s.lv++;const L=LEVELS[s.lv];
 function sync(s){const add=[];ITEMS.forEach(it=>{if(it.lv<=s.lv&&!s.got.includes(it.id)){s.got.push(it.id);add.push(it.id)}});return add}
 function venueOpen(v,s){return (s.dev&&s.dvVenue!==false)||LEVELS.findIndex(L=>L.venue===v)<=s.lv}
 const SHOP=[["cap",300],["blacksg",300],["bucket",400],["heartsg",500],["raincoat",600],["catphone",800],["laptop",700],["micstand",900],["goldjacket",1200],["silkhat",1000],["gpants",800],["starband",900],["goldtie",600],["navyjacket",1200],["navypants",800],["starwand",1000],["flowercrown",900],["pinkvest",1000],["creamshorts",700],["lightstick",900],["keytar",1500],["wguitar",2000]].map(([id,p])=>({id,price:p,slot:SLOT[id],name:NAMES[id]}));
-function water(s){return Math.max(0,(s.total||0)-LEVELS[s.lv].at)}
+function water(s){if(s.inf&&s.dev)return 999999;return Math.max(0,(s.total||0)-LEVELS[s.lv].at)}
 function wallet(s){return water(s)}
 // 첫 공연 입장료(처음 한 번만): 물방울은 쓰면 사라져요
 const VFEE={busk:0,small:0,fest:0,hall:0,dome:0}; // 공연은 언제나 무료
