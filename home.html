@@ -388,9 +388,10 @@ const bgm=$("bgm");bgm.volume=.45;let bgB=null,bgS=null,bgWant=false;
  else{const x=new XMLHttpRequest();x.open("GET",u);x.responseType="arraybuffer";x.onload=()=>{if(x.response&&x.response.byteLength)dec(x.response)};x.send()}}catch(e){}})();
 let bgG=null;function bgmOn(){bgWant=true;if(S.mute||G||!introDone||!S.tutDone&&!S.total&&!(S.shown||[]).length)return;if(bgB){const ac=YG.ctx();if(!ac||bgS)return;bgS=YG.loopSrc(ac,bgB,"bgm_home");const g=ac.createGain();g.gain.setValueAtTime(0,ac.currentTime);g.gain.linearRampToValueAtTime(.45*YG.MV(),ac.currentTime+1.8);bgG=g;bgS.connect(g);g.connect(ac.destination);bgS.start();return}}
 function bgmOff(){if(bgS){const s0=bgS,g0=bgG,ac=YG.ctx();try{g0.gain.cancelScheduledValues(ac.currentTime);g0.gain.setValueAtTime(g0.gain.value,ac.currentTime);g0.gain.linearRampToValueAtTime(0,ac.currentTime+.3);setTimeout(()=>{try{s0.stop()}catch(e){}},330)}catch(e){try{s0.stop()}catch(_){}}}bgS=null;bgm.pause()}
-function devChip(){$("dev").style.display=S.dev?"":"none"}devChip();
+const DEVOK=(()=>{try{if(!/^https?:$/.test(location.protocol))return true;if(/[?&]dev\b/.test(location.search))localStorage.setItem("ygDevOK","1");return localStorage.getItem("ygDevOK")==="1"}catch(e){return false}})();if(!DEVOK&&S.dev){S.dev=false;YG.save(S)}
+function devChip(){$("dev").style.display=S.dev&&DEVOK?"":"none";try{$("ver").textContent=YG.VER+(S.dev?" · 개발자":"")}catch(e){}}devChip();
 tap($("cfg"),()=>openSheet("cfg"));
-{let t=0;const v=$("top").querySelector("h1");v.addEventListener("pointerdown",()=>{t=setTimeout(()=>{YG.sfx("unlock");openSheet("dev")},1200)});["pointerup","pointerleave","pointercancel"].forEach(e=>v.addEventListener(e,()=>clearTimeout(t)))}
+{let t=0;const v=$("top").querySelector("h1");v.addEventListener("pointerdown",()=>{if(!DEVOK)return;t=setTimeout(()=>{YG.sfx("unlock");openSheet("dev")},1200)});["pointerup","pointerleave","pointercancel"].forEach(e=>v.addEventListener(e,()=>clearTimeout(t)))}
 addEventListener("pointerup",()=>{const c=YG.ctx();if(introDone&&!S.mute&&!G&&!bgS)bgmOn()});
 YG.bindTap();
 // 시트
@@ -731,7 +732,7 @@ tap($("iCont"),()=>{if($("iCont").disabled)return;closeIntro()});
 tap($("iNew"),()=>{{const hasP=((S.total||0)>0||(S.got||[]).length>0||(S.lv||0)>0||(S.shown||[]).length>0||S.tutDone||S.dug);if(hasP&&!$("iNew")._c){$("iNew")._c=1;$("iNew").textContent="정말 처음부터? 한 번 더";$("iSay").textContent="모은 게 다 사라져…";setTimeout(()=>{$("iNew")._c=0;$("iNew").textContent="처음부터 다시"},2200);return}
   const keep={mute:S.mute,sfx:S.sfx};window.__cloud=null;try{localStorage.removeItem("ygState");sessionStorage.clear()}catch(e){}S=YG.load();Object.assign(S,keep);YG.save(S);try{const c=Object.assign({},S);delete c.album;c._t=Date.now();webkit.messageHandlers.cloudSave.postMessage(JSON.stringify(c))}catch(e){}try{sessionStorage.setItem("ygIntro","1")}catch(e){}
   // 새로고침 없이 그 자리에서 처음 상태로 (앱에서 새로고침이 안 먹혀 예전 연근이가 남던 문제)
-  $("iNew")._c=0;FIRST=true;clearTimeout(ptT);pointAt=null;placePoint();document.querySelectorAll("#nav .pulse").forEach(b=>b.classList.remove("pulse"));try{if(curSheet)closeSheet()}catch(e){}setBg();draw();growUI();lookIcon();try{diaryUI()}catch(e){}YG.sfx("close");closeIntro();return}
+  $("iNew")._c=0;FIRST=true;clearTimeout(ptT);pointAt=null;placePoint();document.querySelectorAll("#nav .pulse").forEach(b=>b.classList.remove("pulse"));try{if(curSheet)closeSheet()}catch(e){}setBg();draw();growUI();lookIcon();try{diaryUI()}catch(e){}try{devChip()}catch(e){}YG.sfx("close");closeIntro();return}
  YG.save(S);setBg();draw();growUI();lookIcon();closeIntro()});
 tap($("toIntro"),()=>{if(G)return;if(curSheet)closeSheet();bgmOff();introDone=false;YG.sfx("close");intro()});
 addEventListener("credon",()=>{try{bgmOff()}catch(e){}});addEventListener("credoff",()=>{try{bgmOn()}catch(e){}});
