@@ -284,7 +284,8 @@ html,body{overscroll-behavior:none;overflow:hidden;height:100%;width:100%;positi
 <audio id="bgm" src="bgm_home.mp3" loop preload="auto" playsinline></audio>
 </div>
 <script src="common.js"></script>
-<script>
+<script>if(typeof YG==="undefined"){try{if(!sessionStorage.getItem("ygRL")){sessionStorage.setItem("ygRL","1");location.replace(location.pathname+"?r="+Date.now()+location.hash)}}catch(_){}throw new Error("YG 불러오기 실패")}try{sessionStorage.removeItem("ygRL")}catch(_){}
+
 onerror=(m,s,l)=>{const e=document.getElementById("err");e.style.display="block";e.textContent="오류: "+m+" ("+l+")"};
 {
 const $=i=>document.getElementById(i),IM=n=>n+".webp";try{const R=document.documentElement.style;R.setProperty("--lk","url("+IM("i_lock")+")");R.setProperty("--tgon","url("+IM("i_tg_on")+")");R.setProperty("--tgoff","url("+IM("i_tg_off")+")");R.setProperty("--thumb","url("+IM("i_drop")+")")}catch(e){};

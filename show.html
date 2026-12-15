@@ -217,7 +217,8 @@ html,body{overscroll-behavior:none;overflow:hidden;height:100%;width:100%;positi
 <audio id="aMur" src="dome_murmur.mp3" loop preload="auto" playsinline></audio><audio id="aChe" src="dome_cheer.mp3" preload="auto" playsinline></audio><audio id="aSong" src="dome_song.mp3" preload="auto" playsinline></audio><audio id="aShort" src="dome_short.mp3" preload="auto" playsinline></audio><audio id="aSil" src="silence.mp3" loop preload="auto" playsinline></audio>
 </div>
 <script src="common.js"></script>
-<script>
+<script>if(typeof YG==="undefined"){try{if(!sessionStorage.getItem("ygRL")){sessionStorage.setItem("ygRL","1");location.replace(location.pathname+"?r="+Date.now()+location.hash)}}catch(_){}throw new Error("YG 불러오기 실패")}try{sessionStorage.removeItem("ygRL")}catch(_){}
+
 {
 const $=i=>document.getElementById(i),st=$("st"),U=n=>(window.__F&&__F[n+".webp"])||n+".webp",IM=n=>n+".webp";try{document.documentElement.style.setProperty("--lk","url("+IM("i_lock")+")")}catch(e){};
 let S=YG.load();
