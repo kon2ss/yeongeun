@@ -584,7 +584,7 @@ function reward(r){const L=YG.LEVELS[r.lv],grew=r.lv>0&&L.st>YG.LEVELS[r.lv-1].s
  const nx2=YG.next(S);const fee=r.venue?(YG.VFEE[r.venue]||0):0,canS=r.venue&&YG.water(S)>=fee;$("wkP").textContent=r.venue?(canS?`이제 ${YG.VNm(L.n)}에 갈 수 있어요`:`첫 공연에는 💧${fee}방울이 필요해요 · ${fee-YG.water(S)}방울 더 모아 봐요`):nx2&&nx2.venue?`아직 물방울이 부족해요\n물방울을 모아 ${(YG.STAGES[nx2.st]||{}).n||nx2.n}로 성장시켜 주세요`:"다음 성장도 기대해 줘";
  $("wkB").innerHTML=(canS?`<button class="x" id="wkS" style="background:#D6CFF5;color:#3C3489">공연장 가기</button><button class="x" id="wkX">나중에</button>`:`<button class="x" id="wkX">좋아!</button>`);
  $("wake").classList.add("on");try{sessionStorage.removeItem("ygAutoShow")}catch(e){}$("wake")._t=Date.now();
- tap($("wkX"),()=>{if(Date.now()-($("wake")._t||0)<700)return;$("wake").classList.remove("on");setTimeout(()=>{if(!G&&!YG.canGrow(S)&&!r.venue)talk()},350);if(!YG.canGrow(S))setTimeout(()=>{if(!G)bgShowcase()},900);if(YG.canGrow(S)){setTimeout(startGrow,500);return}if(r.venue)guideShow()});
+ tap($("wkX"),()=>{if(Date.now()-($("wake")._t||0)<700)return;$("wake").classList.remove("on");if(grew&&L.st===2&&!(S.album||[]).length&&!(S.fg||{}).snap&&!YG.canGrow(S)){setTimeout(()=>{if(G)return;$("bub").style.visibility="";say("아기 연근이 됐어! 사진 버튼으로 찍어 줘",1);pointLater($("snap"),()=>!busyUI())},700);return}setTimeout(()=>{if(!G&&!YG.canGrow(S)&&!r.venue)talk()},350);if(!YG.canGrow(S))setTimeout(()=>{if(!G)bgShowcase()},900);if(YG.canGrow(S)){setTimeout(startGrow,500);return}if(r.venue)guideShow()});
  if(canS)tap($("wkS"),()=>{if(Date.now()-($("wake")._t||0)<700)return;$("wake").classList.remove("on");if(S.hint===r.venue){S.hint="";YG.save(S)}goShow("show.html#"+r.venue+"&go")})}
 function goShow(u){bgmOff();YG.leave(u)}
 function guideShow(){$("nShow").classList.add("pulse");say("공연 버튼을 눌러 봐!");pointLater($("nShow"))}
@@ -714,7 +714,7 @@ function bgShowcase(){try{const nn=bgNew().filter(x=>!(S.bgShow||[]).includes(x)
    tap($("wkX"),()=>{if(Date.now()-$("wake")._t<500)return;$("wake").classList.remove("on");back();setTimeout(()=>{if(!(S.fg||{}).nBgs){$("bub").style.visibility="";say("배경에서 바꿔 볼 수 있어!",1);pointLater($("nBgs"))}},800);setTimeout(bgShowcase,1200)})},1400)});
  return true}catch(e){return false}}
 // 처음 하는 것들: 버튼을 손가락으로 한 번씩 안내 (눌러 보면 다시 안 함)
-const FG=[["tourB",()=>!!S.ending&&!((S.tour||{}).done||[]).length,"앙코르 투어가 열렸어! 하루에 한 곳씩 공연하러 가자"],["nItems",()=>(S.got||[]).length>0,"코스튬에서 새 옷을 입혀 줘!"],["nBgs",()=>(S.bgSeen||[]).length>1||bgNew().length>0,"배경을 바꿔 볼 수 있어!"],["alb",()=>(S.album||[]).length>0,"앨범에 사진이 모였어!"]];
+const FG=[["snap",()=>YG.stageIdx(S)>=2&&!(S.album||[]).length,"아기 연근이 됐어! 사진 버튼으로 찍어 줘"],["tourB",()=>!!S.ending&&!((S.tour||{}).done||[]).length,"앙코르 투어가 열렸어! 하루에 한 곳씩 공연하러 가자"],["nItems",()=>(S.got||[]).length>0,"코스튬에서 새 옷을 입혀 줘!"],["nBgs",()=>(S.bgSeen||[]).length>1||bgNew().length>0,"배경을 바꿔 볼 수 있어!"],["alb",()=>(S.album||[]).length>0,"앨범에 사진이 모였어!"]];
 function fgDone(id){S.fg=S.fg||{};if(S.fg[id])return;S.fg[id]=1;YG.save(S);if(pointAt===$(id)){pointAt=null;placePoint()}}
 function firstGuide(){if(busyUI()||pointAt||!introDone)return;for(const [id,ok,t] of FG){if((S.fg||{})[id])continue;let c=false;try{c=ok()}catch(e){}if(!c||!$(id))continue;$("bub").style.visibility="";say(t,1);pointLater($(id),()=>!busyUI());return}}
 FG.forEach(([id])=>{const el=$(id);if(el){el.addEventListener("touchend",()=>fgDone(id),true);el.addEventListener("click",()=>fgDone(id),true)}});
