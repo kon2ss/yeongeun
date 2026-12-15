@@ -418,9 +418,10 @@ function quick(k){setCur(k);const C=SET[k];$("bgimg").src=IM(TOUR_B||C.bg);crowd
  tap($("qsB"),()=>{q.remove();go(k)});if(YG.ROAD[k]&&(!S.shown.includes(k)||location.hash.includes("tour")))roadScene(k)}
 function roadScene(k){const _tg=location.hash.includes("tour")?(YG.TOUR[(YG.load().tourGo)]||{}).r:null,R=_tg||YG.ROAD[k],o=document.createElement("div");o.id="road";const tour=location.hash.includes("tour");
  const _tb=tour?(YG.TOUR[(YG.load().tourGo)]||{}).b:null;o.innerHTML=`<div class="rimg"><img src="${IM(_tb||("t_bg_"+k))}"></div><div class="rbx"><small>${tour?"투어 · 가는 길":"공연 가는 길"}</small><h3>${R.t}</h3><p></p><button>도착!</button></div>`;st.appendChild(o);
- try{YG.sfx("whoosh")}catch(e){}const p=o.querySelector("p"),b=o.querySelector("button");b.style.visibility="hidden";let li=0,ci=0,txt="";
- const iv=setInterval(()=>{const L=R.l[li];if(!L){clearInterval(iv);b.style.visibility="";return}ci++;p.innerHTML=(txt+L.slice(0,ci)).replace(/\n/g,"<br>");if(ci%4===0)try{YG.sfx("step")}catch(e){}if(ci>=L.length){txt+=L+"\n";li++;ci=0}},60);
- tap(o,()=>{if(b.style.visibility==="hidden"){clearInterval(iv);p.innerHTML=R.l.join("<br>");b.style.visibility="";return}clearInterval(iv);try{YG.sfx("page")}catch(e){}o.classList.add("out");setTimeout(()=>o.remove(),450)})}
+ const p=o.querySelector("p"),b=o.querySelector("button");let li=0,ci=0,txt="",iv=null,wait=/^https?:$/.test(location.protocol);
+ const startR=()=>{try{YG.sfx("whoosh")}catch(e){}b.textContent="도착!";b.style.visibility="hidden";iv=setInterval(()=>{const L=R.l[li];if(!L){clearInterval(iv);b.style.visibility="";return}ci++;p.innerHTML=(txt+L.slice(0,ci)).replace(/\n/g,"<br>");if(ci%4===0)try{YG.sfx("step")}catch(e){}if(ci>=L.length){txt+=L+"\n";li++;ci=0}},60);loops.push(iv)};
+ if(wait)b.textContent="▶ 출발";else startR();
+ tap(o,()=>{if(wait){wait=false;startR();return}if(b.style.visibility==="hidden"){clearInterval(iv);p.innerHTML=R.l.join("<br>");b.style.visibility="";return}clearInterval(iv);try{YG.sfx("page")}catch(e){}o.classList.add("out");setTimeout(()=>o.remove(),450)})}
 let FORCE_END=false;
 function go(k){try{if(navigator.audioSession)navigator.audioSession.type="ambient"}catch(e){}ensureAC();$("menu").style.display="none";let done=false;const st2=()=>{if(!done){done=true;if(FORCE_END){FORCE_END=false;stopAll();reset();K="dome";S=YG.load();finale()}else run(k)}};decodeAll().then(st2,st2);setTimeout(st2,4000)}
 function picker(){if(!S.shown.includes("dome"))return "";const c=S.cast||(S.twist>=2?"yj":"yg");
