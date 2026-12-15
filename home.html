@@ -418,7 +418,7 @@ let ccConfirm=0,ccWho="";function ccBind(b){b.querySelectorAll(".ccb[data-cs]").
  if(!P.miss.length){S.wear=YG.ccWear(id);YG.save(S);YG.sfx("wear");draw();boing();say(C.name+" 완성!");render();return}
  const wl=YG.wallet(S);if(wl<P.set){msg(`물방울이 ${(P.set-wl).toLocaleString()}개 더 필요해요`,1800);return}
  if(ccWho!==id||Date.now()-ccConfirm>2500){ccWho=id;ccConfirm=Date.now();msg(`${C.name} ${P.set.toLocaleString()}방울 · 한 번 더 누르면 살게요`,2000);return}
- ccConfirm=0;ccWho="";S.total-=P.set;try{YG.sfx("coin");setTimeout(()=>YG.sfx("sparkle"),250)}catch(e){}P.miss.forEach(i=>{if(!S.got.includes(i))S.got.push(i)});S.wear=YG.ccWear(id);YG.save(S);YG.buzz("success");msg(C.name+"를 샀어요!",1600);draw();boing();render()}))}
+ ccConfirm=0;ccWho="";S.total-=P.set;try{YG.sfx("coin");setTimeout(()=>YG.sfx("sparkle"),250)}catch(e){}P.miss.forEach(i=>{if(!S.got.includes(i))S.got.push(i)});S.wear=YG.ccWear(id);YG.save(S);YG.buzz("success");msg(C.name+"를 샀어요!",1600);draw();boing();growUI();render()}))}
 function coatFix(slot,pv){const w=S.wear,OV=()=>w.legs==="overall";if(slot==="clothes"){if(w.clothes==="hoodie"&&OV())w.legs="";else if(pv==="raincoat"&&!w.clothes&&!OV())w.clothes="hoodie"}else if(slot==="legs"){if(OV()&&w.clothes==="hoodie")w.clothes=""}}
 let curSheet=null,curTab=null;const SHOPN="커튼콜 가게";
 function shopUI(){const on=!!(S.ending||(S.dev&&S.dvShop!==false)),b=$("shopBtn");b.style.display=on?"flex":"none";if(on&&!b._i){b._i=1;b.innerHTML=`<img src="${IM("shopstall")}"><small>가게</small>`;tap(b,()=>{S.shopSeen=1;YG.save(S);shopUI();openSheet("shop")})}const d=b.querySelector(".dot");if(on&&!S.shopSeen&&!d)b.insertAdjacentHTML("beforeend",'<span class="dot"></span>');if(S.shopSeen&&d)d.remove()}
@@ -449,7 +449,7 @@ function render(){setTimeout(()=>{if(curSheet)fit()},0);const b=$("shBody");
   b.querySelectorAll(".it[data-buy]").forEach(el=>tap(el,()=>{const it=YG.SHOP.find(x=>x.id===el.dataset.buy);if(YG.owned(S).includes(it.id)){{const pv=S.wear.clothes;S.wear[it.slot]=S.wear[it.slot]===it.id?"":it.id;coatFix(it.slot,pv)}YG.save(S);YG.sfx("wear");draw();boing();render();return}
    if(YG.wallet(S)<it.price){msg(`${it.name} · 💧 ${(it.price-YG.wallet(S)).toLocaleString()}방울 더 모아야 해요`,1800);return}
    if(!confirmBuy||confirmBuy!==it.id){confirmBuy=it.id;msg(`${it.name} · 💧 ${it.price} · 한 번 더 누르면 살게요`,1800);setTimeout(()=>{if(confirmBuy===it.id)confirmBuy=null},2500);return}
-   confirmBuy=null;S.total-=it.price;S.got.push(it.id);try{YG.sfx("coin")}catch(e){}{const pv=S.wear.clothes;S.wear[it.slot]=it.id;coatFix(it.slot,pv)}YG.save(S);YG.sfx("unlock");YG.buzz("success");msg(`${it.name} 샀어요!`,1600);draw();boing();render()}))}
+   confirmBuy=null;S.total-=it.price;S.got.push(it.id);try{YG.sfx("coin")}catch(e){}{const pv=S.wear.clothes;S.wear[it.slot]=it.id;coatFix(it.slot,pv)}YG.save(S);YG.sfx("unlock");YG.buzz("success");msg(`${it.name} 샀어요!`,1600);draw();boing();growUI();render()}))}
  else if(curSheet==="items"){$("shT").textContent="코스튬";tabs([["set","세트"]].concat(YG.SLOTS),curTab);const slot=curTab;const own=YG.owned(S);
   const NW=S.lastNew||[];const got=own.filter(id=>YG.SLOT[id]===slot).sort((a,b)=>(NW.includes(b)?1:0)-(NW.includes(a)?1:0)),lock=YG.ITEMS.filter(it=>it.slot===slot&&!own.includes(it.id));
   const early=stage()<3?`<p class="sec">연근이가 되면 입을 수 있어요 · 지금은 구경만</p>`:"";
