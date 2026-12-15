@@ -1,11 +1,11 @@
 // 연근이 키우기 공통: 저장, 성장·해금 규칙, 캐릭터 레이어, 효과음
 (function(){
-const VER="v3.6.99";
+const VER="v3.7.0";
 const SLOTS=[["head","머리"],["face","얼굴"],["neck","목장식"],["clothes","상의"],["legs","하의"],["hand","손"]];
-const NAMES={silkhat:"금빛 리본 실크햇",gpants:"금줄 무대 바지",starband:"별 머리띠",goldtie:"금빛 넥타이",navyjacket:"밤하늘 재킷",navypants:"밤하늘 바지",starwand:"별 요술봉",flowercrown:"벚꽃 화관",pinkvest:"벚꽃 니트 조끼",creamshorts:"크림 반바지",lightstick:"분홍 응원봉",wguitar:"화이트 골드 기타",laptop:"연잎 노트북",bucket:"벙거지 모자",catphone:"고양이 헤드폰",cap:"분홍 야구모자",blacksg:"까만 선글라스",heartsg:"하트 선글라스",raincoat:"노란 우비",goldjacket:"반짝 금빛 재킷",micstand:"스탠드 마이크",keytar:"키타",straw:"밀짚모자",pick:"피크 목걸이",overall:"멜빵바지",chojang:"초장이",beanie:"털모자",glasses:"동그란 안경",pianoscarf:"건반 목도리",knitvest:"니트 조끼",chunjang:"춘장이",noteclip:"음표 핀",headset:"헤드셋 마이크",medal:"금메달",cape:"망토",crown:"왕관",sunglasses:"선글라스",bowtie:"나비넥타이",sequin:"스팽글 조끼",mic:"마이크",
+const NAMES={dexcap:"도감 박사 학사모",silkhat:"금빛 리본 실크햇",gpants:"금줄 무대 바지",starband:"별 머리띠",goldtie:"금빛 넥타이",navyjacket:"밤하늘 재킷",navypants:"밤하늘 바지",starwand:"별 요술봉",flowercrown:"벚꽃 화관",pinkvest:"벚꽃 니트 조끼",creamshorts:"크림 반바지",lightstick:"분홍 응원봉",wguitar:"화이트 골드 기타",laptop:"연잎 노트북",bucket:"벙거지 모자",catphone:"고양이 헤드폰",cap:"분홍 야구모자",blacksg:"까만 선글라스",heartsg:"하트 선글라스",raincoat:"노란 우비",goldjacket:"반짝 금빛 재킷",micstand:"스탠드 마이크",keytar:"키타",straw:"밀짚모자",pick:"피크 목걸이",overall:"멜빵바지",chojang:"초장이",beanie:"털모자",glasses:"동그란 안경",pianoscarf:"건반 목도리",knitvest:"니트 조끼",chunjang:"춘장이",noteclip:"음표 핀",headset:"헤드셋 마이크",medal:"금메달",cape:"망토",crown:"왕관",sunglasses:"선글라스",bowtie:"나비넥타이",sequin:"스팽글 조끼",mic:"마이크",
  acoustic:"통기타",headphone:"헤드폰",beret:"베레모",scarf:"목도리",ukulele:"우쿨렐레",jazzmaster:"재즈마스터",notebook:"작곡 노트",lp:"LP판",apron:"앞치마",hoodie:"후드티",bouquet:"꽃다발",suit:"정장 재킷",tie:"넥타이",leather:"가죽 재킷",starglasses:"별 선글라스",
  pcord:"코듀로이 바지",pjeans:"찢어진 청바지",psuit:"정장 바지",psequin:"스팽글 바지"};
-const SLOT={silkhat:"head",gpants:"legs",starband:"head",goldtie:"neck",navyjacket:"clothes",navypants:"legs",starwand:"hand",flowercrown:"head",pinkvest:"clothes",creamshorts:"legs",lightstick:"hand",wguitar:"hand",laptop:"hand",bucket:"head",catphone:"head",cap:"head",blacksg:"face",heartsg:"face",raincoat:"clothes",goldjacket:"clothes",micstand:"hand",keytar:"hand",straw:"head",beanie:"head",noteclip:"head",crown:"head",headphone:"head",beret:"head",
+const SLOT={dexcap:"head",silkhat:"head",gpants:"legs",starband:"head",goldtie:"neck",navyjacket:"clothes",navypants:"legs",starwand:"hand",flowercrown:"head",pinkvest:"clothes",creamshorts:"legs",lightstick:"hand",wguitar:"hand",laptop:"hand",bucket:"head",catphone:"head",cap:"head",blacksg:"face",heartsg:"face",raincoat:"clothes",goldjacket:"clothes",micstand:"hand",keytar:"hand",straw:"head",beanie:"head",noteclip:"head",crown:"head",headphone:"head",beret:"head",
  glasses:"face",headset:"face",sunglasses:"face",starglasses:"face",
  pick:"neck",pianoscarf:"neck",medal:"neck",bowtie:"neck",scarf:"neck",tie:"neck",
  chojang:"hand",chunjang:"hand",mic:"hand",acoustic:"hand",ukulele:"hand",jazzmaster:"hand",notebook:"hand",lp:"hand",bouquet:"hand",
@@ -66,7 +66,7 @@ const BGS=[
  {id:"pond",name:"연못 무대",req:null},
  {id:"busk",name:"버스킹",venue:"busk"},{id:"small",name:"소규모 공연장",venue:"small"},{id:"fest",name:"락 페스티벌",venue:"fest"},
  {id:"hall",name:"콘서트홀",venue:"hall"},{id:"dome",name:"돔 공연장",venue:"dome"},
- {id:"studio",name:"작업실",req:{lv:1}}];TOUR.forEach((T,i)=>BGS.push({id:T.b,name:T.c,tour:i}));
+ {id:"studio",name:"작업실",req:{lv:1}},{id:"dexroom",name:"도감의 방",req:{dex:1}}];TOUR.forEach((T,i)=>BGS.push({id:T.b,name:T.c,tour:i}));
 const BDAY=null; // YJ 생일 "MM-DD" 로 넣으면 그날 열림 (확인된 날짜만)
 const STAGES=[{n:"씨앗"},{n:"싹틈"},{n:"아기연근이"},{n:"연근이"},{n:"연잎 난 연근"},{n:"연꽃 핀 연근"}];
 const KEY="ygState";
@@ -83,7 +83,7 @@ function load(){let s={},raw=null;try{raw=localStorage.getItem(KEY);s=JSON.parse
  return o}
 let _cT=0;function save(s){try{if(s&&s.inf&&LEVELS[s.lv]&&(s.total||0)<LEVELS[s.lv].at)s.total=LEVELS[s.lv].at}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}
  try{if(window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.cloudSave){clearTimeout(_cT);_cT=setTimeout(()=>{const c=Object.assign({},s);delete c.album;c._t=Date.now();webkit.messageHandlers.cloudSave.postMessage(JSON.stringify(c))},1500)}}catch(e){}}
-function reqOk(r,s){if(!r)return true;if(r.lv!=null)return s.lv>=r.lv;if(r.months)return r.months.includes(new Date().getMonth()+1);
+function reqOk(r,s){if(!r)return true;if(r.dex)return !!s.dexDone;if(r.lv!=null)return s.lv>=r.lv;if(r.months)return r.months.includes(new Date().getMonth()+1);
  if(r.bday){if(!BDAY)return false;const d=new Date(),m=String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");return m===BDAY}return false}
 function reqText(r){if(!r)return "처음부터";if(r.lv!=null)return LEVELS[r.lv].n+" 때 열려요";if(r.months)return "겨울(12~2월)에 열려요";if(r.bday)return "생일에 열려요";return ""}
 function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
@@ -114,7 +114,7 @@ const CURTAIN=CSETS[0];
 function ccSet(id){return CSETS.find(x=>x.id===id)||CSETS[0]}
 function ccPrice(s,id){const C=ccSet(id),own=s?owned(s):[];const miss=C.items.filter(i=>!own.includes(i));const full=miss.reduce((a,i)=>a+SHOP.find(x=>x.id===i).price,0);return {miss,full,set:Math.round(full*.9/10)*10}}
 function ccWear(id){const w=Object.assign({},EMPTY);ccSet(id).items.forEach(i=>w[SLOT[i]]=i);return w}
-function owned(s){return s.dev?ITEMS.map(i=>i.id).concat(SHOP.map(i=>i.id)):s.got}
+const REWARDS=["dexcap"];function owned(s){return s.dev?ITEMS.map(i=>i.id).concat(SHOP.map(i=>i.id),REWARDS):s.got}
 function bgOpen(b,s){if(s.dev||s.allOpen)return true;if(b.tour!=null)return ((s.tour||{}).done||[]).includes(b.tour);if(b.venue)return LEVELS.findIndex(L=>L.venue===b.venue)<=s.lv;return reqOk(b.req,s)}
 function VNm(n){return /공연장$/.test(n)?n:n+" 공연장"}
 function ro(w){const c=w.charCodeAt(w.length-1)-44032;if(c<0||c>11171)return w+"(으)로";const j=c%28;return w+(j===0||j===8?"로":"으로")}
@@ -132,7 +132,7 @@ const HSH=["acoustic","bouquet","chojang","chunjang","lp","mic","notebook"];
 function layers(st,w){if(st<3)return [["stage_seed_open","stage_sprout_st","stage_baby_hoodie"][st]];
  if(w&&w.clothes==="hoodie"&&!HOODIE_ADULT)w=Object.assign({},w,{clothes:""});
  if(w.legs==="overall"&&w.clothes==="hoodie")w=Object.assign({},w,{clothes:""});const HD=(!w.clothes||w.clothes==="hoodie")&&w.legs!=="overall";const L=[];const leaf=st===4&&!w.hand&&!HD,flower=st===5&&!w.head,sp=st===4?"sprout_leaf":"sprout";
- const CUT=!!w.legs;L.push((HD?(CUT?"body_hoodie_cut":"body_hoodie"):leaf?"body_leaf":(CUT?"body_cut":"body"))+(w.head==="bucket"?"_bk":""));if(w.legs)L.push(w.legs+(w.clothes==="raincoat"?"_rc":(HD&&w.legs!=="overall")?"_hd":""));if(HD&&w.legs&&w.legs!=="overall")L.push("hoodie_hem");if(w.clothes&&w.clothes!=="hoodie")L.push(w.clothes);if(w.neck)L.push(w.neck);const HT=["beret","straw","beanie","bucket","silkhat","starband","flowercrown"].includes(w.head);L.push(w.head==="bucket"?"hood_bucket":HT?"hood_full":"hood");
+ const CUT=!!w.legs;L.push((HD?(CUT?"body_hoodie_cut":"body_hoodie"):leaf?"body_leaf":(CUT?"body_cut":"body"))+(w.head==="bucket"?"_bk":""));if(w.legs)L.push(w.legs+(w.clothes==="raincoat"?"_rc":(HD&&w.legs!=="overall")?"_hd":""));if(HD&&w.legs&&w.legs!=="overall")L.push("hoodie_hem");if(w.clothes&&w.clothes!=="hoodie")L.push(w.clothes);if(w.neck)L.push(w.neck);const HT=["beret","straw","beanie","bucket","silkhat","starband","flowercrown","dexcap"].includes(w.head);L.push(w.head==="bucket"?"hood_bucket":HT?"hood_full":"hood");
 if(!HT)L.push(sp);L.push("SF","MOUTH","SQ");if(w.face)L.push(w.face);if(w.head)L.push(w.head);if(w.head==="straw")L.push("sprout_straw");if(flower)L.push("flower");if(w.hand)L.push(HD&&HSH.includes(w.hand)?w.hand+"_h":w.hand);if(leaf)L.push("leafobj","fist");return L}
 // 효과음
 try{if(navigator.audioSession)navigator.audioSession.type="ambient"}catch(e){}
