@@ -397,7 +397,7 @@ $("yg").addEventListener("pointerdown",()=>{lpDone=false;clearTimeout(lpT);lpT=s
 tap($("yg"),()=>{if(BUR){digTap();return}if(G){growHit();return}if(lpDone)return;if(wakeUp())return;YG.sfx("poke");boing();talk();puff(S.wear.hand&&stage()>=3?["♪","♫"]:["💗","✨"],2);
  const sq=$("sq");if(sq){sq.style.display="";clearTimeout(sq._t);sq._t=setTimeout(()=>sq.style.display="none",450)}else{const si=$("stimg");if(si){const nn=si.dataset.n;si.src=IM(nn+"_sq");clearTimeout(si._t);si._t=setTimeout(()=>{if(si.isConnected)si.src=IM(nn)},450)}}S.pets++;YG.save(S)},true);
 // 배경음
-const bgm=$("bgm");bgm.volume=.45;let bgB=null,bgS=null,bgWant=false;const BGEL=!!navigator.standalone;
+const bgm=$("bgm");bgm.volume=.45;let bgB=null,bgS=null,bgWant=false;const BGEL=false;
 (function(){if(BGEL)return;const u=bgm.getAttribute("src")||"";const dec=buf=>{const ac=YG.ctx();if(!ac)return;try{const p=ac.decodeAudioData(buf,b=>{bgB=b;if(bgWant){bgm.pause();bgmOn()}},()=>{});if(p&&p.catch)p.catch(()=>{})}catch(e){}};
  try{if(u.startsWith("data:")){const s=atob(u.slice(u.indexOf(",")+1)),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);setTimeout(()=>dec(a.buffer),0)}
  else{const x=new XMLHttpRequest();x.open("GET",u);x.responseType="arraybuffer";x.onload=()=>{if(x.response&&x.response.byteLength)dec(x.response)};x.send()}}catch(e){}})();
