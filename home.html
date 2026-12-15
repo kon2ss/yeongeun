@@ -699,7 +699,7 @@ function dexHTML(){const ALL=[...new Set(YG.ITEMS.map(x=>x.id).concat(YG.SHOP.ma
  return `<div class="dex"><h4>📖 연근이 도감 <b>${pct}%</b></h4>`+rows.map(r=>`<div class="dx"><span>${r[0]}</span><div class="bar"><i style="width:${r[1]/r[2]*100}%"></i></div><em>${r[1]}/${r[2]}</em></div>`).join("")+
  `<div class="bdg">`+B.map(b=>`<i class="${b[1]?"on":""}">${b[1]?"🏅":`<img src="${IM("i_lock")}" style="width:1.1em;height:1.1em;vertical-align:-2px">`} ${b[0]}</i>`).join("")+`</div></div>`}
 // 시작
-try{$("topLogo").src=IM("i_logo")}catch(e){}setBg();draw();growUI();lookIcon();fit();addEventListener("resize",fit);
+try{$("topLogo").src=IM("i_logo")}catch(e){}setBg();draw();growUI();lookIcon();fit();addEventListener("resize",fit);{const refit=()=>{[0,120,400,900,1600].forEach(t=>setTimeout(()=>{try{fit();alignIntro&&alignIntro()}catch(e){}},t))};document.addEventListener("visibilitychange",()=>{if(!document.hidden)refit()});addEventListener("pageshow",refit);addEventListener("orientationchange",refit);addEventListener("focus",refit);try{visualViewport&&visualViewport.addEventListener("resize",refit)}catch(e){}}
 // 새로 열린 배경: 잠깐 보여 주고 원래 배경으로 (한 번만)
 function busyUI(){return !!(curSheet||BUR||document.querySelector(".modal.on,#diary.on,#intro.on,#shopIn.on"))}
 function bgShowcase(){try{const nn=bgNew().filter(x=>!(S.bgShow||[]).includes(x));if(!nn.length)return false;if(busyUI()||$("wake").classList.contains("on")){setTimeout(bgShowcase,1500);return true}
