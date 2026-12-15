@@ -1,6 +1,6 @@
 // 연근이 키우기 공통: 저장, 성장·해금 규칙, 캐릭터 레이어, 효과음
 (function(){
-const VER="v3.6.40";
+const VER="v3.6.41";
 const SLOTS=[["head","머리"],["face","얼굴"],["neck","목장식"],["clothes","상의"],["legs","하의"],["hand","손"]];
 const NAMES={silkhat:"금빛 리본 실크햇",gpants:"금줄 무대 바지",starband:"별 머리띠",goldtie:"금빛 넥타이",navyjacket:"밤하늘 재킷",navypants:"밤하늘 바지",starwand:"별 요술봉",flowercrown:"벚꽃 화관",pinkvest:"벚꽃 니트 조끼",creamshorts:"크림 반바지",lightstick:"분홍 응원봉",wguitar:"화이트 골드 기타",laptop:"연잎 노트북",bucket:"벙거지 모자",catphone:"고양이 헤드폰",cap:"분홍 야구모자",blacksg:"까만 선글라스",heartsg:"하트 선글라스",raincoat:"노란 우비",goldjacket:"반짝 금빛 재킷",micstand:"스탠드 마이크",keytar:"키타",straw:"밀짚모자",pick:"피크 목걸이",overall:"멜빵바지",chojang:"초장이",beanie:"털모자",glasses:"동그란 안경",pianoscarf:"건반 목도리",knitvest:"니트 조끼",chunjang:"춘장이",noteclip:"음표 핀",headset:"헤드셋 마이크",medal:"금메달",cape:"망토",crown:"왕관",sunglasses:"선글라스",bowtie:"나비넥타이",sequin:"스팽글 조끼",mic:"마이크",
  acoustic:"통기타",headphone:"헤드폰",beret:"베레모",scarf:"목도리",ukulele:"우쿨렐레",jazzmaster:"재즈마스터",notebook:"작곡 노트",lp:"LP판",apron:"앞치마",hoodie:"후드티",bouquet:"꽃다발",suit:"정장 재킷",tie:"넥타이",leather:"가죽 재킷",starglasses:"별 선글라스",
@@ -255,18 +255,18 @@ const ROAD={
 // 물 주기 전체 클리어 안내
 const ALLCLEAR=["아침부터 은하 너머까지, 모든 하늘을 지나왔어요.","연근이 혼자였다면 절대 못 왔을 길이에요.","이제 모든 단계와 콘텐츠가 열렸어요.","좋아하는 하늘을 골라 언제든 다시 물을 주러 와요."];
 // 크레딧 (아래에서 위로 올라가는 연출)
-const CREDITS=[["h","연근이 키우기"],["s","작은 씨앗이 꿈의 무대에 서기까지"],["g",""],["t","만든이"],["n","키노씽 대연정"],["g",""],["t","그린이"],["n","키노씽 대연정"],["g",""],["t","주인공"],["n","연근이"],["g",""],["t","특별 출연"],["n","YJ"],["g",""],["t","무대"],["n","버스킹 거리 · 소규모 공연장 · 락 페스티벌"],["n","콘서트홀 · 돔 공연장"],["g",""],["t","물방울"],["n","하늘에서 내린 수많은 물방울들"],["g",""],["t","방해꾼"],["n","뭉게 구름 · 여왕벌 · 벚꽃 요정"],["n","노을 박쥐 · 밤 유령 · 눈사람 대장"],["n","천둥 구름 · 오로라 고래 · 우주선 대장"],["g",""],["t","도와준 친구들"],["n","무지개 · 큰 연잎 · 햇살 · 자석"],["n","유성우 · 구름 물뿌리개 · 황금 물방울"],["g",""],["g",""],["t","고마운 사람"],["n","끝까지 물을 준 당신"],["g",""],["g",""],["m","노래는 계속됩니다"]];
+const CREDITS=[["h","연근이 키우기"],["s","작은 씨앗이 꿈의 무대에 서기까지"],["g",""],["t","만든이"],["n","키노씽 대연정"],["g",""],["t","그린이"],["n","키노씽 대연정"],["g",""],["t","주인공"],["n","연근이"],["g",""],["t","특별 출연"],["n","YJ"],["g",""],["t","무대"],["n","버스킹 거리 · 소규모 공연장 · 락 페스티벌"],["n","콘서트홀 · 돔 공연장"],["g",""],["g",""],["t","고마운 사람"],["n","끝까지 물을 준 당신"],["g",""],["g",""],["m","노래는 계속됩니다"]];
 function credits(done){if(document.getElementById("credX"))return;const o=document.createElement("div");o.id="credX";const S0=load(),IMc=n=>n+".webp";
  const pol=(inner,cap,k)=>`<div class="cpo" style="--r:${(k%2?1:-1)*(2+k%3)}deg"><div class="cph">${inner}</div><b>${cap}</b></div>`;
  const grid=a=>a.length?`<div class="cgr">${a.join("")}</div>`:"";
  let k=0;const stage=VENUES.filter(v=>(S0.shown||[]).includes(v.id)).map(v=>pol(dphoto(v.id,S0.twist>=2?"both":"yg",IMc),v.name,k++));
  const tr=S0.tour||{},tp=[];(tr.done||[]).slice().sort((a,b)=>a-b).forEach(i=>{const T=TOUR[i];if(!T)return;const cv=(tr.c||{})[i],CS=Array.isArray(cv)?cv:[cv||"yj"];const c=CS[CS.length-1],w=(tr.w||{})[i]||S0.wear;tp.push(pol(dphoto(T.v,c,IMc,c==="yj"?null:Object.assign({},w||{}),T.b),"Day "+(i+1)+" · "+T.c,k++))});
  const al=(S0.album||[]).slice(-6).reverse().map(p=>pol(`<img class="pbg" src="${/^tb_\d+$/.test(p.bg||"")?IMc(p.bg+"_s"):IMc("bg_"+(p.bg||"pond"))}"><div class="who" style="height:78%">${layers(p.st,p.w||EMPTY).filter(n=>!["SF","MOUTH","SQ"].includes(n)).map(n=>`<img src="${IMc(n)}">`).join("")}</div>`,new Date(p.t).toLocaleDateString("ko-KR",{month:"long",day:"numeric"}),k++));
- const sec=(t,a)=>a.length?`<div class="cg"></div><div class="ct">${t}</div>${grid(a)}`:"";
+ const cast=(t,L)=>`<div class="cg"></div><div class="ct">${t}</div><div class="ccs">${L.map(([im,n,r],i)=>`<div class="cca"><img src="${IMc(im)}" style="animation-delay:${-(i*.37)%2}s"><div><i>${r}</i><b>${n}</b></div></div>`).join("")}</div>`;const sec=(t,a)=>a.length?`<div class="cg"></div><div class="ct">${t}</div>${grid(a)}`:"";
  const R=(a)=>a.map(([c,v])=>`<div class="c${c}">${v||"&nbsp;"}</div>`).join("");
  const body=R([["h","연근이 키우기"],["s","작은 씨앗이 꿈의 무대에 서기까지"],["g",""],["l",""],["t","만든이"],["n","키노씽 대연정"],["g",""],["t","그린이"],["n","키노씽 대연정"],["g",""],["l",""],["t","주인공"],["n","연근이"],["g",""],["t","특별 출연"],["n","YJ"]])
-  +sec("그날의 무대",stage)+sec("앙코르 투어",tp)+sec("앨범 속 연근이",al)
-  +R([["g",""],["l",""],["t","물방울"],["n","하늘에서 내린 수많은 물방울들"],["g",""],["t","방해꾼"],["n","뭉게 구름 · 여왕벌 · 벚꽃 요정"],["n","노을 박쥐 · 밤 유령 · 눈사람 대장"],["n","천둥 구름 · 오로라 고래 · 우주선 대장"],["g",""],["t","도와준 친구들"],["n","무지개 · 큰 연잎 · 햇살 · 자석"],["n","유성우 · 구름 물뿌리개 · 황금 물방울"],["g",""],["g",""],["t","고마운 사람"],["n","끝까지 물을 준 당신"],["g",""],["g",""],["m","계속 응원할게요"]]);
+  +sec("그날의 무대",stage)+sec("앙코르 투어",tp)+sec("앨범 속 연근이",al)+cast("출연 · 방해꾼",[["boss_cloud_smile","뭉게 구름","검은 빗방울 담당"],["boss_queen","여왕벌","꿀벌 부대 총사령관"],["boss_fairy","벚꽃 요정","애벌레도 선물이라 우긴 역"],["boss_bat","노을 박쥐","세 갈래 비행 전문"],["boss_ghost","밤 유령","숨바꼭질 챔피언"],["boss_snow","눈사람 대장","눈덩이 굴리기 담당"],["boss_storm_smile","천둥 구름","번쩍 효과 담당"],["boss_whale","오로라 고래","물결 타기 담당"],["boss_ufo","우주선 대장","연근이 납치 미수"]])+cast("도와준 친구들",[["i_rainbow","무지개","나쁜 비를 물방울로 바꾼 역"],["i_leaf","큰 연잎","우산 대역"],["i_sun","햇살","먹구름 걷어내기 담당"],["i_magnet","자석","물방울 끌어오기 담당"],["i_meteor","유성우","밤하늘 물방울 배달"],["i_cloud","구름 물뿌리개","졸졸 따라다니며 물 주기"],["i_drop_gold","황금 물방울","한 방울에 다섯 방울"]])+cast("엑스트라",[["i_drop","물방울","수천 방울의 엑스트라"]])
+  +R([["g",""],["l",""],["g",""],["t","고마운 사람"],["n","끝까지 물을 준 당신"],["g",""],["g",""],["m","계속 응원할게요"]]);
  const GS=[0,2,3,4,5].map(st=>`<div class="cgs">${layers(st,EMPTY).filter(n=>!["SF","MOUTH","SQ"].includes(n)).map(n=>`<img src="${IMc(n)}">`).join("")}</div>`).join("");
  let fl="";for(let i=0;i<18;i++)fl+=`<i style="left:${(i*37)%100}%;animation-delay:${-(i*1.7)%12}s;animation-duration:${10+(i*7)%8}s;--s:${2+(i%3)}px"></i>`;
  o.innerHTML=`<div class="crs"></div><div class="cgw">${GS}</div><div class="cfl">${fl}</div><div class="crw"><div class="crt">${body}</div></div><button class="crk">건너뛰기</button>`;
@@ -285,6 +285,7 @@ function credits(done){if(document.getElementById("credX"))return;const o=docume
 #credX .cph{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;background:#222}#credX .cph .pbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #credX .cph .who{position:absolute;left:50%;bottom:-6%;height:90%;aspect-ratio:3/4;transform:translateX(-50%)}#credX .cph .who.off{display:none}#credX .cph .who img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 #credX .cpo b{display:block;margin-top:6px;font-size:11.5px;color:#5A3E2A;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#credX .ccs{max-width:300px;margin:8px auto 0;display:flex;flex-direction:column;gap:12px}#credX .cca{display:flex;align-items:center;gap:14px;text-align:left}#credX .cca img{width:58px;height:58px;object-fit:contain;flex:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4));animation:ccB 2s ease-in-out infinite}@keyframes ccB{50%{transform:translateY(-4px) rotate(-3deg)}}#credX .cca i{display:block;font-style:normal;font-size:11.5px;color:#C9B5F0}#credX .cca b{display:block;font-size:17px;font-weight:800;margin-top:2px;color:#FFE9C8}
 #credX .crk{position:absolute;right:16px;bottom:calc(env(safe-area-inset-bottom) + 16px);border:0;border-radius:999px;padding:8px 14px;background:rgba(255,255,255,.14);color:#fff;font:700 12px/1 inherit;font-family:inherit}`;
  o.appendChild(st);document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add("on"));try{sfx("chime")}catch(e){}
  let cm=null;try{dispatchEvent(new Event("credon"));if(!load().mute){cm=new Audio("credits_bgm.mp3");cm.loop=true;cm.volume=0;cm.play().catch(()=>{});const vT=.5*MV();let q=0;const fi=setInterval(()=>{q++;cm.volume=Math.min(vT,vT*q/20);if(q>=20)clearInterval(fi)},80)}}catch(e){}
