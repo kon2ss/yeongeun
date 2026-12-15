@@ -343,7 +343,7 @@ const FXA={
  cloud:el=>{cloudUntil=el+6;WIND=0;items.forEach(o=>{if(o.el&&!o.cl){o.el.style.transition="opacity .35s";o.el.style.opacity=0;o.dead=1}});setTimeout(()=>{items=items.filter(o=>{if(o.dead){try{o.el.remove()}catch(e){}return false}return true})},380);bigp("구름 물뿌리개!","#3e8ac8","구름 아래로 따라가요");try{YG.sfx("chime")}catch(e){}tone([659,784,988],.07,"triangle",.06)}};
 const FXI={magnet:"🧲",slow:"⏳",star:"i_star",bigleaf:"i_leaf",sun:"i_sun",rainbow:"🌈",meteor:"i_drop_gold",cloud:"i_cloud"};
 function fxBusy(el){return el<magnetUntil||el<slowUntil||el<starUntil||el<bigUntil||el<sunUntil||el<rainbowUntil||el<meteorUntil||el<cloudUntil}
-function fxGet(k,el){if(!fxBusy(el)&&!FXQ.length){FXA[k](el);return}if(FXQ.length>=3){score+=3;$("sc").textContent=score;drawDrops(score);pop("+3","#3e8ac8");return}FXQ.push(k);fxQUI();pop("다음 차례 "+FXQ.length,"#9a8066");tone([880],.05,"sine",.04)}
+function fxGet(k,el){const D={magnet:6,slow:5,star:6,bigleaf:7,sun:5}[k];const gt={magnet:()=>magnetUntil,slow:()=>slowUntil,star:()=>starUntil,bigleaf:()=>bigUntil,sun:()=>sunUntil}[k];const st={magnet:v=>magnetUntil=v,slow:v=>slowUntil=v,star:v=>starUntil=v,bigleaf:v=>bigUntil=v,sun:v=>sunUntil=v}[k];if(gt&&D&&gt()>el){st(gt()+D);pop("+"+D+"초","#3e8ac8");tone([880,1175],.05,"sine",.04);return}FXA[k](el)}
 function fxQUI(){const b=$("fxq");if(!b)return;b.innerHTML=FXQ.map(k=>{const i=FXI[k];return i.startsWith("i_")?`<img src="${i}.webp" alt="">`:i}).join("");YG.emojify&&YG.emojify(b)}
 function fxStep(el){if(FXQ.length&&!fxBusy(el)&&!BOSS){const k=FXQ.shift();fxQUI();FXA[k](el)}
  if(el<meteorUntil&&SFXON&&el>evTone){evTone=el+.45;tone([1568+Math.random()*900],.05,"sine",.025)}}
