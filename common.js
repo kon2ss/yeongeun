@@ -1,6 +1,6 @@
 // 연근이 키우기 공통: 저장, 성장·해금 규칙, 캐릭터 레이어, 효과음
 (function(){
-const VER="v3.6.37";
+const VER="v3.6.38";
 const SLOTS=[["head","머리"],["face","얼굴"],["neck","목장식"],["clothes","상의"],["legs","하의"],["hand","손"]];
 const NAMES={silkhat:"금빛 리본 실크햇",gpants:"금줄 무대 바지",starband:"별 머리띠",goldtie:"금빛 넥타이",navyjacket:"밤하늘 재킷",navypants:"밤하늘 바지",starwand:"별 요술봉",flowercrown:"벚꽃 화관",pinkvest:"벚꽃 니트 조끼",creamshorts:"크림 반바지",lightstick:"분홍 응원봉",wguitar:"화이트 골드 기타",laptop:"연잎 노트북",bucket:"벙거지 모자",catphone:"고양이 헤드폰",cap:"분홍 야구모자",blacksg:"까만 선글라스",heartsg:"하트 선글라스",raincoat:"노란 우비",goldjacket:"반짝 금빛 재킷",micstand:"스탠드 마이크",keytar:"키타",straw:"밀짚모자",pick:"피크 목걸이",overall:"멜빵바지",chojang:"초장이",beanie:"털모자",glasses:"동그란 안경",pianoscarf:"건반 목도리",knitvest:"니트 조끼",chunjang:"춘장이",noteclip:"음표 핀",headset:"헤드셋 마이크",medal:"금메달",cape:"망토",crown:"왕관",sunglasses:"선글라스",bowtie:"나비넥타이",sequin:"스팽글 조끼",mic:"마이크",
  acoustic:"통기타",headphone:"헤드폰",beret:"베레모",scarf:"목도리",ukulele:"우쿨렐레",jazzmaster:"재즈마스터",notebook:"작곡 노트",lp:"LP판",apron:"앞치마",hoodie:"후드티",bouquet:"꽃다발",suit:"정장 재킷",tie:"넥타이",leather:"가죽 재킷",starglasses:"별 선글라스",
@@ -266,7 +266,7 @@ function credits(done){if(document.getElementById("credX"))return;const o=docume
  const R=(a)=>a.map(([c,v])=>`<div class="c${c}">${v||"&nbsp;"}</div>`).join("");
  const body=R([["h","연근이 키우기"],["s","작은 씨앗이 꿈의 무대에 서기까지"],["g",""],["l",""],["t","만든이"],["n","키노씽 대연정"],["g",""],["t","그린이"],["n","키노씽 대연정"],["g",""],["l",""],["t","주인공"],["n","연근이"],["g",""],["t","특별 출연"],["n","YJ"]])
   +sec("그날의 무대",stage)+sec("앙코르 투어",tp)+sec("앨범 속 연근이",al)
-  +R([["g",""],["l",""],["t","함께한 친구들"],["n","물방울, 무지개, 연잎, 그리고 반딧불"],["g",""],["t","고마운 사람"],["n","끝까지 물을 준 당신"],["g",""],["g",""],["m","계속 응원할게요"],["e","YJ의 노래를, 그리고 당신의 하루를"]]);
+  +R([["g",""],["l",""],["t","함께한 친구들"],["n","물방울, 무지개, 연잎, 그리고 반딧불"],["g",""],["t","고마운 사람"],["n","끝까지 물을 준 당신"],["g",""],["g",""],["m","계속 응원할게요"]]);
  const GS=[0,2,3,4,5].map(st=>`<div class="cgs">${layers(st,EMPTY).filter(n=>!["SF","MOUTH","SQ"].includes(n)).map(n=>`<img src="${IMc(n)}">`).join("")}</div>`).join("");
  let fl="";for(let i=0;i<18;i++)fl+=`<i style="left:${(i*37)%100}%;animation-delay:${-(i*1.7)%12}s;animation-duration:${10+(i*7)%8}s;--s:${2+(i%3)}px"></i>`;
  o.innerHTML=`<div class="crs"></div><div class="cgw">${GS}</div><div class="cfl">${fl}</div><div class="crw"><div class="crt">${body}</div></div><button class="crk">건너뛰기</button>`;
