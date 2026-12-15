@@ -330,7 +330,7 @@ function draw(){{const st0=stage();$("ph").style.setProperty("--fy",st0<3?(st0==
 function setMouth(n,f){if(n===mouth&&!f)return;mouth=n;const m=$("mouth");if(!m)return;if(n){m.src=IM(n);m.style.display=""}else m.style.display="none"}
 // 무대 배경별 연근이 발 위치(이미지 높이 비율)·크기
 const STG_POS={busk:[.70,1],small:[.70,1],fest:[.76,1],hall:[.67,1],dome:[.75,1]};
-function setBg(){if(/^tb_\d+$/.test(S.bg||"")){const im=$("bgimg");im.onload=()=>{try{fit()}catch(e){}};im.src=IM(S.bg+"_s");return}const b=YG.BGS.find(b=>b.id===S.bg)||YG.BGS[0],im=$("bgimg");im.onload=()=>{try{fit()}catch(e){}};im.src=IM("bg_"+b.id);if(b.id==="studio")studioWall(im)}
+function setBg(){if(/^tb_\d+$/.test(S.bg||"")){const im=$("bgimg");im.onload=()=>{try{fit()}catch(e){}};im.src=IM(S.bg+"_s");YG.edgeBg(im);return}const b=YG.BGS.find(b=>b.id===S.bg)||YG.BGS[0],im=$("bgimg");im.onload=()=>{try{fit()}catch(e){}};im.src=IM("bg_"+b.id);YG.edgeBg(im);if(b.id==="studio")studioWall(im)}
 // 작업실 벽: 받은 기타를 벽에 걸어 둠
 const WALLG=["acoustic","chojang","wguitar","chunjang"];
 function studioWall(im){const own=YG.owned(S),L=WALLG.filter(g=>own.includes(g));if(!L.length)return;
@@ -757,7 +757,7 @@ function intro(){pageBg("#05040a");try{FIRST=!((S.total||0)>0||(S.got||[]).lengt
   setTimeout(()=>{if(first)YG.sfx("unlock");$("iSay").textContent=fresh?"…안녕? 나 깨웠어?":first?["또 왔구나!","기다렸어!","오늘도 반가워"][Math.random()*3|0]:"으응… 또 깜빡 잠들었네";first=false;$("iSay").classList.add("on");btns.classList.add("on")},500);sleep()};
  I.ontouchstart=e=>{I._ts=Date.now()};I.ontouchend=e=>{if(Date.now()-(I._ts||0)>600||e.target.closest("button"))return;if(!awake||e.target.closest("#iCh")){e.preventDefault();ch._wake()}};
  I.onclick=e=>{if(e.target.closest("button"))return;if(!awake||e.target.closest("#iCh"))ch._wake()};ch._wake=ch.onclick;ch.onclick=null;ch.ontouchstart=ch.ontouchend=null}
-function closeIntro(){clearTimeout(iT);doze=false;dozeArm();FIRST=false;try{sessionStorage.setItem("ygIntro","1")}catch(e){}const I=$("intro");I.classList.add("out");setTimeout(()=>{I.classList.remove("on","out");pageBg("")},650);begin()}
+function closeIntro(){clearTimeout(iT);doze=false;dozeArm();FIRST=false;try{sessionStorage.setItem("ygIntro","1")}catch(e){}const I=$("intro");I.classList.add("out");setTimeout(()=>{I.classList.remove("on","out");pageBg("");YG.edgeBg($("bgimg"))},650);begin()}
 tap($("iCont"),()=>{if($("iCont").disabled)return;closeIntro()});
 tap($("iNew"),()=>{{const hasP=((S.total||0)>0||(S.got||[]).length>0||(S.lv||0)>0||(S.shown||[]).length>0||S.tutDone||S.dug);if(hasP&&!$("iNew")._c){$("iNew")._c=1;$("iNew").textContent="정말 처음부터? 한 번 더";$("iSay").textContent="모은 게 다 사라져…";setTimeout(()=>{$("iNew")._c=0;$("iNew").textContent="처음부터 다시"},2200);return}
   const keep={mute:S.mute,sfx:S.sfx};window.__cloud=null;try{localStorage.removeItem("ygState");sessionStorage.clear()}catch(e){}S=YG.load();Object.assign(S,keep);YG.save(S);try{const c=Object.assign({},S);delete c.album;c._t=Date.now();webkit.messageHandlers.cloudSave.postMessage(JSON.stringify(c))}catch(e){}try{sessionStorage.setItem("ygIntro","1")}catch(e){}

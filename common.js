@@ -1,6 +1,6 @@
 // 연근이 키우기 공통: 저장, 성장·해금 규칙, 캐릭터 레이어, 효과음
 (function(){
-const VER="v3.6.68";
+const VER="v3.6.69";
 const SLOTS=[["head","머리"],["face","얼굴"],["neck","목장식"],["clothes","상의"],["legs","하의"],["hand","손"]];
 const NAMES={silkhat:"금빛 리본 실크햇",gpants:"금줄 무대 바지",starband:"별 머리띠",goldtie:"금빛 넥타이",navyjacket:"밤하늘 재킷",navypants:"밤하늘 바지",starwand:"별 요술봉",flowercrown:"벚꽃 화관",pinkvest:"벚꽃 니트 조끼",creamshorts:"크림 반바지",lightstick:"분홍 응원봉",wguitar:"화이트 골드 기타",laptop:"연잎 노트북",bucket:"벙거지 모자",catphone:"고양이 헤드폰",cap:"분홍 야구모자",blacksg:"까만 선글라스",heartsg:"하트 선글라스",raincoat:"노란 우비",goldjacket:"반짝 금빛 재킷",micstand:"스탠드 마이크",keytar:"키타",straw:"밀짚모자",pick:"피크 목걸이",overall:"멜빵바지",chojang:"초장이",beanie:"털모자",glasses:"동그란 안경",pianoscarf:"건반 목도리",knitvest:"니트 조끼",chunjang:"춘장이",noteclip:"음표 핀",headset:"헤드셋 마이크",medal:"금메달",cape:"망토",crown:"왕관",sunglasses:"선글라스",bowtie:"나비넥타이",sequin:"스팽글 조끼",mic:"마이크",
  acoustic:"통기타",headphone:"헤드폰",beret:"베레모",scarf:"목도리",ukulele:"우쿨렐레",jazzmaster:"재즈마스터",notebook:"작곡 노트",lp:"LP판",apron:"앞치마",hoodie:"후드티",bouquet:"꽃다발",suit:"정장 재킷",tie:"넥타이",leather:"가죽 재킷",starglasses:"별 선글라스",
@@ -275,6 +275,9 @@ const RANK=(()=>{const ON=/^https?:$/.test(location.protocol)&&!/^(localhost|127
   post:(score,dur,ph)=>call("POST",{score,dur,ph}),get:()=>call("GET"),
   visit(){if(!ON)return;const d=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);if(g("ygVis")===d)return;fetch("/api/visit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({uid:uid()})}).then(r=>{if(r.ok)st("ygVis",d)}).catch(()=>{})},
   visits:()=>fetch("/api/visit",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject(0))}})();
+
+// 아래 빈 공간(사파리 주소창 자리) 색을 지금 배경 그림 맨 아래 색으로 맞춤
+function edgeBg(im){try{const go=()=>{if(!im.naturalWidth)return;const c=document.createElement("canvas");c.width=16;c.height=4;const g=c.getContext("2d");const h=im.naturalHeight;g.drawImage(im,0,h*.96,im.naturalWidth,h*.04,0,0,16,4);const d=g.getImageData(0,0,16,4).data;let r=0,gg=0,b=0,n=0;for(let i=0;i<d.length;i+=4){r+=d[i];gg+=d[i+1];b+=d[i+2];n++}const col=`rgb(${Math.round(r/n*.85)},${Math.round(gg/n*.85)},${Math.round(b/n*.85)})`;document.documentElement.style.background=col;document.body.style.background=col;let m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement("meta");m.name="theme-color";document.head.appendChild(m)}m.content=col};if(im.complete)go();else im.addEventListener("load",go,{once:true})}catch(e){}}
 function credits(done){if(document.getElementById("credX"))return;const o=document.createElement("div");o.id="credX";const S0=load(),IMc=n=>n+".webp";
  const pol=(inner,cap,k)=>`<div class="cpo" style="--r:${(k%2?1:-1)*(2+k%3)}deg"><div class="cph">${inner}</div><b>${cap}</b></div>`;
  const grid=a=>a.length?`<div class="cgr">${a.join("")}</div>`:"";
@@ -318,5 +321,5 @@ function credits(done){if(document.getElementById("credX"))return;const o=docume
  let gone=0;const end=()=>{if(gone)return;gone=1;o.classList.remove("on");try{if(cm){const v0=cm.volume;let q=0;const fo=setInterval(()=>{q++;cm.volume=Math.max(0,v0*(1-q/10));if(q>=10){clearInterval(fo);cm.pause()}},70)}}catch(e){}setTimeout(()=>{try{dispatchEvent(new Event("credoff"))}catch(e){}},800);setTimeout(()=>{o.remove();done&&done()},800)};
  o.querySelector(".crk").onclick=e=>{e.stopPropagation();end()};
  const imgs=[...t.querySelectorAll("img")];Promise.race([Promise.all(imgs.map(im=>im.complete?1:new Promise(r=>{im.onload=im.onerror=r}))),new Promise(r=>setTimeout(r,1500))]).then(go)}
-window.YG={NEWS,RANK,useCtx,leave,CSETS,weather,wxHTML,ROAD,ALLCLEAR,credits,CURTAIN,ccPrice,ccWear,softAll,fadeAll,TOUR,tourText,tourFee,tourOpen,nxLb,VNm,SYN,SHOP,wallet,water,payShow,VFEE,dset,waitShow,dphoto,YJPIC,buzz,MV,SV,dday,today2,EMO,emoImg,emojify,HOODIE_ADULT,HSH,loopPts,seamless,loopSrc,LAST,DIARY,ro,owned,VER,onVis,SLOTS,VENUES,ITEMS,LEVELS,VSET,VG,EMPTY,today,addWater,grow,canGrow,toNext,prog,next,BGS,STAGES,NAMES,SLOT,load,save,sync,venueOpen,bgOpen,reqText,reqOk,stageIdx,setWear,layers,sfx,bindTap,ctx};
+window.YG={edgeBg,NEWS,RANK,useCtx,leave,CSETS,weather,wxHTML,ROAD,ALLCLEAR,credits,CURTAIN,ccPrice,ccWear,softAll,fadeAll,TOUR,tourText,tourFee,tourOpen,nxLb,VNm,SYN,SHOP,wallet,water,payShow,VFEE,dset,waitShow,dphoto,YJPIC,buzz,MV,SV,dday,today2,EMO,emoImg,emojify,HOODIE_ADULT,HSH,loopPts,seamless,loopSrc,LAST,DIARY,ro,owned,VER,onVis,SLOTS,VENUES,ITEMS,LEVELS,VSET,VG,EMPTY,today,addWater,grow,canGrow,toNext,prog,next,BGS,STAGES,NAMES,SLOT,load,save,sync,venueOpen,bgOpen,reqText,reqOk,stageIdx,setWear,layers,sfx,bindTap,ctx};
 })();
