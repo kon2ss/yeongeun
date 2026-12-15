@@ -1,6 +1,6 @@
 // 연근이 키우기 공통: 저장, 성장·해금 규칙, 캐릭터 레이어, 효과음
 (function(){
-const VER="v3.6.91";
+const VER="v3.6.92";
 const SLOTS=[["head","머리"],["face","얼굴"],["neck","목장식"],["clothes","상의"],["legs","하의"],["hand","손"]];
 const NAMES={silkhat:"금빛 리본 실크햇",gpants:"금줄 무대 바지",starband:"별 머리띠",goldtie:"금빛 넥타이",navyjacket:"밤하늘 재킷",navypants:"밤하늘 바지",starwand:"별 요술봉",flowercrown:"벚꽃 화관",pinkvest:"벚꽃 니트 조끼",creamshorts:"크림 반바지",lightstick:"분홍 응원봉",wguitar:"화이트 골드 기타",laptop:"연잎 노트북",bucket:"벙거지 모자",catphone:"고양이 헤드폰",cap:"분홍 야구모자",blacksg:"까만 선글라스",heartsg:"하트 선글라스",raincoat:"노란 우비",goldjacket:"반짝 금빛 재킷",micstand:"스탠드 마이크",keytar:"키타",straw:"밀짚모자",pick:"피크 목걸이",overall:"멜빵바지",chojang:"초장이",beanie:"털모자",glasses:"동그란 안경",pianoscarf:"건반 목도리",knitvest:"니트 조끼",chunjang:"춘장이",noteclip:"음표 핀",headset:"헤드셋 마이크",medal:"금메달",cape:"망토",crown:"왕관",sunglasses:"선글라스",bowtie:"나비넥타이",sequin:"스팽글 조끼",mic:"마이크",
  acoustic:"통기타",headphone:"헤드폰",beret:"베레모",scarf:"목도리",ukulele:"우쿨렐레",jazzmaster:"재즈마스터",notebook:"작곡 노트",lp:"LP판",apron:"앞치마",hoodie:"후드티",bouquet:"꽃다발",suit:"정장 재킷",tie:"넥타이",leather:"가죽 재킷",starglasses:"별 선글라스",
@@ -182,6 +182,11 @@ function bindTap(root){let sx=0,sy=0,tg=null;const R=root||document;
  R.addEventListener("pointerup",e=>{const b=tg;tg=null;if(!b||b.dataset.nosfx)return;if(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10)return;const k=b.dataset.sfx||"tap",t0=Date.now();setTimeout(()=>{if(_lastS>t0-5||document.hidden)return;sfx(k,true)},60)},true)}
 // 앱을 나가면 소리 멈추고, 돌아오면 이어서
 const vis=[];function onVis(f){vis.push(f)}
+// 화면 맨 아래(홈 막대)나 맨 위를 쓸기 시작하면 앱을 떠날 수 있으니 소리를 미리 줄여 둠 (아이폰이 나갈 때 남은 소리를 '띵' 하고 내는 것 방지)
+(function(){let tm=0,on=0;const dn=()=>{((window.AudioContext&&window.AudioContext.all)||[]).forEach(c=>{if(c.__want!==0&&c.__m)try{const t=c.currentTime,g=c.__m.gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(0,t+.03)}catch(e){}})};
+ const up=()=>{if(document.hidden||window._leaving)return;((window.AudioContext&&window.AudioContext.all)||[]).forEach(c=>{if(c.__want!==0&&c.state==="running")ramp(c,1,.25)})};
+ addEventListener("touchstart",e=>{const t=e.touches&&e.touches[0];if(!t)return;const H=innerHeight;if(t.clientY>H-30||t.clientY<14){on=1;dn();clearTimeout(tm);tm=setTimeout(()=>{on=0;up()},900)}},{capture:true,passive:true});
+ addEventListener("touchend",()=>{if(on){clearTimeout(tm);tm=setTimeout(()=>{on=0;up()},450)}},{capture:true,passive:true})})();
 function resetCtx(){if(!ac)return;const old=ac;ac=null;try{const L=window.AudioContext.all;const i=L.indexOf(old);if(i>=0)L.splice(i,1)}catch(e){}try{if(old.__m)old.__m.disconnect()}catch(e){}try{old.close()}catch(e){}}
 let _hidAt=0;
 function __bgf(h){
