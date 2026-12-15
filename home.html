@@ -360,7 +360,7 @@ function giftMsg(lv){const L=YG.LEVELS[lv]||{};return L.venue?YG.VNm(L.n)+"이 �
 function rewards(i){const L=YG.LEVELS[i];return (L.venue?YG.VSET[L.venue]:[]).concat(L.gift||[])}
 function growUI(total){try{shopUI()}catch(e){}const tot=total==null?S.total:total,nx=YG.next(S),cur=YG.LEVELS[S.lv];$("drops").textContent="💧 "+(S.inf?"∞":Math.max(0,tot-cur.at).toLocaleString());
  if(!nx){$("gl").innerHTML=`<b>${cur.icon} ${cur.n}</b> · 꿈의 무대 도착!`;$("gp").textContent="💗";$("gb").style.width="100%"}
- else{const a=cur.at,left=Math.max(0,nx.at-tot);$("gl").innerHTML=`${cur.icon} ${cur.n}${S.view!=null?" (미리보기)":""} <span style="color:#C9B193">→</span> <b>${YG.nxLb(S)}</b>`;
+ else{const a=cur.at,left=Math.max(0,nx.at-tot);$("gl").innerHTML=S.view!=null?`<b>${((YG.STAGES[S.view]||{}).n)||cur.n}</b> <span style="color:#C9B193">· 미리보기</span>`:`${cur.icon} ${cur.n} <span style="color:#C9B193">→</span> <b>${YG.nxLb(S)}</b>`;
   {const wv=YG.waitShow(S),fee=wv?(YG.VFEE[wv.venue]||0):0,w=Math.max(0,tot-a);if(wv){$("gl").innerHTML=`<b>${cur.icon} ${cur.n}</b>`;$("gp").textContent=w>=fee?"🎤 공연장 가기!":"💧 "+(fee-w)+" 더";$("gb").style.width=Math.min(100,w/Math.max(1,fee)*100)+"%"}else{$("gp").textContent=left?"💧 "+left:"💧 준비 완료!";$("gb").style.width=Math.min(100,(tot-a)/(nx.at-a)*100)+"%"}}
 }
  $("nItems").innerHTML='<i>👕</i>코스튬'+(S.lastNew&&S.lastNew.length?'<span class="dot"></span>':"");
@@ -423,7 +423,7 @@ let ccConfirm=0,ccWho="";function ccBind(b){b.querySelectorAll(".ccb[data-cs]").
  buyAsk(C.name,P.set,()=>{S.total-=P.set;try{YG.sfx("coin");setTimeout(()=>YG.sfx("sparkle"),250)}catch(e){}P.miss.forEach(i=>{if(!S.got.includes(i))S.got.push(i)});S.wear=YG.ccWear(id);YG.save(S);YG.buzz("success");msg(C.name+"를 샀어요!",1600);draw();boing();growUI();render()})}))}
 function coatFix(slot,pv){const w=S.wear,OV=()=>w.legs==="overall";if(slot==="clothes"){if(w.clothes==="hoodie"&&OV())w.legs="";else if(pv==="raincoat"&&!w.clothes&&!OV())w.clothes="hoodie"}else if(slot==="legs"){if(OV()&&w.clothes==="hoodie")w.clothes=""}}
 let curSheet=null,curTab=null;const SHOPN="커튼콜 가게";
-function shopUI(){const on=!!(S.ending||(S.dev&&S.dvShop!==false)),b=$("shopBtn");b.style.display=on?"flex":"none";if(on&&!b._i){b._i=1;b.innerHTML=`<img src="${IM("shopstall")}"><small>가게</small>`;tap(b,()=>{S.shopSeen=1;YG.save(S);shopUI();openSheet("shop")})}const d=b.querySelector(".dot");if(on&&!S.shopSeen&&!d)b.insertAdjacentHTML("beforeend",'<span class="dot"></span>');if(S.shopSeen&&d)d.remove()}
+function shopUI(){const on=!!(S.ending||S.allOpen||(S.dev&&S.dvShop!==false)),b=$("shopBtn");b.style.display=on?"flex":"none";if(on&&!b._i){b._i=1;b.innerHTML=`<img src="${IM("shopstall")}"><small>가게</small>`;tap(b,()=>{S.shopSeen=1;YG.save(S);shopUI();openSheet("shop")})}const d=b.querySelector(".dot");if(on&&!S.shopSeen&&!d)b.insertAdjacentHTML("beforeend",'<span class="dot"></span>');if(S.shopSeen&&d)d.remove()}
 function shopIntro(){if(!(S.ending)||S.shopSeen||S.shopIn)return;S.shopIn=1;YG.save(S);$("shopInI").src=IM("shopstall");$("shopIn").querySelector("h3").textContent="숨은 가게 발견! "+SHOPN;$("shopIn").classList.add("on");YG.sfx("unlock")}
 
 function openSheet(kind,tab){curSheet=kind;curTab=tab||(kind==="items"?S.lastTab:null)||null;$("ph").classList.toggle("dress",["items","bgs","show","shop"].includes(kind));render();$("sheet").classList.add("on");$("scrim").classList.add("on");$("point").style.display="none";requestAnimationFrame(fit)}
