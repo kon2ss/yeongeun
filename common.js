@@ -1,6 +1,6 @@
 // 연근이 키우기 공통: 저장, 성장·해금 규칙, 캐릭터 레이어, 효과음
 (function(){
-const VER="v3.6.72";
+const VER="v3.6.73";
 const SLOTS=[["head","머리"],["face","얼굴"],["neck","목장식"],["clothes","상의"],["legs","하의"],["hand","손"]];
 const NAMES={silkhat:"금빛 리본 실크햇",gpants:"금줄 무대 바지",starband:"별 머리띠",goldtie:"금빛 넥타이",navyjacket:"밤하늘 재킷",navypants:"밤하늘 바지",starwand:"별 요술봉",flowercrown:"벚꽃 화관",pinkvest:"벚꽃 니트 조끼",creamshorts:"크림 반바지",lightstick:"분홍 응원봉",wguitar:"화이트 골드 기타",laptop:"연잎 노트북",bucket:"벙거지 모자",catphone:"고양이 헤드폰",cap:"분홍 야구모자",blacksg:"까만 선글라스",heartsg:"하트 선글라스",raincoat:"노란 우비",goldjacket:"반짝 금빛 재킷",micstand:"스탠드 마이크",keytar:"키타",straw:"밀짚모자",pick:"피크 목걸이",overall:"멜빵바지",chojang:"초장이",beanie:"털모자",glasses:"동그란 안경",pianoscarf:"건반 목도리",knitvest:"니트 조끼",chunjang:"춘장이",noteclip:"음표 핀",headset:"헤드셋 마이크",medal:"금메달",cape:"망토",crown:"왕관",sunglasses:"선글라스",bowtie:"나비넥타이",sequin:"스팽글 조끼",mic:"마이크",
  acoustic:"통기타",headphone:"헤드폰",beret:"베레모",scarf:"목도리",ukulele:"우쿨렐레",jazzmaster:"재즈마스터",notebook:"작곡 노트",lp:"LP판",apron:"앞치마",hoodie:"후드티",bouquet:"꽃다발",suit:"정장 재킷",tie:"넥타이",leather:"가죽 재킷",starglasses:"별 선글라스",
@@ -247,10 +247,10 @@ function weather(ds){const d=ds?new Date(ds+"T12:00:00"):new Date(),m=d.getMonth
 function wxHTML(ds){const w=weather(ds);return `<span class="wx"><img src="${w[1]}.webp" alt="">${w[0]}</span>`}
 // 공연장 가는 길 (스토리)
 const ROAD={
- busk:{t:"거리로 가는 길",l:["물이 찰랑이는 연못을 지나 큰길로 나왔다.","모퉁이 너머에서 기타 소리가 들려왔다.","오늘도 맨 앞에 서고 싶어서 발걸음이 빨라졌다."]},
- small:{t:"작은 공연장 가는 길",l:["버스를 두 번 갈아타고 골목 끝에 도착했다.","지하 계단 앞에 벌써 사람들이 줄을 서 있었다.","손에 꼭 쥔 표가 살짝 구겨져 있었다."]},
- fest:{t:"페스티벌 가는 길",l:["햇볕이 쏟아지는 들판에 깃발이 펄럭였다.","손목에 입장 팔찌를 차니 그제야 실감이 났다.","몇 시에 어느 무대로 갈지 시간표를 몇 번이고 다시 봤다."]},
- hall:{t:"콘서트홀 가는 길",l:["오늘은 제일 아끼는 옷을 꺼내 입었다.","로비에 들어서자 꽃다발을 든 사람들이 보였다.","좌석 번호를 찾으며 숨을 크게 쉬었다."]},
+ busk:{t:"거리로 가는 길",l:["물이 찰랑이는 연못을 지나 큰길로 나왔다.","모퉁이 너머에서 기타 소리가 들려왔다.","오늘은 왠지 자꾸만 설렌다."]},
+ small:{t:"작은 공연장 가는 길",l:["버스를 두 번 갈아타고 골목 끝에 도착했다.","지하 계단 아래로 웅웅 울리는 소리가 새어 나왔다.","작은 곳이라도 오늘은 꼭 특별할 것 같았다."]},
+ fest:{t:"페스티벌 가는 길",l:["햇볕이 쏟아지는 들판에 깃발이 펄럭였다.","멀리서 쿵쿵 울리는 소리에 그제야 실감이 났다.","이렇게 큰 무대는 처음이라 손끝이 간질거렸다."]},
+ hall:{t:"콘서트홀 가는 길",l:["오늘은 제일 아끼는 옷을 꺼내 입었다.","문을 열자 무대 조명이 하나씩 켜지고 있었다.","조명이 다 켜지면 어떤 기분일까, 숨을 크게 쉬었다."]},
  dome:{t:"돔 가는 길",l:["역에서부터 같은 노래를 흥얼거리는 사람들이 보였다.","저 멀리 둥근 지붕 위로 불빛이 피어올랐다.","작은 거리에서 시작한 길이 여기까지 이어졌다."]}};
 // 물 주기 전체 클리어 안내
 const ALLCLEAR=["아침부터 은하 너머까지, 모든 하늘을 지나왔어요.","연근이 혼자였다면 절대 못 왔을 길이에요.","이제 모든 단계와 콘텐츠가 열렸어요.","좋아하는 하늘을 골라 언제든 다시 물을 주러 와요."];
