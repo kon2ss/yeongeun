@@ -1,6 +1,6 @@
 // 연근이 키우기 공통: 저장, 성장·해금 규칙, 캐릭터 레이어, 효과음
 (function(){
-const VER="v3.6.21";
+const VER="v3.6.22";
 const SLOTS=[["head","머리"],["face","얼굴"],["neck","목장식"],["clothes","상의"],["legs","하의"],["hand","손"]];
 const NAMES={silkhat:"금빛 리본 실크햇",gpants:"금줄 무대 바지",starband:"별 머리띠",goldtie:"금빛 넥타이",navyjacket:"밤하늘 재킷",navypants:"밤하늘 바지",starwand:"별 요술봉",flowercrown:"벚꽃 화관",pinkvest:"벚꽃 니트 조끼",creamshorts:"크림 반바지",lightstick:"분홍 응원봉",wguitar:"화이트 골드 기타",laptop:"연잎 노트북",bucket:"벙거지 모자",catphone:"고양이 헤드폰",cap:"분홍 야구모자",blacksg:"까만 선글라스",heartsg:"하트 선글라스",raincoat:"노란 우비",goldjacket:"반짝 금빛 재킷",micstand:"스탠드 마이크",keytar:"키타",straw:"밀짚모자",pick:"피크 목걸이",overall:"멜빵바지",chojang:"초장이",beanie:"털모자",glasses:"동그란 안경",pianoscarf:"건반 목도리",knitvest:"니트 조끼",chunjang:"춘장이",noteclip:"음표 핀",headset:"헤드셋 마이크",medal:"금메달",cape:"망토",crown:"왕관",sunglasses:"선글라스",bowtie:"나비넥타이",sequin:"스팽글 조끼",mic:"마이크",
  acoustic:"통기타",headphone:"헤드폰",beret:"베레모",scarf:"목도리",ukulele:"우쿨렐레",jazzmaster:"재즈마스터",notebook:"작곡 노트",lp:"LP판",apron:"앞치마",hoodie:"후드티",bouquet:"꽃다발",suit:"정장 재킷",tie:"넥타이",leather:"가죽 재킷",starglasses:"별 선글라스",
@@ -47,7 +47,7 @@ const TOUR=[
  {c:"다시, 돔",b:"tb_10",r:{t:"다시, 돔으로",l:["투어 동안 걸어온 길이 하나씩 떠올랐다.","저 멀리 둥근 지붕 위로 불빛이 다시 피어올랐다.","마지막 밤이니까, 아끼지 말고 다 쏟아내자."]},v:"dome",t:"투어의 마지막 밤, 다시 돔에 불이 켜졌다.\n투어 내내 모은 불빛이 객석을 가득 채웠다.\n그 불빛 중 하나가 나였다는 게 좋았다.",x:{both:"이번엔 무대 위에서, YJ와 같이 그 불빛을 바라봤다.",yg:"객석 한가운데서 YJ가 불빛 하나를 흔들어 줬다."}}];
 function tourText(T,c){const L=T.t.split("\n");if(c&&c!=="yj"&&T.x&&T.x[c])L[L.length-1]=T.x[c];return L.join("\n")}
 function tourFee(i){return 150+i*25}
-function tourOpen(s){if(s.dev)return TOUR.length;if(!s.ending)return 0;const t=s.tour||{};if(!t.s)return 1;const d0=new Date(t.s+"T00:00:00"),d1=new Date(today2()+"T00:00:00");return Math.min(TOUR.length,Math.max(1,Math.round((d1-d0)/864e5)+1))}
+function tourOpen(s){if(s.dev||s.tourAll)return TOUR.length;if(!s.ending)return 0;const t=s.tour||{};if(!t.s)return 1;const d0=new Date(t.s+"T00:00:00"),d1=new Date(today2()+"T00:00:00");return Math.min(TOUR.length,Math.max(1,Math.round((d1-d0)/864e5)+1))}
 const DIARY={
  busk:{t:"버스킹",a:"노래가 퍼지자 사람들이 하나둘 멈춰 섰다.\n기타 케이스 위로 작은 박수가 쌓여 갔다.\n다음에도 이 거리에서 또 만날 수 있을까.",
   b:"노래가 퍼지자 사람들이 하나둘 멈춰 섰다.\n기타 케이스 위로 작은 박수가 쌓여 갔다.\n나도 그 사람들 중 하나였다."},
