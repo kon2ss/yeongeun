@@ -444,7 +444,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)return;con
 tap($("askYes"),()=>{{const s1=YG.load();if(s1.finRun&&s1.twist<1){s1.twist=1;s1.dnew=1}delete s1.finRun;YG.save(s1)}leaveTo("home.html",true)});
 tap($("again"),()=>{$("card").classList.remove("on");go(K)});
 tap($("home"),()=>{leaveTo("home.html")});
-tap($("use"),()=>{const s=YG.load();s.bg=TOUR_T?TOUR_T.b:K;YG.save(s);$("cp").textContent="홈 배경으로 바꿨어요 ✔"});
+tap($("use"),()=>{const s=YG.load();s.bg=TOUR_T?TOUR_T.b:K;s.bgToast=1;YG.save(s);$("cp").textContent="홈 배경으로 바꿨어요 ✔";setTimeout(()=>leaveTo("home.html"),650)});
 YG.bindTap();
 const hh=location.hash.slice(1).split("&"),h=hh[0];if(h&&!S.dev&&!S.shown.includes(h)&&!(S.paid||[]).includes(h)&&YG.water(S)<(YG.VFEE[h]||0))location.replace("home.html");else if(h&&SET[h]&&YG.venueOpen(h,S)){if(hh.includes("go")){$("menu").style.display="none";quick(h)}else menu(h)}else menu();
 }
