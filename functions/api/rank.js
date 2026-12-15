@@ -1,0 +1,34 @@
+// 연근이 키우기 순위 (물 주기 한 판 최고 점수) — Cloudflare Pages Functions + D1(바인딩 이름 DB)
+const BAD=["시발","씨발","ㅅㅂ","병신","ㅂㅅ","좆","존나","개새","새끼","fuck","shit","bitch","섹스","sex","년아","니애미","느금"];
+const J=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store"}});
+function week(t){const d=new Date(t+9*3600e3);const wd=(d.getUTCDay()+6)%7;const m=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()-wd));return m.toISOString().slice(0,10)}
+function nextMon(t){const d=new Date(week(t)+"T00:00:00Z");return d.getTime()+7*864e5-9*3600e3}
+let ready=false;
+async function init(db){if(ready)return;await db.batch([db.prepare("CREATE TABLE IF NOT EXISTS sc(uid TEXT,score INTEGER,wk TEXT,t INTEGER)"),db.prepare("CREATE INDEX IF NOT EXISTS sc_wk ON sc(wk,score)"),db.prepare("CREATE INDEX IF NOT EXISTS sc_uid ON sc(uid,t)"),db.prepare("CREATE TABLE IF NOT EXISTS us(uid TEXT PRIMARY KEY,name TEXT,t INTEGER)")]);ready=true}
+function okName(n){n=(n||"").trim();if(n.length<2||n.length>8)return null;const l=n.toLowerCase().replace(/\s/g,"");if(BAD.some(b=>l.includes(b)))return null;if(!/^[0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣ _.\-]+$/.test(n))return null;return n}
+async function board(db,uid,wk){
+ const q=wk?db.prepare("SELECT s.uid,u.name,MAX(s.score) b FROM sc s JOIN us u ON u.uid=s.uid WHERE s.wk=? GROUP BY s.uid ORDER BY b DESC LIMIT 30").bind(wk):db.prepare("SELECT s.uid,u.name,MAX(s.score) b FROM sc s JOIN us u ON u.uid=s.uid GROUP BY s.uid ORDER BY b DESC LIMIT 30");
+ const top=(await q.all()).results||[];let me=null;
+ if(uid){const mb=wk?await db.prepare("SELECT MAX(score) b FROM sc WHERE uid=? AND wk=?").bind(uid,wk).first():await db.prepare("SELECT MAX(score) b FROM sc WHERE uid=?").bind(uid).first();
+  if(mb&&mb.b!=null){const r=wk?await db.prepare("SELECT COUNT(*) c FROM (SELECT uid,MAX(score) b FROM sc WHERE wk=? GROUP BY uid) WHERE b>?").bind(wk,mb.b).first():await db.prepare("SELECT COUNT(*) c FROM (SELECT uid,MAX(score) b FROM sc GROUP BY uid) WHERE b>?").bind(mb.b).first();const nm=await db.prepare("SELECT name FROM us WHERE uid=?").bind(uid).first();me={rank:r.c+1,b:mb.b,name:nm&&nm.name}}}
+ return {top:top.map((x,i)=>({r:i+1,name:x.name,b:x.b,me:x.uid===uid})),me}}
+export async function onRequestGet({request,env}){
+ if(!env.DB)return J({err:"nodb"},503);await init(env.DB);
+ const u=new URL(request.url),uid=(u.searchParams.get("uid")||"").slice(0,40),now=Date.now();
+ const [w,a]=await Promise.all([board(env.DB,uid,week(now)),board(env.DB,uid,null)]);
+ return J({week:w,all:a,reset:nextMon(now)})}
+export async function onRequestPost({request,env}){
+ if(!env.DB)return J({err:"nodb"},503);await init(env.DB);
+ let b;try{b=await request.json()}catch(e){return J({err:"bad"},400)}
+ const uid=String(b.uid||"");if(!/^[a-z0-9]{12,40}$/.test(uid))return J({err:"uid"},400);
+ const now=Date.now();
+ if(b.name!=null){const n=okName(b.name);if(!n)return J({err:"name"},400);await env.DB.prepare("INSERT INTO us(uid,name,t) VALUES(?,?,?) ON CONFLICT(uid) DO UPDATE SET name=excluded.name,t=excluded.t").bind(uid,n,now).run()}
+ if(b.score!=null){
+  const sc=Math.floor(+b.score),dur=+b.dur,ph=Math.floor(+b.ph||0);
+  if(!(sc>0&&sc<1e6&&dur>=5&&dur<=7200&&ph>=0&&ph<=8))return J({err:"range"},400);
+  if(sc>dur*60+500)return J({err:"fast"},400);
+  const last=await env.DB.prepare("SELECT MAX(t) t FROM sc WHERE uid=?").bind(uid).first();
+  if(last&&last.t&&now-last.t<8000)return J({err:"often"},429);
+  const has=await env.DB.prepare("SELECT 1 FROM us WHERE uid=?").bind(uid).first();if(!has)return J({err:"noname"},400);
+  await env.DB.prepare("INSERT INTO sc(uid,score,wk,t) VALUES(?,?,?,?)").bind(uid,sc,week(now),now).run()}
+ const w=await board(env.DB,uid,week(now));return J({ok:1,week:w,reset:nextMon(now)})}

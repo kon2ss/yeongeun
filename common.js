@@ -1,6 +1,6 @@
 // 연근이 키우기 공통: 저장, 성장·해금 규칙, 캐릭터 레이어, 효과음
 (function(){
-const VER="v3.6.46";
+const VER="v3.6.48";
 const SLOTS=[["head","머리"],["face","얼굴"],["neck","목장식"],["clothes","상의"],["legs","하의"],["hand","손"]];
 const NAMES={silkhat:"금빛 리본 실크햇",gpants:"금줄 무대 바지",starband:"별 머리띠",goldtie:"금빛 넥타이",navyjacket:"밤하늘 재킷",navypants:"밤하늘 바지",starwand:"별 요술봉",flowercrown:"벚꽃 화관",pinkvest:"벚꽃 니트 조끼",creamshorts:"크림 반바지",lightstick:"분홍 응원봉",wguitar:"화이트 골드 기타",laptop:"연잎 노트북",bucket:"벙거지 모자",catphone:"고양이 헤드폰",cap:"분홍 야구모자",blacksg:"까만 선글라스",heartsg:"하트 선글라스",raincoat:"노란 우비",goldjacket:"반짝 금빛 재킷",micstand:"스탠드 마이크",keytar:"키타",straw:"밀짚모자",pick:"피크 목걸이",overall:"멜빵바지",chojang:"초장이",beanie:"털모자",glasses:"동그란 안경",pianoscarf:"건반 목도리",knitvest:"니트 조끼",chunjang:"춘장이",noteclip:"음표 핀",headset:"헤드셋 마이크",medal:"금메달",cape:"망토",crown:"왕관",sunglasses:"선글라스",bowtie:"나비넥타이",sequin:"스팽글 조끼",mic:"마이크",
  acoustic:"통기타",headphone:"헤드폰",beret:"베레모",scarf:"목도리",ukulele:"우쿨렐레",jazzmaster:"재즈마스터",notebook:"작곡 노트",lp:"LP판",apron:"앞치마",hoodie:"후드티",bouquet:"꽃다발",suit:"정장 재킷",tie:"넥타이",leather:"가죽 재킷",starglasses:"별 선글라스",
@@ -256,6 +256,17 @@ const ROAD={
 const ALLCLEAR=["아침부터 은하 너머까지, 모든 하늘을 지나왔어요.","연근이 혼자였다면 절대 못 왔을 길이에요.","이제 모든 단계와 콘텐츠가 열렸어요.","좋아하는 하늘을 골라 언제든 다시 물을 주러 와요."];
 // 크레딧 (아래에서 위로 올라가는 연출)
 const CREDITS=[["h","연근이 키우기"],["s","작은 씨앗이 꿈의 무대에 서기까지"],["g",""],["t","만든이"],["n","키노씽 대연정"],["g",""],["t","그린이"],["n","키노씽 대연정"],["g",""],["t","주인공"],["n","연근이"],["g",""],["t","특별 출연"],["n","YJ"],["g",""],["t","무대"],["n","버스킹 거리 · 소규모 공연장 · 락 페스티벌"],["n","콘서트홀 · 돔 공연장"],["g",""],["g",""],["t","고마운 사람"],["n","끝까지 물을 준 당신"],["g",""],["g",""],["m","노래는 계속됩니다"]];
+
+// 순위 (물 주기 한 판 최고 점수) — 웹에서만, 서버는 /api/rank
+const RANK=(()=>{const ON=/^https?:$/.test(location.protocol)&&!/^(localhost|127\.)/.test(location.hostname);const API="/api/rank";
+ const g=k=>{try{return localStorage.getItem(k)}catch(e){return null}},st=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+ function uid(){let u=g("ygRid");if(!u||!/^[a-z0-9]{12,40}$/.test(u)){u=(Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)).replace(/[^a-z0-9]/g,"").slice(0,24);st("ygRid",u)}return u}
+ async function call(m,body){const r=await fetch(API+(m==="GET"?"?uid="+uid():""),m==="GET"?{cache:"no-store"}:{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(Object.assign({uid:uid()},body))});let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw Object.assign(new Error(j.err||"net"),{code:j.err||"net"});return j}
+ return {ON,uid,name:()=>g("ygRname"),no:()=>g("ygRno")==="1",setNo:v=>st("ygRno",v?"1":null),
+  async setName(n){const j=await call("POST",{name:n});st("ygRname",n);st("ygRno",null);return j},
+  post:(score,dur,ph)=>call("POST",{score,dur,ph}),get:()=>call("GET"),
+  visit(){if(!ON)return;const d=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);if(g("ygVis")===d)return;fetch("/api/visit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({uid:uid()})}).then(r=>{if(r.ok)st("ygVis",d)}).catch(()=>{})},
+  visits:()=>fetch("/api/visit",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject(0))}})();
 function credits(done){if(document.getElementById("credX"))return;const o=document.createElement("div");o.id="credX";const S0=load(),IMc=n=>n+".webp";
  const pol=(inner,cap,k)=>`<div class="cpo" style="--r:${(k%2?1:-1)*(2+k%3)}deg"><div class="cph">${inner}</div><b>${cap}</b></div>`;
  const grid=a=>a.length?`<div class="cgr">${a.join("")}</div>`:"";
@@ -297,5 +308,5 @@ function credits(done){if(document.getElementById("credX"))return;const o=docume
  let gone=0;const end=()=>{if(gone)return;gone=1;o.classList.remove("on");try{if(cm){const v0=cm.volume;let q=0;const fo=setInterval(()=>{q++;cm.volume=Math.max(0,v0*(1-q/10));if(q>=10){clearInterval(fo);cm.pause()}},70)}}catch(e){}setTimeout(()=>{try{dispatchEvent(new Event("credoff"))}catch(e){}},800);setTimeout(()=>{o.remove();done&&done()},800)};
  o.querySelector(".crk").onclick=e=>{e.stopPropagation();end()};
  const imgs=[...t.querySelectorAll("img")];Promise.race([Promise.all(imgs.map(im=>im.complete?1:new Promise(r=>{im.onload=im.onerror=r}))),new Promise(r=>setTimeout(r,1500))]).then(go)}
-window.YG={useCtx,leave,CSETS,weather,wxHTML,ROAD,ALLCLEAR,credits,CURTAIN,ccPrice,ccWear,softAll,fadeAll,TOUR,tourText,tourFee,tourOpen,nxLb,VNm,SYN,SHOP,wallet,water,payShow,VFEE,dset,waitShow,dphoto,YJPIC,buzz,MV,SV,dday,today2,EMO,emoImg,emojify,HOODIE_ADULT,HSH,loopPts,seamless,loopSrc,LAST,DIARY,ro,owned,VER,onVis,SLOTS,VENUES,ITEMS,LEVELS,VSET,VG,EMPTY,today,addWater,grow,canGrow,toNext,prog,next,BGS,STAGES,NAMES,SLOT,load,save,sync,venueOpen,bgOpen,reqText,reqOk,stageIdx,setWear,layers,sfx,bindTap,ctx};
+window.YG={RANK,useCtx,leave,CSETS,weather,wxHTML,ROAD,ALLCLEAR,credits,CURTAIN,ccPrice,ccWear,softAll,fadeAll,TOUR,tourText,tourFee,tourOpen,nxLb,VNm,SYN,SHOP,wallet,water,payShow,VFEE,dset,waitShow,dphoto,YJPIC,buzz,MV,SV,dday,today2,EMO,emoImg,emojify,HOODIE_ADULT,HSH,loopPts,seamless,loopSrc,LAST,DIARY,ro,owned,VER,onVis,SLOTS,VENUES,ITEMS,LEVELS,VSET,VG,EMPTY,today,addWater,grow,canGrow,toNext,prog,next,BGS,STAGES,NAMES,SLOT,load,save,sync,venueOpen,bgOpen,reqText,reqOk,stageIdx,setWear,layers,sfx,bindTap,ctx};
 })();
