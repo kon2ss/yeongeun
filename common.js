@@ -1,6 +1,6 @@
 // 연근이 키우기 공통: 저장, 성장·해금 규칙, 캐릭터 레이어, 효과음
 (function(){
-const VER="v3.6.50";
+const VER="v3.6.51";
 const SLOTS=[["head","머리"],["face","얼굴"],["neck","목장식"],["clothes","상의"],["legs","하의"],["hand","손"]];
 const NAMES={silkhat:"금빛 리본 실크햇",gpants:"금줄 무대 바지",starband:"별 머리띠",goldtie:"금빛 넥타이",navyjacket:"밤하늘 재킷",navypants:"밤하늘 바지",starwand:"별 요술봉",flowercrown:"벚꽃 화관",pinkvest:"벚꽃 니트 조끼",creamshorts:"크림 반바지",lightstick:"분홍 응원봉",wguitar:"화이트 골드 기타",laptop:"연잎 노트북",bucket:"벙거지 모자",catphone:"고양이 헤드폰",cap:"분홍 야구모자",blacksg:"까만 선글라스",heartsg:"하트 선글라스",raincoat:"노란 우비",goldjacket:"반짝 금빛 재킷",micstand:"스탠드 마이크",keytar:"키타",straw:"밀짚모자",pick:"피크 목걸이",overall:"멜빵바지",chojang:"초장이",beanie:"털모자",glasses:"동그란 안경",pianoscarf:"건반 목도리",knitvest:"니트 조끼",chunjang:"춘장이",noteclip:"음표 핀",headset:"헤드셋 마이크",medal:"금메달",cape:"망토",crown:"왕관",sunglasses:"선글라스",bowtie:"나비넥타이",sequin:"스팽글 조끼",mic:"마이크",
  acoustic:"통기타",headphone:"헤드폰",beret:"베레모",scarf:"목도리",ukulele:"우쿨렐레",jazzmaster:"재즈마스터",notebook:"작곡 노트",lp:"LP판",apron:"앞치마",hoodie:"후드티",bouquet:"꽃다발",suit:"정장 재킷",tie:"넥타이",leather:"가죽 재킷",starglasses:"별 선글라스",
@@ -263,7 +263,7 @@ const NEWS=[
  {v:"v3.6.48",d:"12월 15일",t:"순위가 생겼어요",b:"엔딩을 보면 홈 오른쪽에 순위 버튼이 생겨요. 물 주기 한 판에서 받은 물방울로 다른 사람들과 겨뤄요. 이번 주 순위는 매주 월요일 0시(한국 시간)에 새로 시작해요."},
  {v:"v3.6.41",d:"12월 15일",t:"크레딧이 새로 단장했어요",b:"그날의 무대 사진, 투어 사진, 앨범 사진과 함께 방해꾼 친구들의 커튼콜을 볼 수 있어요."},
  {v:"v3.6.46",d:"12월 15일",t:"선글라스와 안경이 새로워졌어요",b:"선글라스는 반투명 렌즈로, 동그란 안경은 더 또렷한 그림으로 바뀌었어요."},
- {v:"v3.6.11",d:"12월 15일",t:"홈 화면에 추가하면 전체 화면",b:"사파리 공유 버튼에서 '홈 화면에 추가'를 누르면 주소창 없이 앱처럼 꽉 찬 화면으로 할 수 있어요. 홈 화면 앱은 사파리와 저장이 따로라 세이브 코드로 옮겨 주세요."}
+ {v:"v3.6.11",d:"12월 15일",t:"홈 화면에 추가하면 전체 화면",b:"아이폰은 사파리 공유 버튼, 안드로이드는 크롬 메뉴(⋮)에서 '홈 화면에 추가'를 누르면 주소창 없이 앱처럼 꽉 찬 화면으로 할 수 있어요. 홈 화면 앱은 브라우저와 저장이 따로일 수 있으니 세이브 코드로 옮겨 주세요."}
 ];
 // 순위 (물 주기 한 판 최고 점수) — 웹에서만, 서버는 /api/rank
 const RANK=(()=>{const ON=/^https?:$/.test(location.protocol)&&!/^(localhost|127\.)/.test(location.hostname);const API="/api/rank";
