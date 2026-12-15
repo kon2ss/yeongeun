@@ -1,6 +1,6 @@
 // 연근이 키우기 공통: 저장, 성장·해금 규칙, 캐릭터 레이어, 효과음
 (function(){
-const VER="v3.6.49";
+const VER="v3.6.50";
 const SLOTS=[["head","머리"],["face","얼굴"],["neck","목장식"],["clothes","상의"],["legs","하의"],["hand","손"]];
 const NAMES={silkhat:"금빛 리본 실크햇",gpants:"금줄 무대 바지",starband:"별 머리띠",goldtie:"금빛 넥타이",navyjacket:"밤하늘 재킷",navypants:"밤하늘 바지",starwand:"별 요술봉",flowercrown:"벚꽃 화관",pinkvest:"벚꽃 니트 조끼",creamshorts:"크림 반바지",lightstick:"분홍 응원봉",wguitar:"화이트 골드 기타",laptop:"연잎 노트북",bucket:"벙거지 모자",catphone:"고양이 헤드폰",cap:"분홍 야구모자",blacksg:"까만 선글라스",heartsg:"하트 선글라스",raincoat:"노란 우비",goldjacket:"반짝 금빛 재킷",micstand:"스탠드 마이크",keytar:"키타",straw:"밀짚모자",pick:"피크 목걸이",overall:"멜빵바지",chojang:"초장이",beanie:"털모자",glasses:"동그란 안경",pianoscarf:"건반 목도리",knitvest:"니트 조끼",chunjang:"춘장이",noteclip:"음표 핀",headset:"헤드셋 마이크",medal:"금메달",cape:"망토",crown:"왕관",sunglasses:"선글라스",bowtie:"나비넥타이",sequin:"스팽글 조끼",mic:"마이크",
  acoustic:"통기타",headphone:"헤드폰",beret:"베레모",scarf:"목도리",ukulele:"우쿨렐레",jazzmaster:"재즈마스터",notebook:"작곡 노트",lp:"LP판",apron:"앞치마",hoodie:"후드티",bouquet:"꽃다발",suit:"정장 재킷",tie:"넥타이",leather:"가죽 재킷",starglasses:"별 선글라스",
@@ -193,7 +193,7 @@ document.addEventListener("contextmenu",e=>{if(!e.target.closest("[data-save]"))
 
 
 // 이모티콘 → 직접 만든 점토 아이콘 그림 (화면에 글자로 넣은 이모티콘을 자동으로 바꿔 줌)
-const EMO={"👕":"costume","💧":"drop","🎤":"mic","🎀":"ribbon","🏞":"frame","⏻":"power","⚙":"gear","🛠":"gear","📸":"camera","📷":"camera","🖼":"album","📔":"diary","🔒":"lock","🎁":"gift","🏃":"exit","🚪":"door","🔊":"speaker","🔇":"mute","🎵":"note1","🎶":"note2","♪":"note1","♫":"note2","♬":"note2","🔔":"bell",
+const EMO={"📢":"bell","📲":"share","👕":"costume","💧":"drop","🎤":"mic","🎀":"ribbon","🏞":"frame","⏻":"power","⚙":"gear","🛠":"gear","📸":"camera","📷":"camera","🖼":"album","📔":"diary","🔒":"lock","🎁":"gift","🏃":"exit","🚪":"door","🔊":"speaker","🔇":"mute","🎵":"note1","🎶":"note2","♪":"note1","♫":"note2","♬":"note2","🔔":"bell",
  "🎸":"guitar","🏠":"house","⚡":"bolt","🎻":"violin","👑":"crown","🌰":"seed","👶":"baby","🏅":"badge","🏆":"trophy",
  "🐛":"caterpillar","🐜":"ant","🪲":"ladybug","🍂":"leaf","🥀":"wilted","🪨":"rock","🔥":"fire","🌪":"tornado","👽":"alien","🛸":"ufo","🫧":"bubble","🧲":"magnet","⏳":"hourglass","🌈":"rainbow",
  "❤":"heart_red","🤍":"heart_empty","💖":"heart_pink","💗":"heart_pink","💕":"heart_pink","💓":"heart_pink","💞":"twohearts","💜":"heart_purple","⭐":"star","🌟":"star","✨":"sparkle","🎯":"mission","✍":"pencil","✅":"check","👉":"point","🌸":"lotus","🪷":"lotus","🍀":"clover","🌱":"sprout","🍃":"wind","🌿":"sprout",
