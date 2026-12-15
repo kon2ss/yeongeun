@@ -358,7 +358,7 @@ function loop(t){if(run&&ph.clientHeight!==H)syncWH();if(!run){rainSet(0);return
  if(abd){abduct(el)}
  const w=Math.min(1,bowl/FULL);const k=(abd?0:(grab?520:170))*(1-0.72*w)+(abd?0.0001:0),damp=2*Math.sqrt(k)*(1-0.6*w);
  if(!abd){const px=x;if(grab)x=tx;else tx=x;vx=vx*.6+((x-px)/Math.max(dt,1e-3))*.4}else{vx+=(k*(tx-x)-damp*vx)*dt;x+=vx*dt}if(x<62){x=62;vx=0}if(x>W-62){x=W-62;vx=0}
- yg.style.transform=`translate(${x}px,${liftY}px) scale(.70)`;yg.style.left="0";
+ yg.style.transform=`translate(${x}px,${liftY}px) scale(.56)`;yg.style.left="0";
  const tilt=Math.max(-14,Math.min(14,vx/50*(1+w)))+Math.sin(el*9)*2.5*w*w;inner.style.transform=`rotate(${tilt}deg)`;
  $("puddle").style.transform=`translateX(${Math.max(-22,Math.min(22,-vx*0.04))}px)`;
  spawn-=dt;const dl=Math.min(110,(SG+LPn*9)*8.4+el*.06),rate=Math.max(.34,.78-dl*.009);
@@ -448,7 +448,7 @@ function end(){try{localStorage.removeItem("ygPending")}catch(e){}window._pk=0;c
  else if(YG.waitShow(S)){const wv=YG.waitShow(S),fee=YG.VFEE[wv.venue]||0,w=YG.water(S);html+=w<fee?`<div class="newb"><b>🎤 ${wv.n} 첫 공연</b><div class="tb"><i style="width:${Math.min(100,w/fee*100)}%"></i></div><p class="nx">💧 ${fee-w}방울 더 모으면 첫 공연을 볼 수 있어요</p></div>`:`<div class="newb"><b>🎤 ${wv.n} 공연이 먼저예요</b><p class="nx">공연이 끝나면 ${nx.icon} ${nx.n} 무대가 열려요</p><button class="btn" style="margin-top:8px;padding:10px 26px;font-size:16px" onclick="goTo('show.html#${wv.venue}&go')">🎤 공연장 가기</button></div>`}
  else{const gr=nx.st>YG.stageIdx(S);html+=`<div class="newb"><b>${gr?"다음 성장":"다음 무대"} ${YG.nxLb(S)}</b><div class="tb"><i style="width:${YG.prog(S)*100}%"></i></div><p class="nx">💧 ${YG.toNext(S)}방울 필요해요</p></div>`}
  $("result").innerHTML=html+"<br>";msnUI();sndUI();$("nxt").style.display="none";$("ttl").style.display="none";$("start").textContent="처음부터";$("rain").style.opacity=0;$("banner").style.opacity=0}
-yg.style.transform=`translateX(${x}px) scale(.70)`;
+yg.style.transform=`translateX(${x}px) scale(.56)`;
 {const S=YG.load();best=S.best;{const nx=YG.next(S);$("nxt").innerHTML=nx?`<b>${nx.st>YG.stageIdx(S)?"다음 성장":"다음 무대"} ${YG.nxLb(S)}</b><div class="tb"><i style="width:${YG.prog(S)*100}%"></i></div><p class="nx">💧 ${YG.toNext(S)}방울 필요해요</p>`:`<b>👑 꿈의 무대 도착!</b><p class="nx">물방울은 계속 모을 수 있어요</p>`}TOT0=S.total;try{$("tot").textContent=YG.water(S).toLocaleString()}catch(e){}$("best").textContent="최고 "+best;STG=S.view!=null?S.view:YG.stageIdx(S);if(STG>=3)Object.assign(cur,S.wear);
  document.querySelector(".accs").style.display="none";$("god").closest("div").style.display=(S.dev||S.allOpen)?"":"none";
  document.querySelectorAll(".accs select").forEach(sel=>sel.value=cur[sel.dataset.s]||"");YG.bindTap();
