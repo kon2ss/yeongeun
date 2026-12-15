@@ -1,6 +1,6 @@
 // 연근이 키우기 공통: 저장, 성장·해금 규칙, 캐릭터 레이어, 효과음
 (function(){
-const VER="v3.6.29";
+const VER="v3.6.30";
 const SLOTS=[["head","머리"],["face","얼굴"],["neck","목장식"],["clothes","상의"],["legs","하의"],["hand","손"]];
 const NAMES={silkhat:"금빛 리본 실크햇",gpants:"금줄 무대 바지",starband:"별 머리띠",goldtie:"금빛 넥타이",navyjacket:"밤하늘 재킷",navypants:"밤하늘 바지",starwand:"별 요술봉",flowercrown:"벚꽃 화관",pinkvest:"벚꽃 니트 조끼",creamshorts:"크림 반바지",lightstick:"분홍 응원봉",wguitar:"화이트 골드 기타",laptop:"연잎 노트북",bucket:"벙거지 모자",catphone:"고양이 헤드폰",cap:"분홍 야구모자",blacksg:"까만 선글라스",heartsg:"하트 선글라스",raincoat:"노란 우비",goldjacket:"반짝 금빛 재킷",micstand:"스탠드 마이크",keytar:"키타",straw:"밀짚모자",pick:"피크 목걸이",overall:"멜빵바지",chojang:"초장이",beanie:"털모자",glasses:"동그란 안경",pianoscarf:"건반 목도리",knitvest:"니트 조끼",chunjang:"춘장이",noteclip:"음표 핀",headset:"헤드셋 마이크",medal:"금메달",cape:"망토",crown:"왕관",sunglasses:"선글라스",bowtie:"나비넥타이",sequin:"스팽글 조끼",mic:"마이크",
  acoustic:"통기타",headphone:"헤드폰",beret:"베레모",scarf:"목도리",ukulele:"우쿨렐레",jazzmaster:"재즈마스터",notebook:"작곡 노트",lp:"LP판",apron:"앞치마",hoodie:"후드티",bouquet:"꽃다발",suit:"정장 재킷",tie:"넥타이",leather:"가죽 재킷",starglasses:"별 선글라스",
@@ -185,6 +185,9 @@ function __bgf(h){
  document.querySelectorAll("audio").forEach(a=>{if(h){a._was=!a.paused;a.pause()}else if(a._was){const p=a.play();if(p&&p.catch)p.catch(()=>{})}});
  softAll(!h);vis.forEach(f=>{try{f(h)}catch(e){}})}
 window.__bg=__bgf;document.addEventListener("visibilitychange",()=>{if(document.hidden)window._hidT=Date.now();__bgf(document.hidden)});window.addEventListener("pagehide",()=>__bgf(true));document.addEventListener("freeze",()=>__bgf(true));window.addEventListener("blur",()=>{if(window.navigator.standalone)__bgf(true)});window.addEventListener("focus",()=>{if(window.navigator.standalone&&!document.hidden)__bgf(false)});
+// 두 번 톡·길게 누르기에서 확대·돋보기·글자 선택이 뜨지 않게
+try{const st=document.createElement("style");st.textContent="html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}*:not(input):not(textarea):not([contenteditable]):not([data-save]){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}img{-webkit-user-drag:none}";(document.head||document.documentElement).appendChild(st)}catch(e){}
+document.addEventListener("selectstart",e=>{if(!e.target.closest||!e.target.closest("input,textarea,[contenteditable]"))e.preventDefault()});document.addEventListener("dblclick",e=>{if(!e.target.closest("input,textarea"))e.preventDefault()},{passive:false});
 // 이미지 꾹 누르기(저장·복사 메뉴) 막기
 document.addEventListener("contextmenu",e=>{if(!e.target.closest("[data-save]"))e.preventDefault()});
 
