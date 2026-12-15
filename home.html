@@ -546,6 +546,7 @@ function growHit(){if(!G||G.busy)return;G.n++;gdots();const lv=G.toSt,k=G.n/GT,[
   if(lv>=1){let n=0;const fw=setInterval(()=>{pt(40+Math.random()*($("ph").clientWidth-80),80+Math.random()*200,26,{colors:conf,size:5,speed:150,grav:60,dur:1100,glow:1});if(++n>=(lv>=5?6:3))clearInterval(fw)},280)}
   setTimeout(()=>{$("ph").classList.remove("growing");$("gdots").style.display="none";const d=G.onDone;G=null;d&&d();bgmOn()},1400)},1200)}
 // 물 주기 끝나고 홈에 오면: 물방울이 연근이에게 쏙 → 다음 성장까지 알려 주기 → 다 모였으면 성장 연출
+function arriveW(){let c=null;try{c=YG.ctx()}catch(e){}if(!S.gain||!/^https?:$/.test(location.protocol)||!S.sfx||(c&&c.state==="running")){arrive();return}say("💧 톡 눌러서 물방울 받아 줘!",1);let done=false;const go=()=>{if(done)return;done=true;document.removeEventListener("pointerup",go,true);setTimeout(arrive,120)};document.addEventListener("pointerup",go,true)}
 function arrive(){const g=S.gain||0;S.gain=0;YG.save(S);if(!g){if(YG.canGrow(S))startGrow();return}YG.sfx("gain");
  const from=S.total-g,[cx,cy,r]=gctr(),pr=$("ph").getBoundingClientRect(),n=Math.min(16,Math.max(4,Math.round(g/4)));growUI(from);
  for(let i=0;i<n;i++)setTimeout(()=>{const d=document.createElement("div");d.textContent="💧";d.style.cssText="position:absolute;left:0;top:0;font-size:24px;pointer-events:none;z-index:7";$("fx").appendChild(d);
@@ -703,7 +704,7 @@ function begin(){introDone=true;setTimeout(a2hs,5000);if(!S.dug&&!S.total&&!S.lv
  if(S.twist===1)setTimeout(pointDiary,600);
  else if(S.hint)setTimeout(guideShow,600);
  else if(S.dnew&&diaryList().length)setTimeout(()=>{$("bub").style.visibility="";say("오늘 공연 일기 썼어! 읽어 볼래?",1);$("dia").classList.add("spark","newd");pointLater($("dia"))},900);
- if(S.gain||YG.canGrow(S))setTimeout(arrive,500);else if(S.lastNew&&S.lastNew.length)say("새 코스튬! 코스튬에서 봐줘");else if(S.twist!==1&&!S.hint)talk();  setTimeout(()=>{if(!bgShowcase())setTimeout(firstGuide,600)},2600)}
+ if(S.gain||YG.canGrow(S))setTimeout(arriveW,500);else if(S.lastNew&&S.lastNew.length)say("새 코스튬! 코스튬에서 봐줘");else if(S.twist!==1&&!S.hint)talk();  setTimeout(()=>{if(!bgShowcase())setTimeout(firstGuide,600)},2600)}
 // 첫 화면(인트로): 앱을 켤 때마다 한 번
 let seen=false;try{seen=sessionStorage.getItem("ygIntro")==="1"}catch(e){}
 if(seen)begin();else intro();

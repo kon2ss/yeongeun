@@ -1,6 +1,6 @@
 // 연근이 키우기 공통: 저장, 성장·해금 규칙, 캐릭터 레이어, 효과음
 (function(){
-const VER="v3.6.25";
+const VER="v3.6.26";
 const SLOTS=[["head","머리"],["face","얼굴"],["neck","목장식"],["clothes","상의"],["legs","하의"],["hand","손"]];
 const NAMES={silkhat:"금빛 리본 실크햇",gpants:"금줄 무대 바지",starband:"별 머리띠",goldtie:"금빛 넥타이",navyjacket:"밤하늘 재킷",navypants:"밤하늘 바지",starwand:"별 요술봉",flowercrown:"벚꽃 화관",pinkvest:"벚꽃 니트 조끼",creamshorts:"크림 반바지",lightstick:"분홍 응원봉",wguitar:"화이트 골드 기타",laptop:"연잎 노트북",bucket:"벙거지 모자",catphone:"고양이 헤드폰",cap:"분홍 야구모자",blacksg:"까만 선글라스",heartsg:"하트 선글라스",raincoat:"노란 우비",goldjacket:"반짝 금빛 재킷",micstand:"스탠드 마이크",keytar:"키타",straw:"밀짚모자",pick:"피크 목걸이",overall:"멜빵바지",chojang:"초장이",beanie:"털모자",glasses:"동그란 안경",pianoscarf:"건반 목도리",knitvest:"니트 조끼",chunjang:"춘장이",noteclip:"음표 핀",headset:"헤드셋 마이크",medal:"금메달",cape:"망토",crown:"왕관",sunglasses:"선글라스",bowtie:"나비넥타이",sequin:"스팽글 조끼",mic:"마이크",
  acoustic:"통기타",headphone:"헤드폰",beret:"베레모",scarf:"목도리",ukulele:"우쿨렐레",jazzmaster:"재즈마스터",notebook:"작곡 노트",lp:"LP판",apron:"앞치마",hoodie:"후드티",bouquet:"꽃다발",suit:"정장 재킷",tie:"넥타이",leather:"가죽 재킷",starglasses:"별 선글라스",
@@ -143,14 +143,14 @@ function softAll(on){const L=(window.AudioContext&&window.AudioContext.all)||[];
 function fadeAll(sec){((window.AudioContext&&window.AudioContext.all)||[]).forEach(c=>ramp(c,0,sec||.3))}
 function leave(u){fadeAll(.25);setTimeout(()=>{((window.AudioContext&&window.AudioContext.all)||[]).forEach(c=>{c.__want=0;try{c.suspend()}catch(e){}});setTimeout(()=>{location.href=u},70)},290)}
 let ac=null;function useCtx(c){if(c&&c!==ac){ac=c}}function ctx(){if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state!=="running"&&ac.__want!==0){try{ac.resume()}catch(e){}ramp(ac,1,.3)}return ac}
-(function(){const un=()=>{try{if(!load().sfx)return;const c=ctx();if(!c)return;if(!c.__ul){const b=c.createBuffer(1,1,22050),n=c.createBufferSource();n.buffer=b;n.connect(c.destination);n.start(0);c.__ul=1}if(c.state!=="running"&&c.__want!==0)c.resume()}catch(e){}};["touchend","pointerup","click","keydown"].forEach(e=>document.addEventListener(e,un,{capture:true,passive:true}))})();
+(function(){let y0=0;["touchstart","pointerdown"].forEach(e=>document.addEventListener(e,ev=>{const t=ev.touches?ev.touches[0]:ev;y0=t?t.clientY:0},{capture:true,passive:true}));const un=()=>{try{if(document.hidden||y0>innerHeight-28||y0<16)return;if(!load().sfx)return;const c=ctx();if(!c)return;if(!c.__ul){const b=c.createBuffer(1,1,22050),n=c.createBufferSource();n.buffer=b;n.connect(c.destination);n.start(0);c.__ul=1}if(c.state!=="running"&&c.__want!==0)c.resume()}catch(e){}};["touchend","pointerup","click","keydown"].forEach(e=>document.addEventListener(e,un,{capture:true,passive:true}))})();
 function MV(){const s=load();return s.bv==null?1:s.bv}function SV(){const s=load();return s.sv==null?1:s.sv}let _sv=1;
 function tone(f,t,d,type,v){v*=_sv;const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d+.02);return o}
 let _bz=0;function buzz(k){const s=load();if(s.vib===false)return;const n=performance.now();if(n-_bz<70)return;_bz=n;k=k||"light";
  try{if(window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.haptic){webkit.messageHandlers.haptic.postMessage(k);return}}catch(e){}
  try{if(navigator.vibrate)navigator.vibrate({light:12,medium:25,heavy:45,success:[20,40,30],error:[40,30,40]}[k]||12)}catch(e){}}
 const BZ={stamp:"heavy",coin:"light",fanfare:"success",pop:"light",gain:"light",grow:"medium",tap:"light",open:"light",close:"light",wear:"medium",lock:"error",drop:"light",shutter:"medium",poke:"light",unlock:"success",dig:"light",ppyong:"medium"};
-let _lastS=0;function sfx(kind,auto){if(document.hidden||Date.now()-(window._hidT||0)<800)return;if(auto&&Date.now()-_lastS<120)return;_lastS=Date.now();buzz(BZ[kind]);const s=load();if(!s.sfx)return;_sv=s.sv==null?1:s.sv;if(!ctx())return;const t=ac.currentTime;
+let _lastS=0;function sfx(kind,auto){if(document.hidden||Date.now()-(window._hidT||0)<800)return;if(auto&&Date.now()-_lastS<120)return;_lastS=Date.now();buzz(BZ[kind]);const s=load();if(!s.sfx)return;_sv=s.sv==null?1:s.sv;if(!ctx())return;if(ac.state!=="running")return;const t=ac.currentTime;
  if(kind==="tap"){const o=tone(620,t,.09,"sine",.12);o.frequency.exponentialRampToValueAtTime(940,t+.06)}
  else if(kind==="open"){tone(523,t,.12,"triangle",.09);tone(784,t+.06,.16,"triangle",.08)}
  else if(kind==="close"){tone(660,t,.1,"triangle",.08);tone(440,t+.05,.14,"triangle",.07)}
