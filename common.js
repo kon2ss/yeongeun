@@ -1,6 +1,6 @@
 // 연근이 키우기 공통: 저장, 성장·해금 규칙, 캐릭터 레이어, 효과음
 (function(){
-const VER="v3.6.26";
+const VER="v3.6.28";
 const SLOTS=[["head","머리"],["face","얼굴"],["neck","목장식"],["clothes","상의"],["legs","하의"],["hand","손"]];
 const NAMES={silkhat:"금빛 리본 실크햇",gpants:"금줄 무대 바지",starband:"별 머리띠",goldtie:"금빛 넥타이",navyjacket:"밤하늘 재킷",navypants:"밤하늘 바지",starwand:"별 요술봉",flowercrown:"벚꽃 화관",pinkvest:"벚꽃 니트 조끼",creamshorts:"크림 반바지",lightstick:"분홍 응원봉",wguitar:"화이트 골드 기타",laptop:"연잎 노트북",bucket:"벙거지 모자",catphone:"고양이 헤드폰",cap:"분홍 야구모자",blacksg:"까만 선글라스",heartsg:"하트 선글라스",raincoat:"노란 우비",goldjacket:"반짝 금빛 재킷",micstand:"스탠드 마이크",keytar:"키타",straw:"밀짚모자",pick:"피크 목걸이",overall:"멜빵바지",chojang:"초장이",beanie:"털모자",glasses:"동그란 안경",pianoscarf:"건반 목도리",knitvest:"니트 조끼",chunjang:"춘장이",noteclip:"음표 핀",headset:"헤드셋 마이크",medal:"금메달",cape:"망토",crown:"왕관",sunglasses:"선글라스",bowtie:"나비넥타이",sequin:"스팽글 조끼",mic:"마이크",
  acoustic:"통기타",headphone:"헤드폰",beret:"베레모",scarf:"목도리",ukulele:"우쿨렐레",jazzmaster:"재즈마스터",notebook:"작곡 노트",lp:"LP판",apron:"앞치마",hoodie:"후드티",bouquet:"꽃다발",suit:"정장 재킷",tie:"넥타이",leather:"가죽 재킷",starglasses:"별 선글라스",
@@ -139,7 +139,7 @@ try{if(navigator.audioSession)navigator.audioSession.type="ambient"}catch(e){}
 // 모든 오디오 컨텍스트에 마스터 볼륨을 붙여서, 멈춤·화면 이동 때 소리를 부드럽게 줄임 (뚝 끊기는 '틱' 소리 방지)
 (function(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC||AC.__w)return;const W=function(o){const c=o?new AC(o):new AC();try{const m=c.createGain();m.connect(c.destination);Object.defineProperty(c,"destination",{value:m,configurable:true});c.__m=m;W.all.push(c)}catch(e){}return c};W.prototype=AC.prototype;W.all=[];W.__w=1;window.AudioContext=W;window.webkitAudioContext=W})();
 function ramp(c,to,sec){const m=c&&c.__m;if(!m)return;try{const t=c.currentTime,g=m.gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(to,t+sec)}catch(e){}}
-function softAll(on){const L=(window.AudioContext&&window.AudioContext.all)||[];L.forEach(c=>{if(on){c.__want=1;try{const p=c.resume();if(p&&p.then)p.then(()=>ramp(c,1,.3));else ramp(c,1,.3)}catch(e){}ramp(c,1,.3)}else{c.__want=0;ramp(c,0,.12);setTimeout(()=>{if(c.__want===0)try{c.suspend()}catch(e){}},150)}})}
+function softAll(on){const L=(window.AudioContext&&window.AudioContext.all)||[];L.forEach(c=>{if(on){c.__want=1;try{const p=c.resume();if(p&&p.then)p.then(()=>ramp(c,1,.3));else ramp(c,1,.3)}catch(e){}ramp(c,1,.3)}else{c.__want=0;try{const m=c.__m;if(m){m.gain.cancelScheduledValues(c.currentTime);m.gain.setValueAtTime(0,c.currentTime)}}catch(e){}try{c.suspend()}catch(e){}}})}
 function fadeAll(sec){((window.AudioContext&&window.AudioContext.all)||[]).forEach(c=>ramp(c,0,sec||.3))}
 function leave(u){fadeAll(.25);setTimeout(()=>{((window.AudioContext&&window.AudioContext.all)||[]).forEach(c=>{c.__want=0;try{c.suspend()}catch(e){}});setTimeout(()=>{location.href=u},70)},290)}
 let ac=null;function useCtx(c){if(c&&c!==ac){ac=c}}function ctx(){if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state!=="running"&&ac.__want!==0){try{ac.resume()}catch(e){}ramp(ac,1,.3)}return ac}
@@ -150,7 +150,7 @@ let _bz=0;function buzz(k){const s=load();if(s.vib===false)return;const n=perfor
  try{if(window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.haptic){webkit.messageHandlers.haptic.postMessage(k);return}}catch(e){}
  try{if(navigator.vibrate)navigator.vibrate({light:12,medium:25,heavy:45,success:[20,40,30],error:[40,30,40]}[k]||12)}catch(e){}}
 const BZ={stamp:"heavy",coin:"light",fanfare:"success",pop:"light",gain:"light",grow:"medium",tap:"light",open:"light",close:"light",wear:"medium",lock:"error",drop:"light",shutter:"medium",poke:"light",unlock:"success",dig:"light",ppyong:"medium"};
-let _lastS=0;function sfx(kind,auto){if(document.hidden||Date.now()-(window._hidT||0)<800)return;if(auto&&Date.now()-_lastS<120)return;_lastS=Date.now();buzz(BZ[kind]);const s=load();if(!s.sfx)return;_sv=s.sv==null?1:s.sv;if(!ctx())return;if(ac.state!=="running")return;const t=ac.currentTime;
+let _lastS=0;function sfx(kind,auto){if(document.hidden||Date.now()-(window._hidT||0)<800)return;if(auto===true&&Date.now()-_lastS<120)return;_lastS=Date.now();buzz(BZ[kind]);const s=load();if(!s.sfx)return;_sv=s.sv==null?1:s.sv;if(!ctx())return;if(ac.state!=="running"){if(!auto||auto!==2){const t0=Date.now(),c0=ac;try{const p=c0.resume();if(p&&p.then)p.then(()=>{if(Date.now()-t0<350&&!document.hidden&&c0.state==="running")sfx(kind,2)}).catch(()=>{})}catch(e){}}return}const t=ac.currentTime;
  if(kind==="tap"){const o=tone(620,t,.09,"sine",.12);o.frequency.exponentialRampToValueAtTime(940,t+.06)}
  else if(kind==="open"){tone(523,t,.12,"triangle",.09);tone(784,t+.06,.16,"triangle",.08)}
  else if(kind==="close"){tone(660,t,.1,"triangle",.08);tone(440,t+.05,.14,"triangle",.07)}
@@ -184,7 +184,7 @@ const vis=[];function onVis(f){vis.push(f)}
 function __bgf(h){
  document.querySelectorAll("audio").forEach(a=>{if(h){a._was=!a.paused;a.pause()}else if(a._was){const p=a.play();if(p&&p.catch)p.catch(()=>{})}});
  softAll(!h);vis.forEach(f=>{try{f(h)}catch(e){}})}
-window.__bg=__bgf;document.addEventListener("visibilitychange",()=>{if(document.hidden)window._hidT=Date.now();__bgf(document.hidden)});window.addEventListener("pagehide",()=>__bgf(true));
+window.__bg=__bgf;document.addEventListener("visibilitychange",()=>{if(document.hidden)window._hidT=Date.now();__bgf(document.hidden)});window.addEventListener("pagehide",()=>__bgf(true));document.addEventListener("freeze",()=>__bgf(true));window.addEventListener("blur",()=>{if(window.navigator.standalone)__bgf(true)});window.addEventListener("focus",()=>{if(window.navigator.standalone&&!document.hidden)__bgf(false)});
 // 이미지 꾹 누르기(저장·복사 메뉴) 막기
 document.addEventListener("contextmenu",e=>{if(!e.target.closest("[data-save]"))e.preventDefault()});
 

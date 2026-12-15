@@ -318,7 +318,8 @@ const EARLY=[["안녕! 나 씨앗이야","톡톡 두드려 줘","물 주면 쑥�
 function stage(){return S.view!=null?S.view:YG.stageIdx(S)}
 let mouth="",G=null,introDone=false;
 // 눈 감기: 오래 두면 졸고, 건드리면 깸 (메인·첫 화면 공통)
-function eyeImgs(st,w,closed,live){return YG.layers(st,w).map(n=>n==="MOUTH"?(live&&!closed?'<img id="mouth" style="display:none">':""):n==="SQ"?(live&&!closed?'<img id="sq" src="'+IM("squint")+'" style="display:none">':""):n==="SF"?(closed?'<img src="'+IM("sleepface")+'">':""):'<img src="'+IM(closed&&n==="stage_seed_open"?"stage_seed":closed&&n==="stage_baby_hoodie"?"stage_baby_hoodie_sleep":n)+'">').join("")}
+try{["stage_seed_open_sq","stage_baby_hoodie_sq"].forEach(n=>{(new Image).src=n+".webp"})}catch(e){}
+function eyeImgs(st,w,closed,live){return YG.layers(st,w).map(n=>n==="MOUTH"?(live&&!closed?'<img id="mouth" style="display:none">':""):n==="SQ"?(live&&!closed?'<img id="sq" src="'+IM("squint")+'" style="display:none">':""):n==="SF"?(closed?'<img src="'+IM("sleepface")+'">':""):'<img'+(live&&!closed&&(n==="stage_seed_open"||n==="stage_baby_hoodie")?' id="stimg" data-n="'+n+'"':'')+' src="'+IM(closed&&n==="stage_seed_open"?"stage_seed":closed&&n==="stage_baby_hoodie"?"stage_baby_hoodie_sleep":n)+'">').join("")}
 let doze=false,dozeT=0;const DOZE_MS=40000;
 function dozeArm(){clearTimeout(dozeT);dozeT=setTimeout(()=>{if(G||!introDone||$("intro").classList.contains("on")){dozeArm();return}doze=true;draw();say("쿨… 쿨…")},DOZE_MS)}
 function wakeUp(){if(!doze)return false;doze=false;draw();YG.sfx("poke");boing();say(["앗, 깜빡 졸았다!","으응… 안 잤어!","왔어? 헤헤"][Math.random()*3|0]);return true}
@@ -380,7 +381,7 @@ $("yg").addEventListener("pointerdown",()=>{lpDone=false;clearTimeout(lpT);lpT=s
  say(!nx?"꿈의 무대까지 왔어! 고마워 💗":YG.waitShow(S)?(YG.water(S)>=(YG.VFEE[YG.waitShow(S).venue]||0)?`${YG.waitShow(S).n} 공연장에 가자! 🎤`:`💧 ${(YG.VFEE[YG.waitShow(S).venue]||0)-YG.water(S)}방울 더 모으면 ${YG.waitShow(S).n} 공연!`):YG.canGrow(S)?(YG.next(S).st>YG.stageIdx(S)?"자랄 준비 완료! 💧":"새 무대 열 준비 완료! 💧"):`${nx.venue?nx.n+" 열려면":YG.ro(nx.n)+" 자라려면"} 💧 ${YG.toNext(S)}방울 필요해!`);boing();YG.sfx("open");puff(["💧"],3)},550)});
 ["pointerup","pointercancel","pointerleave"].forEach(ev=>$("yg").addEventListener(ev,()=>clearTimeout(lpT)));
 tap($("yg"),()=>{if(BUR){digTap();return}if(G){growHit();return}if(lpDone)return;if(wakeUp())return;YG.sfx("poke");boing();talk();puff(S.wear.hand&&stage()>=3?["♪","♫"]:["💗","✨"],2);
- const sq=$("sq");if(sq){sq.style.display="";clearTimeout(sq._t);sq._t=setTimeout(()=>sq.style.display="none",450)}S.pets++;YG.save(S)},true);
+ const sq=$("sq");if(sq){sq.style.display="";clearTimeout(sq._t);sq._t=setTimeout(()=>sq.style.display="none",450)}else{const si=$("stimg");if(si){const nn=si.dataset.n;si.src=IM(nn+"_sq");clearTimeout(si._t);si._t=setTimeout(()=>{if(si.isConnected)si.src=IM(nn)},450)}}S.pets++;YG.save(S)},true);
 // 배경음
 const bgm=$("bgm");bgm.volume=.45;let bgB=null,bgS=null,bgWant=false;
 (function(){const u=bgm.getAttribute("src")||"";const dec=buf=>{const ac=YG.ctx();if(!ac)return;try{const p=ac.decodeAudioData(buf,b=>{bgB=b;if(bgWant){bgm.pause();bgmOn()}},()=>{});if(p&&p.catch)p.catch(()=>{})}catch(e){}};

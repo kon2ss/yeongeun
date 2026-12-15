@@ -230,7 +230,7 @@ let shield=false,shieldUntil=0,magnetUntil=0,slowUntil=0,fxKey="";
 document.querySelectorAll(".accs select").forEach(s=>s.onchange=()=>{cur[s.dataset.s]=s.value;applyAcc()});
 let STG=3,stOff=0;const STI=[{img:"stage_seed_open",dy:13.5,pad:25},{img:"stage_sprout_st",dy:.7,pad:32},{img:"stage_baby_hoodie",dy:15.3,pad:15}];
 function applyAcc(){if(STG<3){const c=STI[STG];["head","face","neck","hand","clothes","legs","harm","hf","hoodimg","squint","ex1","ex2","ex3"].forEach(s=>$(s).style.display="none");
-  $("body").src=""+c.img+".webp";$("body").style.transform=`translateY(${c.dy}px)`;stOff=c.pad;$("pad").style.top=(34+stOff)+"px";drawDrops(score);return}
+  $("body").src=""+c.img+".webp";try{(new Image).src=c.img+"_sq.webp"}catch(e){}$("body").style.transform=`translateY(${c.dy}px)`;stOff=c.pad;$("pad").style.top=(34+stOff)+"px";drawDrops(score);return}
  stOff=0;$("body").style.transform="";$("hoodimg").style.display="";{const hv=cur.hand,ha=$("hf");$("harm").style.display="none";ha.style.display="none"}["head","face","neck","hand","clothes","legs"].forEach(s=>{const el=$(s),v=(s==="hand"&&cur[s]&&(!cur.clothes||cur.clothes==="hoodie")&&cur.legs!=="overall"&&YG.HSH.includes(cur[s]))?cur[s]+"_h":cur[s];if(v){el.src=IMG[v]?"data:image/webp;base64,"+IMG[v]:v+".webp";el.style.display=""}else el.style.display="none"});
  const HD=(!cur.clothes||cur.clothes==="hoodie")&&cur.legs!=="overall";{const CUT=!!cur.legs||cur.clothes==="overall"||cur.clothes==="suit";$("body").src=(HD?"body_hoodie":"body")+(CUT?"_cut":"")+".webp"}if(HD){if(cur.legs){if(cur.legs!=="overall")$("legs").src=cur.legs+"_hd.webp";$("clothes").src="hoodie_hem.webp";$("clothes").style.display=""}else $("clothes").style.display="none"}if(!HD&&cur.clothes==="hoodie")$("clothes").style.display="none";if(cur.clothes==="raincoat"&&cur.legs)$("legs").src=cur.legs+"_rc.webp";if(HD&&cur.legs==="overall")$("clothes").style.display="none";
  const leaf=STG===4&&!cur.hand&&!HD,flower=STG===5;["ex1","ex2","ex3"].forEach(s=>$(s).style.display="none");
@@ -261,8 +261,8 @@ window.__gs=v=>{score=v;drawDrops()};function drawDrops(n){try{$("tot").textCont
 function pop(t,c){const e=document.createElement("div");e.className="pop";e.textContent=t;e.style.color=c;e.style.left=(x-12)+"px";e.style.bottom=(92+230)+"px";ph.appendChild(e);setTimeout(()=>e.remove(),700)}
 function setHearts(){const hh=Math.max(0,Math.min(3,hearts));$("hearts").textContent=(god?"🛠 ":"")+"❤️".repeat(hh)+"🤍".repeat(3-hh)}
 let grab=false,goff=0;const fxOf=e=>e.clientX-ph.getBoundingClientRect().left;
-ph.addEventListener("pointerdown",e=>{if(!run||PAUSE||e.target.closest("#quit,.pill,button,select"))return;const R=yg.getBoundingClientRect();if(e.clientX<R.left-24||e.clientX>R.right+24||e.clientY<R.top-40||e.clientY>R.bottom+24)return;const fx=fxOf(e);goff=x-fx;tx=x;grab=true;if(STG>=3)$("squint").style.display=""});
-const ungrab=()=>{grab=false;$("squint").style.display="none"};addEventListener("pointerup",ungrab);addEventListener("pointercancel",ungrab);
+ph.addEventListener("pointerdown",e=>{if(!run||PAUSE||e.target.closest("#quit,.pill,button,select"))return;const R=yg.getBoundingClientRect();if(e.clientX<R.left-24||e.clientX>R.right+24||e.clientY<R.top-40||e.clientY>R.bottom+24)return;const fx=fxOf(e);goff=x-fx;tx=x;grab=true;if(STG>=3)$("squint").style.display="";else stSq(1)});
+function stSq(on){if(STG>=3||STG===1)return;const c=STI[STG];if(!c)return;$("body").src=c.img+(on?"_sq":"")+".webp"}const ungrab=()=>{grab=false;$("squint").style.display="none";stSq(0)};addEventListener("pointerup",ungrab);addEventListener("pointercancel",ungrab);
 ph.addEventListener("pointermove",e=>{if(grab)tx=fxOf(e)+goff});
 $("god").onclick=()=>{god=!god;$("god").textContent=god?"무적 켬":"무적 끔";$("god").classList.toggle("on",god)};
 let SFXON=YG.load().sfx!==false,muted=!!YG.load().mute;
