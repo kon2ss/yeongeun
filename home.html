@@ -664,12 +664,12 @@ tap($("pdel"),()=>{if(curPhoto<0)return;if(!$("pdel")._c){$("pdel")._c=1;$("pdel
 tap($("psave"),async()=>{try{
  if(window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.savePhoto){webkit.messageHandlers.savePhoto.postMessage(curURL);msg("사진 앱에 저장했어요",1800);return}
  const b=await (await fetch(curURL)).blob(),f=new File([b],"연근이.png",{type:"image/png"});
- if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(_){}try{YG.softAll(true)}catch(_){}return}
  const a=document.createElement("a");a.href=curURL;a.download="연근이.png";document.body.appendChild(a);a.click();a.remove();msg("저장했어요",1500)}catch(e){msg("사진을 꾹 눌러 저장해 주세요",2200)}});
 tap($("pshare"),async()=>{try{
  if(window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.sharePhoto){webkit.messageHandlers.sharePhoto.postMessage(curURL);return}
  const b=await (await fetch(curURL)).blob(),f=new File([b],"연근이.png",{type:"image/png"});
- if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"연근이"});return}
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"연근이"})}catch(_){}try{YG.softAll(true)}catch(_){}return}
  msg("이 화면에서는 공유가 안 돼요 · 저장하기를 눌러 주세요",2200)}catch(e){}});
 // 시간대 빛
 function tod(){const h=new Date().getHours();$("tod").style.background=h>=5&&h<9?"linear-gradient(rgba(255,214,160,.16),rgba(255,236,200,.06))":h>=16&&h<19?"linear-gradient(rgba(255,150,90,.18),rgba(255,120,80,.08))":h>=19||h<5?"linear-gradient(rgba(20,30,80,.34),rgba(30,30,70,.22))":"none"}
