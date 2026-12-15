@@ -198,6 +198,31 @@ body{animation:pgIn .4s ease-out}@keyframes pgIn{from{opacity:0}}
 .wx{display:inline-flex;align-items:center;gap:3px;margin-left:6px}.wx img{width:16px;height:16px;object-fit:contain}
 html,body{overscroll-behavior:none;overflow:hidden;height:100%;width:100%;position:fixed;inset:0}
 :root{color-scheme:light only}
+#endb{background:linear-gradient(rgba(18,12,30,.55),rgba(18,12,30,.8)),url(bg_dome.webp) center/cover!important}
+#endb .bx{position:relative;padding:28px 16px 14px!important}
+#endb .erib{position:absolute;left:50%;top:-14px;transform:translateX(-50%);background:linear-gradient(90deg,#E9B44C,#F6D98B,#E9B44C);color:#5A3B10;font-weight:900;letter-spacing:3px;font-size:13px;padding:6px 18px;border-radius:8px;box-shadow:0 3px 0 rgba(120,80,20,.35)}
+#endb h2{margin:4px 0 0}
+#endb .sub{margin:4px 0 10px!important}
+#endb .eg{display:flex;align-items:flex-end;justify-content:center;gap:2px;margin:0 0 8px}
+#endb .eg b{color:#C9A27E;font-size:22px;margin-bottom:34px}
+#endb .eg1{display:flex;flex-direction:column;align-items:center;width:72px}
+#endb .eg1>img{width:54px;height:60px;object-fit:contain}
+#endb .eg1.egb{width:96px}
+#endb .egm{position:relative;width:86px;aspect-ratio:3/4}
+#endb .egm img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain}
+#endb .eg1 small{font-size:11px;font-weight:800;color:#9A7B60;margin-top:2px}
+#endb .ev{display:flex;justify-content:center;gap:5px;margin:2px 0 12px}
+#endb .ev1{position:relative;width:54px;background:#fff;padding:3px 3px 4px;border-radius:4px;box-shadow:0 2px 5px rgba(80,60,40,.2);transform:rotate(var(--r));opacity:.45}
+#endb .ev1.ok{opacity:1}
+#endb .ev1 img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px;display:block}
+#endb .ev1 i{display:none;position:absolute;right:-5px;top:-6px;width:20px;height:20px;border-radius:50%;background:#E0607A;color:#fff;font-style:normal;font-size:11px;font-weight:900;line-height:20px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+#endb .ev1.ok i{display:block}
+#endb .ev1 small{display:block;font-size:9.5px;font-weight:800;color:#7A5E48;margin-top:2px;white-space:nowrap}
+#endb .gr{grid-template-columns:1fr 1fr 1fr!important;gap:6px!important}
+#endb .gr div{padding:7px 4px!important;display:flex;flex-direction:column;align-items:center}
+#endb .gr img{width:26px;height:26px;object-fit:contain}
+#endb .gr b{font-size:16px!important;margin-top:1px}
+#endb .gr span{font-size:10.5px!important}
 </style></head><body><div id="st">
 <div id="bg"><img id="bgimg" alt=""><div id="led">YJ</div><div class="beam" style="left:14%"></div><div class="beam r" style="right:14%"></div><div class="beam" style="left:39%;animation-delay:-.6s"></div></div>
 <div id="vig"></div><div id="dust"></div><div id="dim"></div><div id="lamp"></div><div id="flash"></div><div id="spot"></div><div id="shadow"></div>
@@ -213,7 +238,7 @@ html,body{overscroll-behavior:none;overflow:hidden;height:100%;width:100%;positi
  <button class="bt" style="background:#EFE4D4;color:#6B4E38" id="again">🎤 앙코르</button>
  <button class="bt" style="background:#EFE4D4;color:#6B4E38" id="home">🏠 홈으로</button></div>
 <div id="jj"></div><div id="dLead"><i>✍️</i><b>📔 오늘의 일기</b><span>연근이가 오늘을 적고 있어요…</span></div><div id="diary"><div class="bk"><div class="hd">📔 연근이 일기 · <span id="dD"></span></div><div class="pic"><div class="ph" id="dP"></div></div><h3 id="dT"></h3><div class="tx" id="dTx"></div><button class="ok" id="dOk">일기장 덮기</button></div></div>
-<div id="endb"><div class="bx"><div style="font-size:40px">🎬</div><h2>연근이 키우기 · 엔딩</h2><p class="sub">씨앗부터 돔 공연장까지<br>끝까지 함께해 줘서 고마워요</p><div class="gr" id="egr"></div><button id="eBoth" style="background:linear-gradient(90deg,#FFB3CF,#C9A8F5);color:#fff">💞 이제 같이 공연하기</button><button id="eHome" style="background:#EFE4D4;color:#6B4E38">🏠 홈으로</button></div></div>
+<div id="endb"><div class="bx"><div class="erib">THE END</div><h2>꿈의 무대까지, 완주!</h2><p class="sub">씨앗부터 돔 공연장까지 끝까지 함께해 줘서 고마워요</p><div id="ehead"></div><div class="gr" id="egr"></div><button id="eBoth" style="background:linear-gradient(90deg,#FFB3CF,#C9A8F5);color:#fff">💞 이제 같이 공연하기</button><button id="eHome" style="background:#EFE4D4;color:#6B4E38">🏠 홈으로</button></div></div>
 <button id="exit"><span>🏃</span>비상구</button>
 <div id="ask"><div class="bx"><div style="font-size:34px">🚪</div><h3>공연 중에 나가시면 안 돼요</h3><p>그래도 나가시겠습니까?</p><button class="bt" id="askYes" style="background:#EFE4D4;color:#6B4E38">나갈래요</button><button class="bt" id="askNo" style="background:#A8DCCB;color:#0F5A45">있을게요</button></div></div>
 <div id="menu"></div>
@@ -421,8 +446,13 @@ function finale(){const C=SET.dome,b=60000/C.bpm;S=YG.load();{const s0=YG.load()
   diary("dome",()=>{const s3=YG.load();if(!s3.credSeen){s3.credSeen=1;YG.save(s3);YG.credits(endBoard)}else endBoard()},true)},bye+22500);
 }
 function endBoard(){const s=YG.load(),ALLC=[...new Set(YG.ITEMS.map(x=>x.id).concat(YG.SHOP.map(x=>x.id)))],items=new Set(YG.owned(s).filter(x=>ALLC.includes(x))).size;
- const g=[["모은 물방울",(s.total||0).toLocaleString()],["다녀온 공연장",s.shown.length+"곳"],["열린 배경",YG.BGS.filter(g=>YG.bgOpen(g,s)).length+"개"],["모은 코스튬",items+"/"+ALLC.length],["찍은 사진",(s.album||[]).length+"장"],["물 주기 최고",(s.best||0)+"방울"]];
- $("egr").innerHTML=g.map(x=>`<div><b>${x[1]}</b><span>${x[0]}</span></div>`).join("");YG.emojify&&YG.emojify($("endb"));$("endb").classList.add("on");confetti();YG.sfx("unlock")}
+ const me=YG.layers(3,Object.assign({head:"",face:"",neck:"",hand:"",clothes:"",legs:""},s.wear||{})).filter(n=>!["SF","MOUTH","SQ"].includes(n)).map(n=>`<img src="${IM(n)}">`).join("");
+ const grow=`<div class="eg"><div class="eg1"><img src="${IM("i_seedfull")}"><small>씨앗</small></div><b>›</b><div class="eg1"><img src="${IM("i_babyfull")}"><small>아기 연근이</small></div><b>›</b><div class="eg1 egb"><div class="egm">${me}</div><small>지금의 연근이</small></div></div>`;
+ const vs=["busk","small","fest","hall","dome"],VN={busk:"거리",small:"작은 공연장",fest:"페스티벌",hall:"콘서트홀",dome:"돔"};
+ const stamps=`<div class="ev">`+vs.map((v,k)=>`<div class="ev1${(s.shown||[]).includes(v)?" ok":""}" style="--r:${(k%2?2:-2)}deg"><img src="${IM("t_bg_"+v)}"><i>✔</i><small>${VN[v]}</small></div>`).join("")+`</div>`;
+ const g=[["i_drop","모은 물방울",(s.total||0).toLocaleString()],["i_costume","모은 코스튬",items+"/"+ALLC.length],["i_frame","열린 배경",YG.BGS.filter(g=>YG.bgOpen(g,s)).length+"개"],["i_camera","찍은 사진",(s.album||[]).length+"장"],["i_trophy","물 주기 최고",(s.best||0).toLocaleString()],["i_ticket","다녀온 공연장",(s.shown||[]).length+"곳"]];
+ $("ehead").innerHTML=grow+stamps;
+ $("egr").innerHTML=g.map(x=>`<div><img src="${IM(x[0])}"><b>${x[2]}</b><span>${x[1]}</span></div>`).join("");YG.emojify&&YG.emojify($("endb"));$("endb").classList.add("on");confetti();YG.sfx("unlock")}
 tap($("eBoth"),()=>{const s=YG.load();s.cast="both";YG.save(s);S=s;$("endb").classList.remove("on");run("dome")});
 tap($("eHome"),()=>{leaveTo("home.html")});
 function tap(el,f){let u=false,sx=0,sy=0,mv=false;el.addEventListener("touchstart",e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;mv=false},{passive:true});
