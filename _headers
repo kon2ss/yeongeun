@@ -20,3 +20,5 @@
   Cache-Control: no-store
 /manifest.webmanifest
   Cache-Control: no-cache
+/ref/*
+  Access-Control-Allow-Origin: *
