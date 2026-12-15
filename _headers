@@ -1,0 +1,22 @@
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/home
+  Cache-Control: no-cache
+/home.html
+  Cache-Control: no-cache
+/game
+  Cache-Control: no-cache
+/game.html
+  Cache-Control: no-cache
+/show
+  Cache-Control: no-cache
+/show.html
+  Cache-Control: no-cache
+/*.js
+  Cache-Control: no-cache
+/ver.json
+  Cache-Control: no-store
+/manifest.webmanifest
+  Cache-Control: no-cache
