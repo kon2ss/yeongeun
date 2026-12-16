@@ -1,6 +1,6 @@
 // 연근이 키우기 공통: 저장, 성장·해금 규칙, 캐릭터 레이어, 효과음
 (function(){
-const VER="v3.8.18";
+const VER="v3.8.19";
 const SLOTS=[["head","머리"],["face","얼굴"],["neck","목장식"],["clothes","상의"],["legs","하의"],["hand","손"]];
 const NAMES={dexcap:"도감 박사 학사모",silkhat:"금빛 리본 실크햇",gpants:"금줄 무대 바지",starband:"별 머리띠",goldtie:"금빛 넥타이",navyjacket:"밤하늘 재킷",navypants:"밤하늘 바지",starwand:"별 요술봉",flowercrown:"벚꽃 화관",pinkvest:"벚꽃 니트 조끼",creamshorts:"크림 반바지",lightstick:"분홍 응원봉",wguitar:"화이트 골드 기타",laptop:"연잎 노트북",bucket:"벙거지 모자",catphone:"고양이 헤드폰",cap:"분홍 야구모자",blacksg:"까만 선글라스",heartsg:"하트 선글라스",raincoat:"노란 우비",goldjacket:"반짝 금빛 재킷",micstand:"스탠드 마이크",keytar:"키타",straw:"밀짚모자",pick:"피크 목걸이",overall:"멜빵바지",chojang:"초장이",beanie:"털모자",glasses:"동그란 안경",pianoscarf:"건반 목도리",knitvest:"니트 조끼",chunjang:"춘장이",noteclip:"음표 핀",headset:"헤드셋 마이크",medal:"금메달",cape:"망토",crown:"왕관",sunglasses:"선글라스",bowtie:"나비넥타이",sequin:"스팽글 조끼",mic:"마이크",
  acoustic:"통기타",headphone:"헤드폰",beret:"베레모",scarf:"목도리",ukulele:"우쿨렐레",jazzmaster:"재즈마스터",notebook:"작곡 노트",lp:"LP판",apron:"앞치마",hoodie:"후드티",bouquet:"꽃다발",suit:"정장 재킷",tie:"넥타이",leather:"가죽 재킷",starglasses:"별 선글라스",
@@ -454,7 +454,11 @@ const FX=(()=>{let lx=innerWidth/2,ly=innerHeight/2;
   a.querySelectorAll("i.cf").forEach((p,i)=>p.style.background=["#FF8FB8","#FFD86A","#8FD3FF","#B9F0A0","#C9A8FF"][i%5]);a.querySelectorAll("i.bl").forEach((p,i)=>p.style.setProperty("--c",["#FF9DB8","#9FD8FF","#FFD86A","#B9F0A0","#C9A8FF"][i%5]));a.querySelectorAll("i.lf").forEach((p,i)=>p.style.setProperty("--img",`url(fx_${i%3==2?"leaf":"maple"}.webp)`));a.querySelectorAll("i.bl").forEach((p,i)=>p.style.filter=`hue-rotate(${[0,180,60,110,250][i%5]}deg)`);
   a.querySelectorAll("i.lt").forEach((p,i)=>p.style.setProperty("--img",`url(${["ls_pink","ls_purple","ls_mint"][i%3]}.webp)`));
   a.querySelectorAll("i.nt").forEach((p,i)=>p.textContent="")}
- return {burst,countTo,ambient}})();
+ function vfx(src,x,y,w,h,kf,dur,rot){if(document.hidden)return;const m=document.createElement("img");m.src=src;m.alt="";m.style.cssText=`position:fixed;left:${x-w/2}px;top:${y-h/2}px;width:${w}px;height:${h}px;pointer-events:none;z-index:2147483500;${rot?`rotate:${rot}deg;`:""}`;document.body.appendChild(m);m.animate(kf,{duration:dur,easing:"cubic-bezier(.2,.7,.3,1)",fill:"forwards"}).onfinish=()=>m.remove();return m}
+ function flash(x,y,s){s=s||280;vfx("fx_flash.webp",x,y,s,s,[{transform:"scale(.2)",opacity:0},{transform:"scale(.9)",opacity:1,offset:.25},{transform:"scale(1.4)",opacity:0}],800)}
+ function ring(x,y,s){s=s||150;vfx("fx_ring.webp",x,y,s,s,[{transform:"scale(.15)",opacity:1},{transform:"scale(1.25)",opacity:0}],560)}
+ function trail(x1,y1,x2,y2,cb){const dx=x2-x1,dy=y2-y1,a=Math.atan2(dy,dx)*180/Math.PI,w=150,h=50;const m=vfx("fx_trail.webp",x1-w/2*Math.cos(a*Math.PI/180),y1-w/2*Math.sin(a*Math.PI/180),w,h,[{translate:"0 0",opacity:0},{opacity:1,offset:.2},{translate:`${dx}px ${dy}px`,opacity:1,offset:.85},{translate:`${dx}px ${dy}px`,opacity:0}],620,a);setTimeout(()=>{cb&&cb()},540)}
+ return {burst,countTo,ambient,flash,ring,trail}})();
 
 window.YG={FX,edgeBg,NEWS,RANK,useCtx,leave,backGuard,resetCtx,sfxKind,CSETS,weather,wxHTML,ROAD,ALLCLEAR,credits,CURTAIN,ccPrice,ccWear,softAll,fadeAll,TOUR,tourText,tourFee,tourOpen,nxLb,VNm,SYN,SHOP,wallet,water,payShow,VFEE,dset,waitShow,dphoto,YJPIC,buzz,MV,SV,dday,today2,EMO,emoImg,emojify,HOODIE_ADULT,HSH,loopPts,seamless,loopSrc,LAST,DIARY,ro,owned,VER,onVis,SLOTS,VENUES,ITEMS,LEVELS,VSET,VG,EMPTY,today,addWater,grow,canGrow,toNext,prog,next,BGS,STAGES,NAMES,SLOT,load,save,sync,venueOpen,bgOpen,reqText,reqOk,stageIdx,setWear,layers,sfx,bindTap,ctx};
 })();
