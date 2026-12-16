@@ -274,7 +274,24 @@ html,body{overscroll-behavior:none;overflow:hidden;height:100%;width:100%;positi
 .ccs b{font-size:14px;color:#3d7fb8}
 .ccb{border:0;border-radius:999px;padding:8px 16px;font:800 13px/1 inherit;font-family:inherit;background:#4A362A;color:#FFE9C8;margin-top:auto}
 .ccn{text-align:center;font-size:11.5px;color:#9A8066;margin:8px 0 0}
-</style><style>.wkx{width:100%;margin-top:2px}.wkx>b{display:block;font-size:12px;color:#B07A3A;letter-spacing:1px;margin-bottom:6px}.wkx>div{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.wkx span{display:flex;flex-direction:column;align-items:center;gap:3px;width:72px}.wkx img{width:56px;height:56px;object-fit:contain;background:#FFF3E0;border-radius:14px;padding:4px;box-shadow:inset 0 0 0 1.5px #F0DDBF}.wkx i{font-style:normal;font-size:11.5px;font-weight:800;color:#6B4E38;line-height:1.2;text-align:center;word-break:keep-all}</style><style>#top #news{margin-left:auto}</style></head><body><div id="ph">
+</style><style>.wkx{width:100%;margin-top:2px}.wkx>b{display:block;font-size:12px;color:#B07A3A;letter-spacing:1px;margin-bottom:6px}.wkx>div{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.wkx span{display:flex;flex-direction:column;align-items:center;gap:3px;width:72px}.wkx img{width:56px;height:56px;object-fit:contain;background:#FFF3E0;border-radius:14px;padding:4px;box-shadow:inset 0 0 0 1.5px #F0DDBF}.wkx i{font-style:normal;font-size:11.5px;font-weight:800;color:#6B4E38;line-height:1.2;text-align:center;word-break:keep-all}</style><style>#top #news{margin-left:auto}</style><style>
+#intro{background:#0c1020 url(bg_pond.webp) center/cover no-repeat!important}
+#intro::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 55% at 50% 58%,rgba(20,24,52,.25),rgba(12,14,34,.78) 70%,rgba(8,8,22,.94)),linear-gradient(rgba(16,20,48,.55),rgba(8,8,20,.2) 35%,rgba(8,8,20,.75));pointer-events:none}
+#intro .spot{background:url(fx_spot.webp) center top/100% 100% no-repeat!important;clip-path:none!important;-webkit-mask-image:none!important;mask-image:none!important;width:95%!important;height:64%!important;top:-4%!important;opacity:.9}
+#intro.dim .spot{opacity:.5}
+#iLogoI{animation:iLogoIn .9s cubic-bezier(.3,1.6,.5,1) both,iLogoF 3.6s 1s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+@keyframes iLogoIn{from{transform:translateY(-40px) scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes iLogoF{50%{transform:translateY(-5px) rotate(-1deg)}}
+#iLogo{overflow:visible}
+#iTip{color:#5A3E26!important;font-size:15px!important;font-weight:900!important;padding:9px 22px 11px;border:0 solid transparent;border-image:url(ui_panel.webp) 56 fill / 50% 18px stretch;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35));animation:iTipP 1.6s ease-in-out infinite!important}
+@keyframes iTipP{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.06);opacity:.85}}
+#intro .ib{border:0 solid transparent!important;background:none!important;box-shadow:none!important;border-image:url(ui_btn_brown.webp) 86 fill / 50% 24px stretch!important;color:#FFEBCB!important;font-weight:900;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+#intro .ib.main{border-image:url(ui_btn_mint.webp) 86 fill / 50% 26px stretch!important;color:#2C5A44!important;font-size:19px;padding:16px 0}
+#intro .ib.ghost{border-image:none!important;filter:none;color:rgba(255,233,200,.7)!important;font-weight:700}
+#intro .ib:active{transform:translateY(3px) scale(.97)}
+#intro #amb{z-index:1}
+#iCopy{color:rgba(255,240,215,.55)!important}
+</style></head><body><div id="ph">
 <img id="bgimg" alt=""><div id="tod"></div>
 <div id="top"><h1><img id="topLogo" alt="연근이 키우기"><small id="ver"></small></h1><div class="chip" id="drops">💧 0</div><div class="chip" id="news" style="position:relative">📢<i id="newsDot" style="display:none;position:absolute;right:3px;top:3px;width:8px;height:8px;border-radius:50%;background:#E0607A"></i></div><div class="chip" id="toIntro" title="첫 화면" aria-label="첫 화면">🚪</div><div class="chip" id="cfg">⚙️</div><div class="chip" id="dev" style="display:none">🛠</div></div>
 <div id="grow" data-sfx="open"><div class="r"><span id="gl"></span><span id="gp" class="w"></span></div><div class="bar"><i id="gb"></i></div></div>
@@ -790,7 +807,7 @@ addEventListener("resize",alignIntro);
 // 조명·바닥 빛이 연근이를 매 순간 따라가게 (버튼이 나타나며 화면이 밀려도 튀지 않게)
 (function follow(){try{const I=$("intro");if(I.classList.contains("on")){const c=$("iCh"),r={height:c.offsetHeight},k=c.offsetLeft+","+c.offsetTop+","+c.offsetWidth+","+innerHeight;if(k!==follow._k){follow._k=k;follow._t=performance.now();alignIntro()}else if(!I.classList.contains("aligned")&&r.height&&performance.now()-follow._t>250)I.classList.add("aligned")}}catch(e){}requestAnimationFrame(follow)})();
 function pageBg(c){try{document.documentElement.style.background=c||"";document.body.style.background=c||"";let m=document.querySelector('meta[name="theme-color"]');if(!m){m=document.createElement("meta");m.name="theme-color";document.head.appendChild(m)}m.content=c||"#2a221c"}catch(e){}}
-function intro(){pageBg("#05040a");try{FIRST=!((S.total||0)>0||(S.got||[]).length>0||(S.lv||0)>0||(S.shown||[]).length>0||S.tutDone||S.dug)}catch(e){}const I=$("intro"),ch=$("iCh"),fresh=FIRST;I.classList.add("on");I.classList.toggle("fresh",fresh);
+function intro(){pageBg("#05040a");try{FIRST=!((S.total||0)>0||(S.got||[]).length>0||(S.lv||0)>0||(S.shown||[]).length>0||S.tutDone||S.dug)}catch(e){}const I=$("intro"),ch=$("iCh"),fresh=FIRST;I.classList.add("on");I.classList.toggle("fresh",fresh);try{YG.FX.ambient(I,"ff")}catch(e){}
  try{$("iLogoI").src=IM("i_logo")}catch(e){}const btns=$("iBtns");btns.classList.remove("on");$("iSay").classList.remove("on");$("iCred").style.display=S.ending?"":"none";$("iCont").disabled=fresh;$("iCont").style.display=fresh?"none":"";$("iNew").classList.toggle("main",fresh);$("iNew").textContent=fresh?"새로 시작":"처음부터 다시";
  const st=fresh?0:stage(),w=fresh?YG.EMPTY:S.wear;let awake=false,first=true;
  const paint=()=>{ch.innerHTML=eyeImgs(st,w,!awake,0);$("iZz").style.display=awake?"none":"";$("iTip").style.visibility=awake?"hidden":"";I.classList.toggle("dim",!awake);requestAnimationFrame(alignIntro)};
