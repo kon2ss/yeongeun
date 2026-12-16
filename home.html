@@ -341,7 +341,7 @@ function draw(){{const st0=stage();$("ph").style.setProperty("--fy",st0<3?(st0==
 function setMouth(n,f){if(n===mouth&&!f)return;mouth=n;const m=$("mouth");if(!m)return;if(n){m.src=IM(n);m.style.display=""}else m.style.display="none"}
 // 무대 배경별 연근이 발 위치(이미지 높이 비율)·크기
 const STG_POS={};
-const AMB_IN=new Set(["studio","dexroom","small","hall","dome","tb_9","tb_1","tb_3","tb_6","tb_10"]);const AMB={pond:"pt",busk:"notes",small:"beam",fest:"confetti",hall:"gold",dome:"lights",studio:"mo",dexroom:"sparkle",tb_0:"bubbles",tb_9:"page",tb_1:"leaf",tb_2:"ember",tb_3:"bokeh",tb_4:"stars",tb_5:"balloon",tb_6:"film",tb_7:"gull",tb_8:"snow",tb_10:"ribbon"};
+const AMB_IN=new Set(["studio","dexroom","small","hall","dome","tb_9","tb_1","tb_3","tb_6","tb_10"]);const AMB={pond:"pt",busk:"notes",small:"beam",fest:"confetti",hall:"gold",dome:"lights",studio:"mo",dexroom:"sparkle",tb_0:"bubbles",tb_9:"lib",tb_1:"shop",tb_2:"ember",tb_3:"rain",tb_4:"night",tb_5:"balloon",tb_6:"proj",tb_7:"gull",tb_8:"street",tb_10:"finale"};
 function ambUI(){try{const id=S.bg||"pond",h=new Date().getHours(),night=h>=19||h<5;let k=AMB[id]||"mix";if(night&&id==="pond")k="ff";YG.FX.ambient($("ph"),k)}catch(e){}}
 function setBg(){setTimeout(ambUI,0);if(/^tb_\d+$/.test(S.bg||"")){const im=$("bgimg");im.onload=()=>{try{fit()}catch(e){}};im.src=IM(S.bg+"_s");YG.edgeBg(im);return}const b=YG.BGS.find(b=>b.id===S.bg)||YG.BGS[0],im=$("bgimg");im.onload=()=>{try{fit()}catch(e){}};im.src=IM("bg_"+b.id);YG.edgeBg(im);if(b.id==="studio")studioWall(im)}
 // 작업실 벽: 받은 기타를 벽에 걸어 둠
