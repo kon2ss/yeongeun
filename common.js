@@ -1,6 +1,6 @@
 // 연근이 키우기 공통: 저장, 성장·해금 규칙, 캐릭터 레이어, 효과음
 (function(){
-const VER="v3.8.5";
+const VER="v3.8.6";
 const SLOTS=[["head","머리"],["face","얼굴"],["neck","목장식"],["clothes","상의"],["legs","하의"],["hand","손"]];
 const NAMES={dexcap:"도감 박사 학사모",silkhat:"금빛 리본 실크햇",gpants:"금줄 무대 바지",starband:"별 머리띠",goldtie:"금빛 넥타이",navyjacket:"밤하늘 재킷",navypants:"밤하늘 바지",starwand:"별 요술봉",flowercrown:"벚꽃 화관",pinkvest:"벚꽃 니트 조끼",creamshorts:"크림 반바지",lightstick:"분홍 응원봉",wguitar:"화이트 골드 기타",laptop:"연잎 노트북",bucket:"벙거지 모자",catphone:"고양이 헤드폰",cap:"분홍 야구모자",blacksg:"까만 선글라스",heartsg:"하트 선글라스",raincoat:"노란 우비",goldjacket:"반짝 금빛 재킷",micstand:"스탠드 마이크",keytar:"키타",straw:"밀짚모자",pick:"피크 목걸이",overall:"멜빵바지",chojang:"초장이",beanie:"털모자",glasses:"동그란 안경",pianoscarf:"건반 목도리",knitvest:"니트 조끼",chunjang:"춘장이",noteclip:"음표 핀",headset:"헤드셋 마이크",medal:"금메달",cape:"망토",crown:"왕관",sunglasses:"선글라스",bowtie:"나비넥타이",sequin:"스팽글 조끼",mic:"마이크",
  acoustic:"통기타",headphone:"헤드폰",beret:"베레모",scarf:"목도리",ukulele:"우쿨렐레",jazzmaster:"재즈마스터",notebook:"작곡 노트",lp:"LP판",apron:"앞치마",hoodie:"후드티",bouquet:"꽃다발",suit:"정장 재킷",tie:"넥타이",leather:"가죽 재킷",starglasses:"별 선글라스",
@@ -382,7 +382,13 @@ const FX=(()=>{let lx=innerWidth/2,ly=innerHeight/2;
 @keyframes ambBm{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
 @keyframes ambFs{0%{opacity:0}50%{opacity:.8}}
 @keyframes ambFk{0%{opacity:.2}50%{opacity:1}}
-@keyframes ambGl{0%{transform:translate(0,0);opacity:0}8%{opacity:1}50%{transform:translate(60vw,var(--dy))}92%{opacity:1}100%{transform:translate(125vw,0);opacity:0}}`;
+@keyframes ambGl{0%{transform:translate(0,0);opacity:0}8%{opacity:1}50%{transform:translate(60vw,var(--dy))}92%{opacity:1}100%{transform:translate(125vw,0);opacity:0}}
+#start{padding:15px 48px!important;font-size:19px!important}#start,#tB,#shopInB,#unlGo,.uiM{border:0 solid transparent!important;background:none!important;box-shadow:none!important;border-image:url(ui_btn_mint.webp) 86 fill / 50% 26px stretch!important;color:#2C5A44!important;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.ccb,.bqY,#rkY,#rvX,#rkAll,.uiB{border:0 solid transparent!important;background:none!important;box-shadow:none!important;border-image:url(ui_btn_brown.webp) 86 fill / 50% 24px stretch!important;color:#FFEBCB!important}
+.pill,.chip{border:0 solid transparent!important;background:none!important;box-shadow:0 3px 8px rgba(60,40,20,.18)!important;border-image:url(ui_panel.webp) 56 fill / 50% 18px stretch!important}
+.chip{box-shadow:none!important;filter:drop-shadow(0 2px 3px rgba(60,40,20,.2))}
+#lsk>i{box-shadow:none!important;border-radius:0!important;width:calc(var(--s)*2)!important;height:calc(var(--s)*4)!important;background:var(--img) center/contain no-repeat!important;rotate:var(--rot,0deg)}#lsk>i::before{content:"";position:absolute;left:50%;top:22%;width:300%;height:150%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,var(--c) 0,transparent 60%);opacity:.55;pointer-events:none}
+#amb i.lt{width:9px!important;height:18px!important;border-radius:0!important;box-shadow:none!important;background:var(--img) center/contain no-repeat!important}`;
  const st=document.createElement("style");st.textContent=css;(document.head||document.documentElement).appendChild(st);
  const SEL="button,.chip,.rb,.it,.tc2,.ccc,.setc,.vc,.stc,.mv,.tab,.o,[data-sfx]";
  addEventListener("pointerdown",e=>{lx=e.clientX;ly=e.clientY;const b=e.target.closest&&e.target.closest(SEL);if(!b||b.disabled)return;b.classList.remove("fxu");b.classList.add("fxp");const up=()=>{b.classList.remove("fxp");b.classList.add("fxu");setTimeout(()=>b.classList.remove("fxu"),340);removeEventListener("pointerup",up,true);removeEventListener("pointercancel",up,true)};addEventListener("pointerup",up,true);addEventListener("pointercancel",up,true)},{capture:true,passive:true});
@@ -412,7 +418,7 @@ const FX=(()=>{let lx=innerWidth/2,ly=innerHeight/2;
    gull:()=>side("gl",3,14,22),snow:()=>fall("sn",16,10,18),ribbon:()=>fall("rb",10,8,13)};
   (M[kind]||M.pt)();
   a.querySelectorAll("i.cf").forEach((p,i)=>p.style.background=["#FF8FB8","#FFD86A","#8FD3FF","#B9F0A0","#C9A8FF"][i%5]);a.querySelectorAll("i.bl").forEach((p,i)=>p.style.setProperty("--c",["#FF9DB8","#9FD8FF","#FFD86A","#B9F0A0","#C9A8FF"][i%5]));a.querySelectorAll("i.lf").forEach((p,i)=>p.style.background=["#D9893E","#C8642E","#E6B04A"][i%3]);a.querySelectorAll("i.gl").forEach(p=>p.textContent="︶");
-  a.querySelectorAll("i.lt").forEach((p,i)=>{const c=["#FF8FB8","#C9A8FF","#8FF0D8","#FFD86A"][i%4];p.style.background=c;p.style.boxShadow=`0 0 8px 3px ${c}`});
+  a.querySelectorAll("i.lt").forEach((p,i)=>p.style.setProperty("--img",`url(${["ls_pink","ls_purple","ls_mint"][i%3]}.webp)`));
   a.querySelectorAll("i.nt").forEach((p,i)=>p.textContent=["♪","♫","♩"][i%3])}
  return {burst,countTo,ambient}})();
 
