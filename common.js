@@ -1,6 +1,6 @@
 // 연근이 키우기 공통: 저장, 성장·해금 규칙, 캐릭터 레이어, 효과음
 (function(){
-const VER="v3.8.19";
+const VER="v3.8.20";
 const SLOTS=[["head","머리"],["face","얼굴"],["neck","목장식"],["clothes","상의"],["legs","하의"],["hand","손"]];
 const NAMES={dexcap:"도감 박사 학사모",silkhat:"금빛 리본 실크햇",gpants:"금줄 무대 바지",starband:"별 머리띠",goldtie:"금빛 넥타이",navyjacket:"밤하늘 재킷",navypants:"밤하늘 바지",starwand:"별 요술봉",flowercrown:"벚꽃 화관",pinkvest:"벚꽃 니트 조끼",creamshorts:"크림 반바지",lightstick:"분홍 응원봉",wguitar:"화이트 골드 기타",laptop:"연잎 노트북",bucket:"벙거지 모자",catphone:"고양이 헤드폰",cap:"분홍 야구모자",blacksg:"까만 선글라스",heartsg:"하트 선글라스",raincoat:"노란 우비",goldjacket:"반짝 금빛 재킷",micstand:"스탠드 마이크",keytar:"키타",straw:"밀짚모자",pick:"피크 목걸이",overall:"멜빵바지",chojang:"초장이",beanie:"털모자",glasses:"동그란 안경",pianoscarf:"건반 목도리",knitvest:"니트 조끼",chunjang:"춘장이",noteclip:"음표 핀",headset:"헤드셋 마이크",medal:"금메달",cape:"망토",crown:"왕관",sunglasses:"선글라스",bowtie:"나비넥타이",sequin:"스팽글 조끼",mic:"마이크",
  acoustic:"통기타",headphone:"헤드폰",beret:"베레모",scarf:"목도리",ukulele:"우쿨렐레",jazzmaster:"재즈마스터",notebook:"작곡 노트",lp:"LP판",apron:"앞치마",hoodie:"후드티",bouquet:"꽃다발",suit:"정장 재킷",tie:"넥타이",leather:"가죽 재킷",starglasses:"별 선글라스",
@@ -364,6 +364,7 @@ const FX=(()=>{let lx=innerWidth/2,ly=innerHeight/2;
 @keyframes fxRays{to{rotate:360deg}}
 #wake.on::before{content:"";position:absolute;left:50%;top:50%;width:170vw;height:170vw;margin:-85vw 0 0 -85vw;background:url(fx_rays.webp) center/contain no-repeat;pointer-events:none;animation:fxRays 24s linear infinite,fxRin .6s ease-out both}#wake .box{position:relative;z-index:1}
 @keyframes fxRin{from{opacity:0;scale:.4}to{opacity:.9;scale:1}}
+#top .chip img.em{height:22px!important}#top .chip{border-image:none!important;border:0!important;background:none!important;box-shadow:none!important;filter:drop-shadow(0 1px 2px rgba(60,40,20,.35))}#top #drops{text-shadow:0 0 3px #fff,0 0 6px #fff}
 @keyframes fxPop{0%{scale:.72;opacity:0}55%{scale:1.05;opacity:1}78%{scale:.98}100%{scale:1}}
 .modal.on .box,#tut.on .bx,#shopIn.on .bx,#buyQ>div,#rkP>div,#rkR>div,#endb.on .bx,#ask.on .bx,#psm.on>div,#unlm.on>div{animation:fxPop .42s cubic-bezier(.3,1.2,.5,1) both}
 @keyframes fxToast{0%{opacity:0;translate:0 -10px;scale:.9}60%{opacity:1;translate:0 2px;scale:1.03}100%{translate:0 0;scale:1}}
@@ -449,15 +450,16 @@ const FX=(()=>{let lx=innerWidth/2,ly=innerHeight/2;
    proj:()=>{add("pj",1,()=>{});add("du",16,p=>{p.style.left=R(30,70)+"%";p.style.top=R(15,80)+"%";P(p,{"--dx":R(-20,20)+"px"});p.style.animationDuration=R(5,10)+"s";p.style.animationDelay=-R(0,10)+"s"});add("fs",1,p=>{p.style.left=R(20,80)+"%";p.style.animationDuration="2.2s"})},
    street:()=>{tw("bk",10,10,70);rise("wm",9,10,17)},
    night:()=>{tw("st",24,2,42);add("sh",3,(p,i)=>{p.style.left=(40+i*20)+"%";p.style.top=(6+i*7)+"%";p.style.animationDuration=(6+i*2.5)+"s";p.style.animationDelay=-R(0,8)+"s"})},
-   finale:()=>{add("ry",1,()=>{});tw("lt",26,62,96);fall("rb",12,8,13);fall("cf",10,7,12);add("sw",4,(p,i)=>{p.style.left=[8,30,70,92][i]+"%";P(p,{"--c":["rgba(255,150,200,.55)","rgba(180,150,255,.55)","rgba(150,220,255,.5)","rgba(255,210,140,.55)"][i],"--a0":(i<2?-30:10)+"deg","--a1":(i<2?-5:35)+"deg"});p.style.animationDuration=R(4,7)+"s";p.style.animationDelay=-R(0,5)+"s"});add("fw",4,(p,i)=>{p.style.left=R(12,88)+"%";p.style.top=R(8,34)+"%";P(p,{"--c":["#FFD86A","#FF9DC8","#9FD8FF","#C9A8FF"][i]});p.style.animationDuration=R(3.5,5.5)+"s";p.style.animationDelay=-R(0,5)+"s"});add("fl",1,()=>{})}};
+   finale:()=>{tw("lt",26,62,96);add("fw",4,(p,i)=>{p.style.left=R(12,88)+"%";p.style.top=R(8,34)+"%";P(p,{"--c":["#FFD86A","#FF9DC8","#9FD8FF","#C9A8FF"][i]});p.style.animationDuration=R(3.5,5.5)+"s";p.style.animationDelay=-R(0,5)+"s"})}};
   (M[kind]||M.pt)();
   a.querySelectorAll("i.cf").forEach((p,i)=>p.style.background=["#FF8FB8","#FFD86A","#8FD3FF","#B9F0A0","#C9A8FF"][i%5]);a.querySelectorAll("i.bl").forEach((p,i)=>p.style.setProperty("--c",["#FF9DB8","#9FD8FF","#FFD86A","#B9F0A0","#C9A8FF"][i%5]));a.querySelectorAll("i.lf").forEach((p,i)=>p.style.setProperty("--img",`url(fx_${i%3==2?"leaf":"maple"}.webp)`));a.querySelectorAll("i.bl").forEach((p,i)=>p.style.filter=`hue-rotate(${[0,180,60,110,250][i%5]}deg)`);
   a.querySelectorAll("i.lt").forEach((p,i)=>p.style.setProperty("--img",`url(${["ls_pink","ls_purple","ls_mint"][i%3]}.webp)`));
   a.querySelectorAll("i.nt").forEach((p,i)=>p.textContent="")}
+ const VFXP=[];setTimeout(()=>["fx_flash.webp","fx_ring.webp","fx_trail.webp"].forEach(u=>{const m=new Image();m.src=u;VFXP.push(m)}),1500);
  function vfx(src,x,y,w,h,kf,dur,rot){if(document.hidden)return;const m=document.createElement("img");m.src=src;m.alt="";m.style.cssText=`position:fixed;left:${x-w/2}px;top:${y-h/2}px;width:${w}px;height:${h}px;pointer-events:none;z-index:2147483500;${rot?`rotate:${rot}deg;`:""}`;document.body.appendChild(m);m.animate(kf,{duration:dur,easing:"cubic-bezier(.2,.7,.3,1)",fill:"forwards"}).onfinish=()=>m.remove();return m}
- function flash(x,y,s){s=s||280;vfx("fx_flash.webp",x,y,s,s,[{transform:"scale(.2)",opacity:0},{transform:"scale(.9)",opacity:1,offset:.25},{transform:"scale(1.4)",opacity:0}],800)}
- function ring(x,y,s){s=s||150;vfx("fx_ring.webp",x,y,s,s,[{transform:"scale(.15)",opacity:1},{transform:"scale(1.25)",opacity:0}],560)}
- function trail(x1,y1,x2,y2,cb){const dx=x2-x1,dy=y2-y1,a=Math.atan2(dy,dx)*180/Math.PI,w=150,h=50;const m=vfx("fx_trail.webp",x1-w/2*Math.cos(a*Math.PI/180),y1-w/2*Math.sin(a*Math.PI/180),w,h,[{translate:"0 0",opacity:0},{opacity:1,offset:.2},{translate:`${dx}px ${dy}px`,opacity:1,offset:.85},{translate:`${dx}px ${dy}px`,opacity:0}],620,a);setTimeout(()=>{cb&&cb()},540)}
+ function flash(x,y,s){s=s||280;const m=vfx("fx_flash.webp",x,y,s,s,[{transform:"scale(.2)",opacity:0},{transform:"scale(.9)",opacity:1,offset:.25},{transform:"scale(1.4)",opacity:0}],800);if(m)m.style.filter="saturate(1.6) drop-shadow(0 0 12px rgba(255,170,200,.9))"}
+ function ring(x,y,s){s=s||150;const m=vfx("fx_ring.webp",x,y,s,s,[{transform:"scale(.15)",opacity:1},{transform:"scale(.9)",opacity:1,offset:.5},{transform:"scale(1.3)",opacity:0}],650);if(m)m.style.filter="saturate(1.8) brightness(.9) drop-shadow(0 0 4px rgba(90,200,255,.9)) drop-shadow(0 0 10px rgba(120,230,200,.8))"}
+ function trail(x1,y1,x2,y2,cb){const dx=x2-x1,dy=y2-y1,a=Math.atan2(dy,dx)*180/Math.PI,w=150,h=50;const m=vfx("fx_trail.webp",x1-w/2*Math.cos(a*Math.PI/180),y1-w/2*Math.sin(a*Math.PI/180),w,h,[{translate:"0 0",opacity:0},{opacity:1,offset:.2},{translate:`${dx}px ${dy}px`,opacity:1,offset:.85},{translate:`${dx}px ${dy}px`,opacity:0}],620,a);if(m)m.style.filter="saturate(1.5) drop-shadow(0 0 6px rgba(80,170,255,.9))";setTimeout(()=>{cb&&cb()},540)}
  return {burst,countTo,ambient,flash,ring,trail}})();
 
 window.YG={FX,edgeBg,NEWS,RANK,useCtx,leave,backGuard,resetCtx,sfxKind,CSETS,weather,wxHTML,ROAD,ALLCLEAR,credits,CURTAIN,ccPrice,ccWear,softAll,fadeAll,TOUR,tourText,tourFee,tourOpen,nxLb,VNm,SYN,SHOP,wallet,water,payShow,VFEE,dset,waitShow,dphoto,YJPIC,buzz,MV,SV,dday,today2,EMO,emoImg,emojify,HOODIE_ADULT,HSH,loopPts,seamless,loopSrc,LAST,DIARY,ro,owned,VER,onVis,SLOTS,VENUES,ITEMS,LEVELS,VSET,VG,EMPTY,today,addWater,grow,canGrow,toNext,prog,next,BGS,STAGES,NAMES,SLOT,load,save,sync,venueOpen,bgOpen,reqText,reqOk,stageIdx,setWear,layers,sfx,bindTap,ctx};
