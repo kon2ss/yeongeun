@@ -123,7 +123,7 @@ html,body{height:100%;background:#2a221c;font-family:-apple-system,"Apple SD Got
 #err{pointer-events:none;position:absolute;left:8px;right:8px;bottom:8px;z-index:50;background:#c33;color:#fff;font-size:11px;padding:6px;border-radius:8px;display:none}
 img{-webkit-touch-callout:none;-webkit-user-drag:none}
 #yg *{pointer-events:none}#yg{-webkit-touch-callout:none;touch-action:manipulation}
-#nav{grid-template-columns:1.2fr 1fr 1fr 1fr}
+#nav{grid-template-columns:1.2fr 1fr 1fr 1fr 1fr}
 #nav #nShow{background:#D6CFF5;color:#3C3489;position:relative}
 #nav #nShow.pulse,#nav #goGame.pulse{animation:pls 1s ease-in-out infinite}@keyframes pls{0%,100%{transform:scale(1);box-shadow:0 3px 10px rgba(60,40,20,.2)}50%{transform:scale(1.08);box-shadow:0 0 0 6px rgba(160,140,240,.45)}}
 #point{position:absolute;font-size:30px;color:#FF8FA8;text-shadow:0 2px 6px rgba(0,0,0,.35),0 0 0 #fff;z-index:9;display:none;animation:tapH 1s ease-in-out infinite;pointer-events:none}
@@ -299,7 +299,7 @@ html,body{overscroll-behavior:none;overflow:hidden;height:100%;width:100%;positi
 <div id="rays"></div><div id="sh"></div><div id="yg"><div id="glow"></div><div id="in"></div><div id="cov"></div></div><div id="gdots"></div><div id="ghint">✨</div>
 <div id="side"><button class="rb" id="shopBtn" data-sfx="open" style="display:none"></button><button class="rb" id="snap">📸<small>사진</small></button><button class="rb" id="alb">🖼<small>앨범</small></button><button class="rb" id="dia" style="display:none">📔</button><button class="rb" id="tourB" style="display:none">🎫<small>투어</small></button><button class="rb" id="rankB" style="display:none" data-sfx="open">🏆<small>순위</small></button></div>
 <div id="fx"></div><div id="point">▼</div>
-<div id="nav"><button id="goGame" data-sfx="open"><i>💧</i>물 주기</button><button id="nShow" data-sfx="open"><i>🎤</i>공연</button><button id="nItems" data-sfx="open"><i>👕</i>코스튬</button><button id="nBgs" data-sfx="open"><i>🏞</i>배경</button></div>
+<div id="nav"><button id="goGame" data-sfx="open"><i>💧</i>물 주기</button><button id="nShow" data-sfx="open"><i>🎤</i>공연</button><button id="nItems" data-sfx="open"><i>👕</i>코스튬</button><button id="nBgs" data-sfx="open"><i>🏞</i>배경</button><button id="nLp" data-sfx="open"><i><img class="em" src="i_lp.webp" alt=""></i>LP</button></div>
 <div id="scrim"></div>
 <div id="shopIn"><div class="bx"><img id="shopInI"><h3></h3><p>무대가 끝난 뒤에만 열리는 비밀 가게예요.<br>모은 물방울로 새 코스튬을 사 보세요!</p><button id="shopInB">구경 가기</button></div></div><div id="sheet"><div id="shHead"><h2 id="shT"></h2><button id="shX" data-sfx="close">✕</button></div><div id="shTabs"></div><div id="shBody"></div></div>
 <div class="modal" id="wake"><div class="box" style="background:#FFF9F0;border-radius:22px;padding:20px 18px;width:100%;text-align:center"><div id="wkI"></div><h3 id="wkT" style="font-size:20px;margin:8px 0 4px"></h3><div id="wkG" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0"></div><p id="wkP" style="white-space:pre-line;font-size:14px;color:#6B4E38;font-weight:700;margin-bottom:10px"></p><div id="wkB"></div></div></div>
@@ -628,6 +628,7 @@ function reward(r){const L=YG.LEVELS[r.lv],grew=r.lv>0&&L.st>YG.LEVELS[r.lv-1].s
  tap($("wkX"),()=>{if(Date.now()-($("wake")._t||0)<700)return;$("wake").classList.remove("on");if(grew&&L.st===2&&!(S.album||[]).length&&!(S.fg||{}).snap&&!YG.canGrow(S)){setTimeout(()=>{if(G)return;$("bub").style.visibility="";say("아기 연근이 됐어! 사진 버튼으로 찍어 줘",1);pointLater($("snap"),()=>!busyUI())},700);return}setTimeout(()=>{if(!G&&!YG.canGrow(S)&&!r.venue)talk()},350);if(!YG.canGrow(S))setTimeout(()=>{if(!G)bgShowcase()},900);if(YG.canGrow(S)){setTimeout(startGrow,500);return}if(r.venue)guideShow()});
  if(canS)tap($("wkS"),()=>{if(Date.now()-($("wake")._t||0)<700)return;$("wake").classList.remove("on");if(S.hint===r.venue){S.hint="";YG.save(S)}goShow("show.html#"+r.venue+"&go")})}
 function goShow(u){bgmOff();YG.leave(u)}
+try{const nl=document.getElementById("nLp");if(nl){const lpNew=()=>{try{const s=YG.load(),sh=s.shown||[],td=((s.tour||{}).done)||[],seen=s.lpSeen||[];const ids=sh.filter(v=>["busk","small","fest","hall","dome"].includes(v)).concat(s.ending?["finale"]:[]).concat(td.filter(i=>i<10).map(i=>"t"+i));return ids.some(x=>!seen.includes(x))}catch(e){return false}};if(lpNew())nl.insertAdjacentHTML("beforeend",'<span class="dot"></span>');nl.addEventListener("click",()=>goShow("lp.html"))}}catch(e){}
 function guideShow(){$("nShow").classList.add("pulse");say("공연 버튼을 눌러 봐!");pointLater($("nShow"))}
 // 📔 일기장
 const DV=YG.VENUES.map(v=>v.id);let dI=0,dMode="a";
