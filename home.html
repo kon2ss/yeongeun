@@ -341,7 +341,8 @@ function draw(){{const st0=stage();$("ph").style.setProperty("--fy",st0<3?(st0==
 function setMouth(n,f){if(n===mouth&&!f)return;mouth=n;const m=$("mouth");if(!m)return;if(n){m.src=IM(n);m.style.display=""}else m.style.display="none"}
 // 무대 배경별 연근이 발 위치(이미지 높이 비율)·크기
 const STG_POS={busk:[.70,1],small:[.70,1],fest:[.76,1],hall:[.67,1],dome:[.75,1]};
-function setBg(){if(/^tb_\d+$/.test(S.bg||"")){const im=$("bgimg");im.onload=()=>{try{fit()}catch(e){}};im.src=IM(S.bg+"_s");YG.edgeBg(im);return}const b=YG.BGS.find(b=>b.id===S.bg)||YG.BGS[0],im=$("bgimg");im.onload=()=>{try{fit()}catch(e){}};im.src=IM("bg_"+b.id);YG.edgeBg(im);if(b.id==="studio")studioWall(im)}
+function ambUI(){try{const id=S.bg||"pond",indoor=["studio","dexroom","hall","dome","small"].includes(id)||/^tb_(2|8|10)$/.test(id);YG.FX.ambient($("ph"),indoor?"mo":"mix")}catch(e){}}
+function setBg(){setTimeout(ambUI,0);if(/^tb_\d+$/.test(S.bg||"")){const im=$("bgimg");im.onload=()=>{try{fit()}catch(e){}};im.src=IM(S.bg+"_s");YG.edgeBg(im);return}const b=YG.BGS.find(b=>b.id===S.bg)||YG.BGS[0],im=$("bgimg");im.onload=()=>{try{fit()}catch(e){}};im.src=IM("bg_"+b.id);YG.edgeBg(im);if(b.id==="studio")studioWall(im)}
 // 작업실 벽: 받은 기타를 벽에 걸어 둠
 const WALLG=["acoustic","chojang","wguitar","chunjang"];
 function studioWall(im){const own=YG.owned(S),L=WALLG.filter(g=>own.includes(g));if(!L.length)return;
@@ -358,7 +359,7 @@ function giftIc(id){const it=YG.ITEMS.find(x=>x.id===id);if(!it)return "";const 
 function giftLb(lv){const L=YG.LEVELS[lv]||{};return L.venue?L.n+" 선물":"성장 선물"}
 function giftMsg(lv){const L=YG.LEVELS[lv]||{};return L.venue?YG.VNm(L.n)+"이 열리면 선물로 받아요":(YG.STAGES[L.st]||{}).n+" 모습이 되면 선물로 받아요"}
 function rewards(i){const L=YG.LEVELS[i];return (L.venue?YG.VSET[L.venue]:[]).concat(L.gift||[])}
-function growUI(total){try{shopUI()}catch(e){}const tot=total==null?S.total:total,nx=YG.next(S),cur=YG.LEVELS[S.lv];$("drops").textContent="💧 "+(S.inf?"∞":Math.max(0,tot-cur.at).toLocaleString());
+function growUI(total){try{shopUI()}catch(e){}const tot=total==null?S.total:total,nx=YG.next(S),cur=YG.LEVELS[S.lv];{const dr=$("drops");if(!$("dropsN")){dr.innerHTML='💧 <b id="dropsN" style="font-weight:800"></b>';YG.emojify&&YG.emojify(dr)}const dn=$("dropsN");if(S.inf){dn._cv=null;dn.textContent="∞"}else YG.FX.countTo(dn,Math.max(0,tot-cur.at))}
  if(!nx){$("gl").innerHTML=`<b>${cur.icon} ${cur.n}</b> · 꿈의 무대 도착!`;$("gp").textContent="💗";$("gb").style.width="100%"}
  else{const a=cur.at,left=Math.max(0,nx.at-tot);$("gl").innerHTML=S.view!=null?`<b>${((YG.STAGES[S.view]||{}).n)||cur.n}</b> <span style="color:#C9B193">· 미리보기</span>`:`${cur.icon} ${cur.n} <span style="color:#C9B193">→</span> <b>${YG.nxLb(S)}</b>`;
   {const wv=YG.waitShow(S),fee=wv?(YG.VFEE[wv.venue]||0):0,w=Math.max(0,tot-a);if(wv){$("gl").innerHTML=`<b>${cur.icon} ${cur.n}</b>`;$("gp").textContent=w>=fee?"🎤 공연장 가기!":"💧 "+(fee-w)+" 더";$("gb").style.width=Math.min(100,w/Math.max(1,fee)*100)+"%"}else{$("gp").textContent=left?"💧 "+left:"💧 준비 완료!";$("gb").style.width=Math.min(100,(tot-a)/(nx.at-a)*100)+"%"}}
