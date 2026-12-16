@@ -1,6 +1,6 @@
 // 연근이 키우기 공통: 저장, 성장·해금 규칙, 캐릭터 레이어, 효과음
 (function(){
-const VER="v3.8.20";
+const VER="v3.8.21";
 const SLOTS=[["head","머리"],["face","얼굴"],["neck","목장식"],["clothes","상의"],["legs","하의"],["hand","손"]];
 const NAMES={dexcap:"도감 박사 학사모",silkhat:"금빛 리본 실크햇",gpants:"금줄 무대 바지",starband:"별 머리띠",goldtie:"금빛 넥타이",navyjacket:"밤하늘 재킷",navypants:"밤하늘 바지",starwand:"별 요술봉",flowercrown:"벚꽃 화관",pinkvest:"벚꽃 니트 조끼",creamshorts:"크림 반바지",lightstick:"분홍 응원봉",wguitar:"화이트 골드 기타",laptop:"연잎 노트북",bucket:"벙거지 모자",catphone:"고양이 헤드폰",cap:"분홍 야구모자",blacksg:"까만 선글라스",heartsg:"하트 선글라스",raincoat:"노란 우비",goldjacket:"반짝 금빛 재킷",micstand:"스탠드 마이크",keytar:"키타",straw:"밀짚모자",pick:"피크 목걸이",overall:"멜빵바지",chojang:"초장이",beanie:"털모자",glasses:"동그란 안경",pianoscarf:"건반 목도리",knitvest:"니트 조끼",chunjang:"춘장이",noteclip:"음표 핀",headset:"헤드셋 마이크",medal:"금메달",cape:"망토",crown:"왕관",sunglasses:"선글라스",bowtie:"나비넥타이",sequin:"스팽글 조끼",mic:"마이크",
  acoustic:"통기타",headphone:"헤드폰",beret:"베레모",scarf:"목도리",ukulele:"우쿨렐레",jazzmaster:"재즈마스터",notebook:"작곡 노트",lp:"LP판",apron:"앞치마",hoodie:"후드티",bouquet:"꽃다발",suit:"정장 재킷",tie:"넥타이",leather:"가죽 재킷",starglasses:"별 선글라스",
@@ -356,8 +356,8 @@ const FX=(()=>{let lx=innerWidth/2,ly=innerHeight/2;
 #amb i.wm{width:7px;height:7px;background:radial-gradient(circle,rgba(255,225,160,.95),rgba(255,190,110,0) 70%);top:auto;bottom:-4%;animation-name:ambR}
 #amb i.sw{top:auto;bottom:-10%;width:90px;height:130%;margin-left:-45px;border-radius:0;clip-path:polygon(44% 100%,56% 100%,100% 0,0 0);background:linear-gradient(0deg,var(--c),rgba(255,255,255,0) 90%);transform-origin:50% 100%;filter:blur(3px);animation:ambSw ease-in-out infinite;opacity:.85}
 @keyframes ambSw{0%,100%{transform:rotate(var(--a0))}50%{transform:rotate(var(--a1))}}
-#amb i.fw{width:120px;height:120px;margin:-60px 0 0 -60px;background:radial-gradient(circle,rgba(255,255,255,.9) 0 3%,transparent 4%),repeating-conic-gradient(from 0deg,var(--c) 0 4deg,transparent 4deg 30deg);-webkit-mask:radial-gradient(circle,transparent 30%,#000 32%,#000 48%,transparent 50%);mask:radial-gradient(circle,transparent 30%,#000 32%,#000 48%,transparent 50%);animation:ambFw ease-out infinite}
-@keyframes ambFw{0%,70%{transform:scale(.1);opacity:0}72%{opacity:1}100%{transform:scale(1.5);opacity:0}}
+#amb i.fw{width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:0;background:url(fx_firework.webp) center/contain no-repeat;filter:hue-rotate(var(--h,0deg));animation:ambFw ease-out infinite}
+@keyframes ambFw{0%,62%{transform:scale(.15);opacity:0}64%{opacity:1}85%{transform:scale(1.15);opacity:.9}100%{transform:scale(1.25) translateY(10px);opacity:0}}
 #amb i.fl{inset:0;width:auto;height:auto;top:0;border-radius:0;background:radial-gradient(circle at 50% 30%,rgba(255,230,250,.35),transparent 60%);animation:ambFl 6s ease-out infinite}
 @keyframes ambFl{0%,88%{opacity:0}90%{opacity:1}100%{opacity:0}}
 #amb i.ry{top:-38%;left:50%;width:150vw;height:150vw;margin-left:-75vw;border-radius:0;background:url(fx_rays.webp) center/contain no-repeat;mix-blend-mode:screen;animation:fxRays 30s linear infinite;opacity:.55}
@@ -450,7 +450,7 @@ const FX=(()=>{let lx=innerWidth/2,ly=innerHeight/2;
    proj:()=>{add("pj",1,()=>{});add("du",16,p=>{p.style.left=R(30,70)+"%";p.style.top=R(15,80)+"%";P(p,{"--dx":R(-20,20)+"px"});p.style.animationDuration=R(5,10)+"s";p.style.animationDelay=-R(0,10)+"s"});add("fs",1,p=>{p.style.left=R(20,80)+"%";p.style.animationDuration="2.2s"})},
    street:()=>{tw("bk",10,10,70);rise("wm",9,10,17)},
    night:()=>{tw("st",24,2,42);add("sh",3,(p,i)=>{p.style.left=(40+i*20)+"%";p.style.top=(6+i*7)+"%";p.style.animationDuration=(6+i*2.5)+"s";p.style.animationDelay=-R(0,8)+"s"})},
-   finale:()=>{tw("lt",26,62,96);add("fw",4,(p,i)=>{p.style.left=R(12,88)+"%";p.style.top=R(8,34)+"%";P(p,{"--c":["#FFD86A","#FF9DC8","#9FD8FF","#C9A8FF"][i]});p.style.animationDuration=R(3.5,5.5)+"s";p.style.animationDelay=-R(0,5)+"s"})}};
+   finale:()=>{tw("lt",26,62,96);add("fw",4,(p,i)=>{p.style.left=R(12,88)+"%";p.style.top=R(8,34)+"%";P(p,{"--h":[0,40,180,260][i]+"deg"});p.style.animationDuration=R(3.5,5.5)+"s";p.style.animationDelay=-R(0,5)+"s"})}};
   (M[kind]||M.pt)();
   a.querySelectorAll("i.cf").forEach((p,i)=>p.style.background=["#FF8FB8","#FFD86A","#8FD3FF","#B9F0A0","#C9A8FF"][i%5]);a.querySelectorAll("i.bl").forEach((p,i)=>p.style.setProperty("--c",["#FF9DB8","#9FD8FF","#FFD86A","#B9F0A0","#C9A8FF"][i%5]));a.querySelectorAll("i.lf").forEach((p,i)=>p.style.setProperty("--img",`url(fx_${i%3==2?"leaf":"maple"}.webp)`));a.querySelectorAll("i.bl").forEach((p,i)=>p.style.filter=`hue-rotate(${[0,180,60,110,250][i%5]}deg)`);
   a.querySelectorAll("i.lt").forEach((p,i)=>p.style.setProperty("--img",`url(${["ls_pink","ls_purple","ls_mint"][i%3]}.webp)`));
