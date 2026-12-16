@@ -1,6 +1,6 @@
 // 연근이 키우기 공통: 저장, 성장·해금 규칙, 캐릭터 레이어, 효과음
 (function(){
-const VER="v3.8.11";
+const VER="v3.8.12";
 const SLOTS=[["head","머리"],["face","얼굴"],["neck","목장식"],["clothes","상의"],["legs","하의"],["hand","손"]];
 const NAMES={dexcap:"도감 박사 학사모",silkhat:"금빛 리본 실크햇",gpants:"금줄 무대 바지",starband:"별 머리띠",goldtie:"금빛 넥타이",navyjacket:"밤하늘 재킷",navypants:"밤하늘 바지",starwand:"별 요술봉",flowercrown:"벚꽃 화관",pinkvest:"벚꽃 니트 조끼",creamshorts:"크림 반바지",lightstick:"분홍 응원봉",wguitar:"화이트 골드 기타",laptop:"연잎 노트북",bucket:"벙거지 모자",catphone:"고양이 헤드폰",cap:"분홍 야구모자",blacksg:"까만 선글라스",heartsg:"하트 선글라스",raincoat:"노란 우비",goldjacket:"반짝 금빛 재킷",micstand:"스탠드 마이크",keytar:"키타",straw:"밀짚모자",pick:"피크 목걸이",overall:"멜빵바지",chojang:"초장이",beanie:"털모자",glasses:"동그란 안경",pianoscarf:"건반 목도리",knitvest:"니트 조끼",chunjang:"춘장이",noteclip:"음표 핀",headset:"헤드셋 마이크",medal:"금메달",cape:"망토",crown:"왕관",sunglasses:"선글라스",bowtie:"나비넥타이",sequin:"스팽글 조끼",mic:"마이크",
  acoustic:"통기타",headphone:"헤드폰",beret:"베레모",scarf:"목도리",ukulele:"우쿨렐레",jazzmaster:"재즈마스터",notebook:"작곡 노트",lp:"LP판",apron:"앞치마",hoodie:"후드티",bouquet:"꽃다발",suit:"정장 재킷",tie:"넥타이",leather:"가죽 재킷",starglasses:"별 선글라스",
@@ -339,9 +339,9 @@ function credits(done){if(document.getElementById("credX"))return;const o=docume
 // ✨ 이펙트 묶음: 누를 때 눌림, 창 튀어나오기, 반짝 스윕, 보상 파티클, 숫자 올라가기, 떠다니는 배경 효과
 const FX=(()=>{let lx=innerWidth/2,ly=innerHeight/2;
  const css=`.fxp{scale:.93!important;transition:scale .08s ease-out!important}.fxu{transition:scale .32s cubic-bezier(.3,1.8,.5,1)!important}
-.uiF,#wake .box,#buyQ>div,#ask .bx,#psm>div,#unlm>div,#rkP>div{border:solid transparent!important;border-width:20px 18px 28px!important;border-image:url(ui_frame.webp) 54 50 76 50 fill / 20px 18px 28px stretch!important;background:none!important;box-shadow:none!important;border-radius:0!important;filter:drop-shadow(0 8px 14px rgba(40,25,10,.3))}
+.uiF,#wake .box,#buyQ>div,#ask .bx,#psm>div,#unlm>div,#rkP>div,#rkR>div{border:solid transparent!important;border-width:20px 18px 28px!important;border-image:url(ui_frame.webp) 54 50 76 50 fill / 20px 18px 28px stretch!important;background:none!important;box-shadow:none!important;border-radius:0!important;filter:drop-shadow(0 8px 14px rgba(40,25,10,.3))}
 @keyframes fxPop{0%{scale:.72;opacity:0}55%{scale:1.05;opacity:1}78%{scale:.98}100%{scale:1}}
-.modal.on .box,#tut.on .bx,#shopIn.on .bx,#buyQ>div,#rkP>div,#endb.on .bx,#ask.on .bx,#psm.on>div,#unlm.on>div{animation:fxPop .42s cubic-bezier(.3,1.2,.5,1) both}
+.modal.on .box,#tut.on .bx,#shopIn.on .bx,#buyQ>div,#rkP>div,#rkR>div,#endb.on .bx,#ask.on .bx,#psm.on>div,#unlm.on>div{animation:fxPop .42s cubic-bezier(.3,1.2,.5,1) both}
 @keyframes fxToast{0%{opacity:0;translate:0 -10px;scale:.9}60%{opacity:1;translate:0 2px;scale:1.03}100%{translate:0 0;scale:1}}
 #msg{animation:fxToast .34s ease-out}
 .fxShine{position:relative;overflow:hidden}.fxShine::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:fxSw 3.6s ease-in-out infinite;pointer-events:none}
