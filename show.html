@@ -297,19 +297,40 @@ function hit(t,f0,v,d){const o=ac.createOscillator(),g=ac.createGain();o.frequen
 function noise(t,v,d){const b=ac.createBuffer(1,ac.sampleRate*d,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*(1-i/a.length);const s=ac.createBufferSource(),g=ac.createGain(),f=ac.createBiquadFilter();f.type="highpass";f.frequency.value=1500;g.gain.value=v;s.buffer=b;s.connect(f);f.connect(g);g.connect(OUT);s.start(t)}
 let RV=null;function rv(){if(!RV||RV._o!==OUT){RV=YG.SYN.rev(ac,OUT,.28);RV._o=OUT}return RV}
 const INST={busk:"pluck",small:"ep",fest:"lead",hall:"strings"};
-function music(C,t0){const b=60/C.bpm,k=Object.keys(SET).find(x=>SET[x]===C)||"busk",ins=INST[k]||"ep",Y=YG.SYN,R=rv();
- const mv={pluck:.16,ep:.2,lead:.12,strings:.16}[ins]||.16;
- MEL.forEach(([m,d],i)=>{const t=t0+i*b;Y.voice(ac,OUT,R,ins,m+C.tr,t,b*d*.95,mv,.3)});
- for(let bar=0;bar<4;bar++){const t=t0+bar*4*b,ch=CH[bar];
-  ch.forEach(m=>Y.voice(ac,OUT,R,k==="hall"?"strings":k==="busk"?"pluck":"pad",m+C.tr,t,b*3.8,k==="busk"?.05:.06,.45));
-  if(k==="busk"){[1,2,3].forEach(q=>ch.forEach((m,ii)=>Y.voice(ac,OUT,R,"pluck",m+C.tr,t+q*b+ii*.02,b*.9,.035,.3)))}
-  [0,2].forEach(q=>Y.voice(ac,OUT,R,"bass",ch[0]+C.tr-12,t+q*b,b*1.7,k==="fest"?.32:.24,.05));
+const SONG={
+ busk:{v:4,ch:[[48,55,64],[43,50,59],[45,52,60],[41,48,57],[41,48,57],[43,50,59],[40,47,55],[45,52,60]],end:[48,55,64,72],
+  m:[[67,1],[67,.5],[69,.5],[67,1],[64,1],[62,1],[62,.5],[64,.5],[67,2],[69,1],[72,1],[71,.5],[69,.5],[67,1],[65,1],[64,1],[62,2],
+     [72,1.5],[72,.5],[74,1],[72,1],[74,1],[76,1],[74,.5],[72,.5],[71,1],[71,1],[72,.5],[74,.5],[76,1],[79,1],[77,1],[76,1],[74,1],[72,1]],
+  pat:[4,6,8,10,12,14,16,17,18,20,21,22,24,25,26,28,29,30]},
+ small:{v:4,ch:[[45,52,60],[41,48,57],[48,55,64],[43,50,59],[41,48,57],[43,50,59],[48,55,64],[45,52,60]],end:[45,52,60,69],
+  m:[[69,1],[72,1],[71,1],[69,1],[65,1.5],[67,.5],[69,2],[67,1],[69,.5],[67,.5],[64,1],[60,1],[62,1],[64,1],[67,2],
+     [72,1],[74,1],[76,2],[77,1],[76,.5],[74,.5],[72,2],[72,1],[71,1],[72,1],[74,1],[76,3],[72,1]],
+  pat:[4,5,6,7,8,9,10,11,12,13,14,15,16,18,20,21,22,24,26,28,29,30]},
+ fest:{v:4,ch:[[40,47,52],[43,50,55],[45,52,57],[38,45,50],[40,47,52],[43,50,55],[45,52,57],[38,45,50],[40,47,52],[43,50,55],[45,52,57],[38,45,50]],end:[40,47,52,64],
+  m:[[64,.5],[64,.5],[67,.5],[64,.5],[69,1],[67,1],[64,.5],[62,.5],[64,1],[59,2],[64,.5],[64,.5],[67,.5],[69,.5],[71,1],[69,1],[67,.5],[69,.5],[67,1],[64,2],
+     [76,1],[76,.5],[74,.5],[76,1],[79,1],[77,1.5],[76,.5],[74,2],[72,1],[74,1],[76,1],[74,1],[71,3],[72,1],
+     [76,1],[79,1],[81,2],[79,1],[76,1],[74,2],[76,1],[74,.5],[72,.5],[71,1],[74,1],[76,4]],
+  pat:[8,10,12,14,16,17,18,19,20,22,24,25,26,27,28,30,32,33,34,35,36,37,38,40,41,42,43,44,46]},
+ hall:{v:4,ch:[[48,55,64],[45,52,60],[41,48,57],[43,50,59],[48,55,64],[40,47,55],[41,48,57],[43,50,62]],end:[48,55,64,72],
+  m:[[64,2],[67,1],[72,1],[71,2],[69,2],[69,1],[71,1],[72,1],[74,1],[71,3],[67,1],
+     [72,2],[76,1],[79,1],[79,1.5],[77,.5],[76,2],[74,1],[76,1],[77,1],[79,1],[79,2],[74,2]],
+  pat:[6,8,10,12,14,16,18,19,20,22,24,26,27,28,30]}};
+function songBeats(k){const S=SONG[k];return S?S.ch.length*4:16}
+
+function music(C,t0){const b=60/C.bpm,k=Object.keys(SET).find(x=>SET[x]===C)||"busk",ins=INST[k]||"ep",Y=YG.SYN,R=rv(),SG=SONG[k];
+ const mv={pluck:.16,ep:.2,lead:.12,strings:.16}[ins]||.16,V=SG.v,NB=SG.ch.length;
+ let tb=0;SG.m.forEach(([m,d])=>{const t=t0+tb*b,cho=tb>=V*4;Y.voice(ac,OUT,R,ins,m+C.tr,t,b*d*.95,mv*(cho?1.08:.92),.3);if(cho&&k!=="fest")Y.voice(ac,OUT,R,ins,m+C.tr-12,t,b*d*.9,mv*.35,.3);tb+=d});
+ for(let bar=0;bar<NB;bar++){const t=t0+bar*4*b,ch=SG.ch[bar],cho=bar>=V,last=bar===NB-1;
+  ch.forEach(m=>Y.voice(ac,OUT,R,k==="hall"?"strings":k==="busk"?"pluck":"pad",m+C.tr,t,b*3.8,(k==="busk"?.05:.06)*(cho?1.15:1),.45));
+  if(k==="busk"){[1,2,3].forEach(q=>ch.forEach((m,ii)=>Y.voice(ac,OUT,R,"pluck",m+C.tr,t+q*b+ii*.02,b*.9,cho?.045:.035,.3)))}
+  (cho?[0,1,2,3]:[0,2]).forEach(q=>Y.voice(ac,OUT,R,"bass",ch[0]+C.tr-12,t+q*b,b*(cho?.9:1.7),k==="fest"?.32:.24,.05));
+  if(cho&&bar===V)Y.cym(ac,OUT,R,t,.1);
   for(let q=0;q<4;q++){const tk=t+q*b;
-   if(k==="fest"){Y.kick(ac,OUT,tk,q%2?.0:.55);if(q%2)Y.snare(ac,OUT,R,tk,.32);Y.hat(ac,OUT,tk,.07);Y.hat(ac,OUT,tk+b/2,.05)}
-   else if(k==="busk"){if(q===0)Y.kick(ac,OUT,tk,.32);if(q%2)Y.snare(ac,OUT,R,tk,.14);Y.hat(ac,OUT,tk+b/2,.035,.08)}
-   else if(k==="small"){if(q%2===0)Y.kick(ac,OUT,tk,.3);if(q%2)Y.snare(ac,OUT,R,tk,.1);Y.hat(ac,OUT,tk,.03,.04);Y.hat(ac,OUT,tk+b/2,.025,.04)}
-   else if(k==="hall"&&q===0)Y.kick(ac,OUT,tk,.22)}}
- const te=t0+16*b;[60,64,67,72].forEach(m=>Y.voice(ac,OUT,R,k==="hall"?"strings":ins==="lead"?"pad":ins,m+C.tr,te,2.4,.08,.5));Y.voice(ac,OUT,R,"bass",48+C.tr-12,te,2.2,.25,.1);Y.kick(ac,OUT,te,.5);Y.cym(ac,OUT,R,te,.12)}
+   if(k==="fest"){Y.kick(ac,OUT,tk,q%2?(cho?.35:0):.55);if(q%2)Y.snare(ac,OUT,R,tk,.32);Y.hat(ac,OUT,tk,.07);Y.hat(ac,OUT,tk+b/2,.05);if(last&&q===3){Y.snare(ac,OUT,R,tk+b/4,.25);Y.snare(ac,OUT,R,tk+b/2,.28);Y.snare(ac,OUT,R,tk+b*.75,.3)}}
+   else if(k==="busk"){if(q===0||(cho&&q===2))Y.kick(ac,OUT,tk,.32);if(q%2)Y.snare(ac,OUT,R,tk,cho?.18:.14);Y.hat(ac,OUT,tk+b/2,.035,.08);if(cho)Y.hat(ac,OUT,tk,.03,.06)}
+   else if(k==="small"){if(q%2===0)Y.kick(ac,OUT,tk,.3);if(q%2)Y.snare(ac,OUT,R,tk,cho?.14:.1);Y.hat(ac,OUT,tk,.03,.04);Y.hat(ac,OUT,tk+b/2,.025,.04)}
+   else if(k==="hall"){if(q===0)Y.kick(ac,OUT,tk,.22);if(cho&&q===2)Y.kick(ac,OUT,tk,.14)}}}
+ const te=t0+NB*4*b;SG.end.forEach(m=>Y.voice(ac,OUT,R,k==="hall"?"strings":ins==="lead"?"pad":ins,m+C.tr,te,2.4,.08,.5));Y.voice(ac,OUT,R,"bass",SG.end[0]+C.tr-12,te,2.2,.25,.1);Y.kick(ac,OUT,te,.5);Y.cym(ac,OUT,R,te,.12)}
 function fanfare(t){const R=rv();[72,76,79,84].forEach((m,i)=>YG.SYN.voice(ac,OUT,R,"ep",m,t+i*.09,.5,.16,.4))}
 function play(id,vol){const a=$(id);a.volume=vol==null?1:vol;try{a.currentTime=0}catch(e){}const p=a.play();if(p&&p.catch)p.catch(()=>{})}
 // 효과
@@ -355,7 +376,7 @@ const LANES={busk:1,small:2,fest:3,hall:4,dome:5};const LSEQ={1:[0],2:[0,1,0,1,1
 const PAT={busk:[2,4,6,8,10,12,14,15],small:[2,3,4,5,6,7,8,9,10,11,12,13,14,15],fest:[2,3,4,4.5,5,6,6.5,7,8,9,10,10.5,11,12,12.5,13,13.5,14,15],hall:[2,3,4,6,7,8,9,10,12,13,14,15]};
 function LAT(){return ac?(ac.outputLatency||0)+(ac.baseLatency||0):0}
 function clk(){return ac?ac.currentTime-LAT():performance.now()/1000}
-function cheerNotes(k,C,t0){if(k==="dome"){const a=[];for(let i=0;i<42;i++){const t=1.3674+i*.68134;if(t>29.4)break;a.push(t0+t)}return a}const b=60/C.bpm;return(PAT[k]||PAT.small).map(x=>t0+x*b)}
+function cheerNotes(k,C,t0){if(k==="dome"){const a=[];for(let i=0;i<42;i++){const t=1.3674+i*.68134;if(t>29.4)break;a.push(t0+t)}return a}const b=60/C.bpm;return((SONG[k]&&SONG[k].pat)||PAT[k]||PAT.small).map(x=>t0+x*b)}
 function cheerStart(ns,k){const nL=LANES[k]||1,sq=LSEQ[nL],t00=clk(),lead=3.2;ns=ns.filter(t=>t-t00>=lead);const AP=Math.max(1,ns.length>1?(ns[1]-ns[0])*2.2:1.2);
  const c=$("cheer");c.innerHTML="";c.style.setProperty("--cs",[0,80,72,66,60,56][nL]+"px");for(let i=0;i<nL;i++){const b=document.createElement("button");b.className="cb";b.dataset.l=i;b.innerHTML=`<span class="ls"><img src="${IM("i_lightstick")}" alt=""></span>`;b.addEventListener("pointerdown",e=>cheerHit(e,i));b.addEventListener("touchstart",e=>e.preventDefault(),{passive:false});b.addEventListener("click",e=>e.preventDefault());c.appendChild(b)}
  RH={N:ns.map((t,i)=>({t,l:sq[i%sq.length],j:0,el:null})),AP,nL,p:0,g:0,d:0,m:0,c:0,best:0,off:[]};c.classList.add("on");try{$("cg").classList.add("on");$("cg").classList.remove("full");cgUp();cgUp(1)}catch(e){}try{cgLoad()}catch(e){}try{["fx_hit.webp","fx_keep.webp","fx_flash.webp"].forEach(u=>{const m=new Image();m.src=u})}catch(e){}
@@ -410,7 +431,7 @@ function run(k){stopAll();reset();K=k;S=YG.load();const C=SET[k],b=60000/C.bpm,f
  if(JJ)T(()=>{const P=$("pf");try{P.style.opacity=1;P.animate([{transform:"translate(-50%,0) scaleX(1)"},{transform:"translate(-50%,-4%) scaleX(0.05)",offset:.25},{transform:"translate(-50%,-6%) scaleX(-1)",offset:.5},{transform:"translate(-50%,-4%) scaleX(0.05)",offset:.75},{transform:"translate(-50%,0) scaleX(1)"}],{duration:850,easing:"ease-in-out"})}catch(e){}setTimeout(()=>{const j=$("jj");j.innerHTML=(first?"✨ 짠! ✨<small>"+VN(k)+" 무대 의상</small>":"✨ 짠! ✨<small>오늘의 무대 의상</small>");YG.emojify&&YG.emojify(j);j.classList.add("on");puff(["✨","💖","✨"],8);try{ac&&fanfare(now())}catch(e){}setTimeout(()=>j.classList.remove("on"),1300)},800)},2900);
  const go=(who.some(e=>e.id==="yj")?4600:3000)+(JJ?2000:0);
  T(()=>{$("ban").classList.remove("on");who.forEach(e=>e.className="play");st.classList.add("play");if(D)song=playB("aShort",1);else{T0=ac?now()+.05:clk()+.05;ac&&music(C,T0)}cheerStart(cheerNotes(k,C,D?(ac?ac.currentTime:clk()):T0),k);loops.push(setInterval(()=>puff(C.p,2),b))},go);
- const end=go+(D?30500:16*b);
+ const end=go+(D?30500:songBeats(k)*b);
  T(()=>{CHR=cheerStop();loops.forEach(clearInterval);loops=[];if(D)fadeB(song,4000);who.forEach(e=>{e.className="fin"});$("spot").style.opacity=1;st.classList.add("finflash");setTimeout(()=>st.classList.remove("finflash"),700);confetti();puff(["✨","💖","✨","🎉"],10)},end);
  T(()=>{st.classList.remove("play");who.forEach(e=>{e.className="";e.style.opacity=1;e.style.transform="translate(-50%,0)"});
   const TOURI=location.hash.includes("tour")?YG.load().tourGo:null;
