@@ -341,7 +341,7 @@ function draw(){{const st0=stage();$("ph").style.setProperty("--fy",st0<3?(st0==
 function setMouth(n,f){if(n===mouth&&!f)return;mouth=n;const m=$("mouth");if(!m)return;if(n){m.src=IM(n);m.style.display=""}else m.style.display="none"}
 // 무대 배경별 연근이 발 위치(이미지 높이 비율)·크기
 const STG_POS={busk:[.70,1],small:[.70,1],fest:[.76,1],hall:[.67,1],dome:[.75,1]};
-const AMB={pond:"mix",busk:"notes",small:"mo",fest:"confetti",hall:"sparkle",dome:"lights",studio:"mo",dexroom:"sparkle",tb_0:"bubbles",tb_9:"mo",tb_1:"mo",tb_2:"ff",tb_3:"rain",tb_4:"stars",tb_5:"confetti",tb_6:"sparkle",tb_7:"bubbles",tb_8:"notes",tb_10:"lights"};
+const AMB_IN=new Set(["studio","dexroom","small","hall","dome","tb_9","tb_1","tb_3","tb_6","tb_10"]);const AMB={pond:"mix",busk:"notes",small:"mo",fest:"confetti",hall:"sparkle",dome:"lights",studio:"mo",dexroom:"sparkle",tb_0:"bubbles",tb_9:"mo",tb_1:"mo",tb_2:"ff",tb_3:"mo",tb_4:"stars",tb_5:"confetti",tb_6:"sparkle",tb_7:"bubbles",tb_8:"notes",tb_10:"lights"};
 function ambUI(){try{const id=S.bg||"pond",h=new Date().getHours(),night=h>=19||h<5;let k=AMB[id]||"mix";if(night&&id==="pond")k="ff";YG.FX.ambient($("ph"),k)}catch(e){}}
 function setBg(){setTimeout(ambUI,0);if(/^tb_\d+$/.test(S.bg||"")){const im=$("bgimg");im.onload=()=>{try{fit()}catch(e){}};im.src=IM(S.bg+"_s");YG.edgeBg(im);return}const b=YG.BGS.find(b=>b.id===S.bg)||YG.BGS[0],im=$("bgimg");im.onload=()=>{try{fit()}catch(e){}};im.src=IM("bg_"+b.id);YG.edgeBg(im);if(b.id==="studio")studioWall(im)}
 // 작업실 벽: 받은 기타를 벽에 걸어 둠
@@ -370,7 +370,8 @@ function growUI(total){try{shopUI()}catch(e){}const tot=total==null?S.total:tota
  $("nShow").classList.toggle("pulse",!!S.hint);diaryUI();placePoint()}
 function bgNew(){const op=YG.BGS.filter(g=>YG.bgOpen(g,S)).map(g=>g.id);if(!S.bgSeen){S.bgSeen=op;YG.save(S)}return op.filter(x=>!S.bgSeen.includes(x))}
 function say(t,f){if(BUR&&!f)return;const bb=$("bub");if(bb.style.visibility==="hidden"&&!BUR)bb.style.visibility="";const b=$("bub");b.textContent=t;b.classList.add("pop");setTimeout(()=>b.classList.remove("pop"),220)}
-let lastLine="";function pickLine(){const st=stage();if(st<3)return EARLY[st];const r=Math.random(),w=S.wear;
+let lastLine="";function pickLine(){const L=pickLine0(),id=S.bg||"pond",bad=AMB_IN.has(id)||id==="tb_3"||id==="tb_4"?/햇살|햇볕|하늘|노을|날씨/:null;if(!bad)return L;const f=(L||[]).filter(t=>!bad.test(t));return f.length?f:(toYou()?GEN_YOU:GEN_ME).filter(t=>!bad.test(t))}
+function pickLine0(){const st=stage();if(st<3)return EARLY[st];const r=Math.random(),w=S.wear;
  const Y=toYou();if(w.hand&&LINES[w.hand]&&r<.2)return (!Y&&ME_HAND[w.hand])||LINES[w.hand];const worn=["head","face","neck","clothes","legs"].map(k=>w[k]).filter(x=>WEAR[x]);
  if(worn.length&&r<.35){const x=worn[Math.random()*worn.length|0];return (!Y&&ME_WEAR[x])||WEAR[x]}let hr=new Date().getHours();if(hr<5)hr+=24;const tm=(Y?TIME_YOU:TIME_ME).find(([a,b])=>hr>=a&&hr<b);if(tm&&r<.5)return tm[2];return Y?GEN_YOU:GEN_ME}
 function talk(){const a=pickLine();let t=a[Math.random()*a.length|0];for(let k=0;k<4&&t===lastLine;k++)t=a[Math.random()*a.length|0];lastLine=t;say(t)}

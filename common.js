@@ -1,6 +1,6 @@
 // 연근이 키우기 공통: 저장, 성장·해금 규칙, 캐릭터 레이어, 효과음
 (function(){
-const VER="v3.8.2";
+const VER="v3.8.3";
 const SLOTS=[["head","머리"],["face","얼굴"],["neck","목장식"],["clothes","상의"],["legs","하의"],["hand","손"]];
 const NAMES={dexcap:"도감 박사 학사모",silkhat:"금빛 리본 실크햇",gpants:"금줄 무대 바지",starband:"별 머리띠",goldtie:"금빛 넥타이",navyjacket:"밤하늘 재킷",navypants:"밤하늘 바지",starwand:"별 요술봉",flowercrown:"벚꽃 화관",pinkvest:"벚꽃 니트 조끼",creamshorts:"크림 반바지",lightstick:"분홍 응원봉",wguitar:"화이트 골드 기타",laptop:"연잎 노트북",bucket:"벙거지 모자",catphone:"고양이 헤드폰",cap:"분홍 야구모자",blacksg:"까만 선글라스",heartsg:"하트 선글라스",raincoat:"노란 우비",goldjacket:"반짝 금빛 재킷",micstand:"스탠드 마이크",keytar:"키타",straw:"밀짚모자",pick:"피크 목걸이",overall:"멜빵바지",chojang:"초장이",beanie:"털모자",glasses:"동그란 안경",pianoscarf:"건반 목도리",knitvest:"니트 조끼",chunjang:"춘장이",noteclip:"음표 핀",headset:"헤드셋 마이크",medal:"금메달",cape:"망토",crown:"왕관",sunglasses:"선글라스",bowtie:"나비넥타이",sequin:"스팽글 조끼",mic:"마이크",
  acoustic:"통기타",headphone:"헤드폰",beret:"베레모",scarf:"목도리",ukulele:"우쿨렐레",jazzmaster:"재즈마스터",notebook:"작곡 노트",lp:"LP판",apron:"앞치마",hoodie:"후드티",bouquet:"꽃다발",suit:"정장 재킷",tie:"넥타이",leather:"가죽 재킷",starglasses:"별 선글라스",
@@ -151,7 +151,7 @@ let _bz=0;function buzz(k){const s=load();if(s.vib===false)return;const n=perfor
  try{if(window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.haptic){webkit.messageHandlers.haptic.postMessage(k);return}}catch(e){}
  try{if(navigator.vibrate)navigator.vibrate({light:12,medium:25,heavy:45,success:[20,40,30],error:[40,30,40]}[k]||12)}catch(e){}}
 const BZ={stamp:"heavy",coin:"light",fanfare:"success",pop:"light",gain:"light",grow:"medium",tap:"light",open:"light",close:"light",wear:"medium",lock:"error",drop:"light",shutter:"medium",poke:"light",unlock:"success",dig:"light",ppyong:"medium"};
-let _lastS=0;function sfx(kind,auto){if(!auto&&["unlock","fanfare","coin","grow","gain"].includes(kind))try{setTimeout(()=>FX.burst(null,null,{big:kind==="fanfare"||kind==="grow"||kind==="unlock",n:kind==="coin"?10:18}),30)}catch(e){}if(document.hidden||Date.now()-(window._hidT||0)<800)return;if(auto===true&&Date.now()-_lastS<120)return;_lastS=Date.now();buzz(BZ[kind]);const s=load();if(!s.sfx)return;_sv=s.sv==null?1:s.sv;if(!ctx())return;if(ac.state!=="running"){if(!auto||auto!==2){const t0=Date.now(),c0=ac;try{const p=c0.resume();if(p&&p.then)p.then(()=>{if(Date.now()-t0<350&&!document.hidden&&c0.state==="running")sfx(kind,2)}).catch(()=>{})}catch(e){}}return}const t=ac.currentTime;
+let _lastS=0;function sfx(kind,auto){if(document.hidden||Date.now()-(window._hidT||0)<800)return;if(auto===true&&Date.now()-_lastS<120)return;_lastS=Date.now();buzz(BZ[kind]);const s=load();if(!s.sfx)return;_sv=s.sv==null?1:s.sv;if(!ctx())return;if(ac.state!=="running"){if(!auto||auto!==2){const t0=Date.now(),c0=ac;try{const p=c0.resume();if(p&&p.then)p.then(()=>{if(Date.now()-t0<350&&!document.hidden&&c0.state==="running")sfx(kind,2)}).catch(()=>{})}catch(e){}}return}const t=ac.currentTime;
  if(kind==="tap"){const o=tone(620,t,.09,"sine",.12);o.frequency.exponentialRampToValueAtTime(940,t+.06)}
  else if(kind==="open"){tone(523,t,.12,"triangle",.09);tone(784,t+.06,.16,"triangle",.08)}
  else if(kind==="close"){tone(660,t,.1,"triangle",.08);tone(440,t+.05,.14,"triangle",.07)}
@@ -386,16 +386,16 @@ const FX=(()=>{let lx=innerWidth/2,ly=innerHeight/2;
   const rise=(cls,n,d0,d1)=>add(cls,n,p=>{p.style.left=R(3,97)+"%";P(p,{"--dx":R(-40,40)+"px"});p.style.animationDuration=R(d0,d1)+"s";p.style.animationDelay=-R(0,d1)+"s";p.style.scale=R(.7,1.2).toFixed(2)});
   const tw=(cls,n,y0,y1)=>add(cls,n,p=>{p.style.left=R(2,98)+"%";p.style.top=R(y0,y1)+"%";p.style.animationDuration=R(1.6,3.6)+"s";p.style.animationDelay=-R(0,4)+"s";p.style.scale=R(.6,1.3).toFixed(2)});
   const ff=n=>add("ff",n,p=>{p.style.left=R(5,95)+"%";p.style.bottom=R(12,55)+"%";P(p,{"--dx":R(-30,30)+"px"});p.style.animationDuration=R(4,8)+"s";p.style.animationDelay=-R(0,8)+"s"});
-  if(kind==="ff")ff(12);
-  else if(kind==="mo")fall("mo",10,12,20);
-  else if(kind==="notes"){rise("nt",9,7,12);fall("mo",4,12,18)}
-  else if(kind==="confetti")fall("cf",22,6,11);
+  if(kind==="ff")ff(9);
+  else if(kind==="mo")fall("mo",7,13,21);
+  else if(kind==="notes")rise("nt",7,8,13);
+  else if(kind==="confetti")fall("cf",14,7,12);
   else if(kind==="rain"){fall("rn",34,.7,1.2)}
-  else if(kind==="stars"){tw("st",26,2,48);add("sh",1,p=>{p.style.animationDelay=-R(0,7)+"s"})}
-  else if(kind==="lights"){tw("lt",34,58,96);fall("mo",4,12,18)}
-  else if(kind==="sparkle"){tw("sp",14,8,80);fall("mo",5,12,20)}
-  else if(kind==="bubbles"){rise("bb",12,6,11);tw("sp",6,40,70)}
-  else{fall("pt",8,10,19);fall("mo",4,12,18)}
+  else if(kind==="stars"){tw("st",20,2,40);add("sh",1,p=>{p.style.animationDelay=-R(0,7)+"s"})}
+  else if(kind==="lights")tw("lt",26,62,96);
+  else if(kind==="sparkle")tw("sp",10,8,70);
+  else if(kind==="bubbles")rise("bb",9,7,12);
+  else fall("pt",8,11,19);
   a.querySelectorAll("i.cf").forEach((p,i)=>p.style.background=["#FF8FB8","#FFD86A","#8FD3FF","#B9F0A0","#C9A8FF"][i%5]);
   a.querySelectorAll("i.lt").forEach((p,i)=>{const c=["#FF8FB8","#C9A8FF","#8FF0D8","#FFD86A"][i%4];p.style.background=c;p.style.boxShadow=`0 0 8px 3px ${c}`});
   a.querySelectorAll("i.nt").forEach((p,i)=>p.textContent=["♪","♫","♩"][i%3])}
