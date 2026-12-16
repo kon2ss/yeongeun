@@ -1,6 +1,6 @@
 // 연근이 키우기 공통: 저장, 성장·해금 규칙, 캐릭터 레이어, 효과음
 (function(){
-const VER="v3.8.65";
+const VER="v3.8.66";
 const SLOTS=[["head","머리"],["face","얼굴"],["neck","목장식"],["clothes","상의"],["legs","하의"],["hand","손"]];
 const NAMES={dexcap:"도감 박사 학사모",silkhat:"금빛 리본 실크햇",gpants:"금줄 무대 바지",starband:"별 머리띠",goldtie:"금빛 넥타이",navyjacket:"밤하늘 재킷",navypants:"밤하늘 바지",starwand:"별 요술봉",flowercrown:"벚꽃 화관",pinkvest:"벚꽃 니트 조끼",creamshorts:"크림 반바지",lightstick:"분홍 응원봉",wguitar:"화이트 골드 기타",laptop:"연잎 노트북",bucket:"벙거지 모자",catphone:"고양이 헤드폰",cap:"분홍 야구모자",blacksg:"까만 선글라스",heartsg:"하트 선글라스",raincoat:"노란 우비",goldjacket:"반짝 금빛 재킷",micstand:"스탠드 마이크",keytar:"키타",straw:"밀짚모자",pick:"피크 목걸이",overall:"멜빵바지",chojang:"초장이",beanie:"털모자",glasses:"동그란 안경",pianoscarf:"건반 목도리",knitvest:"니트 조끼",chunjang:"춘장이",noteclip:"음표 핀",headset:"헤드셋 마이크",medal:"금메달",cape:"망토",crown:"왕관",sunglasses:"선글라스",bowtie:"나비넥타이",sequin:"스팽글 조끼",mic:"마이크",
  acoustic:"통기타",headphone:"헤드폰",beret:"베레모",scarf:"목도리",ukulele:"우쿨렐레",jazzmaster:"재즈마스터",notebook:"작곡 노트",lp:"LP판",apron:"앞치마",hoodie:"후드티",bouquet:"꽃다발",suit:"정장 재킷",tie:"넥타이",leather:"가죽 재킷",starglasses:"별 선글라스",
@@ -22,12 +22,12 @@ const VG={busk:"acoustic",small:"chojang",fest:"chunjang",hall:"chunjang",dome:"
 // st: 보이는 모습 — 3단계만 씀: 0 씨앗 → 2 아기연근 → 3 연근이
 const LEVELS=[
  {n:"씨앗",st:0,at:0,icon:"🌰"},
- {n:"아기연근이",st:2,at:120,icon:"👶",gift:["hoodie"]},
- {n:"버스킹",st:3,at:320,icon:"🎸",venue:"busk",gift:["notebook","beret"]},
- {n:"소규모 공연장",st:3,at:650,icon:"🏠",venue:"small"},
- {n:"락 페스티벌",st:3,at:1150,icon:"⚡",venue:"fest",gift:["cape"]},
- {n:"콘서트홀",st:3,at:1850,icon:"🎻",venue:"hall",gift:["medal"]},
- {n:"돔 공연장",st:3,at:2800,icon:"👑",venue:"dome",gift:["bouquet"]}];
+ {n:"아기연근이",st:2,at:180,icon:"👶",gift:["hoodie"]},
+ {n:"버스킹",st:3,at:520,icon:"🎸",venue:"busk",gift:["notebook","beret"]},
+ {n:"소규모 공연장",st:3,at:1150,icon:"🏠",venue:"small"},
+ {n:"락 페스티벌",st:3,at:2100,icon:"⚡",venue:"fest",gift:["cape"]},
+ {n:"콘서트홀",st:3,at:3500,icon:"🎻",venue:"hall",gift:["medal"]},
+ {n:"돔 공연장",st:3,at:5400,icon:"👑",venue:"dome",gift:["bouquet"]}];
 const LAST=LEVELS.length-1;
 const VENUES=LEVELS.map((L,i)=>L.venue?{id:L.venue,name:L.n==="버스킹"?"버스킹":L.n,lv:i,items:VSET[L.venue],guitar:VG[L.venue]}:null).filter(Boolean);
 const ITEMS=[];LEVELS.forEach((L,i)=>{(L.venue?VSET[L.venue]:[]).concat(L.gift||[]).forEach(id=>{if(!ITEMS.some(x=>x.id===id))ITEMS.push({id,lv:i,venue:L.venue&&VSET[L.venue].includes(id)?L.venue:null,name:NAMES[id],slot:SLOT[id]})})});
@@ -59,7 +59,7 @@ const DIARY={
   b:"객석 불이 꺼지자 무대만 환하게 빛났다.\n첫 음이 울리자 홀 전체가 숨을 죽였다.\n버스킹 때부터 지켜본 무대라 내 일처럼 벅찼다."},
  dome:{t:"돔 공연장",a:"불빛이 바다처럼 반짝였다.\n마지막 곡이 끝나고도 그 빛은 한참 동안 꺼지지 않았다.\n작은 거리 공연에서 여기까지, 먼 길이었는데 꼭 하루 같았다.\n오늘을 평생 기억할 거야.",
   b:"불빛이 바다처럼 반짝였다.\n마지막 곡이 끝나고도 그 빛은 한참 동안 꺼지지 않았다.\n작은 거리 공연에서 여기까지, 먼 길이었는데 꼭 하루 같았다.\n그 먼 길 내내, 나는 객석에서 작은 불빛 하나를 들고 있었다."}};
-function dset(el,s,k,noHl){if(k==null)k=s.length;if(noHl){el.textContent=s.slice(0,k);return}const i=s.lastIndexOf("\n"),E=x=>x.replace(/&/g,"&amp;").replace(/</g,"&lt;");if(i<0||k<=i){el.textContent=s.slice(0,k);return}el.innerHTML=E(s.slice(0,i))+"\n"+'<span class="hl">'+E(s.slice(i+1,k))+"</span>"}
+function dset(el,s,k,noHl){if(k==null)k=s.length;const E=x=>x.replace(/&/g,"&amp;").replace(/</g,"&lt;"),i=s.lastIndexOf("\n"),L=s.slice(0,k).split("\n");el.innerHTML=L.map((t,j)=>{const hl=!noHl&&i>=0&&k>i&&j===L.length-1;return '<span class="ln">'+(hl?'<span class="hl">'+E(t)+"</span>":E(t))+"</span>"}).join("")}
 function dday(s,k){const v=(s.sd||{})[k];const d=v?new Date(v+"T12:00:00"):new Date();return d.getFullYear()+"년 "+(d.getMonth()+1)+"월 "+d.getDate()+"일 "+"일월화수목금토"[d.getDay()]+"요일"}
 function today2(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 const BGS=[
@@ -205,7 +205,7 @@ function __bgf(h){
  softAll(!h);vis.forEach(f=>{try{f(h)}catch(e){}})}
 window.__bg=__bgf;document.addEventListener("visibilitychange",()=>{if(document.hidden)window._hidT=Date.now();__bgf(document.hidden)});window.addEventListener("pagehide",()=>__bgf(true));document.addEventListener("freeze",()=>__bgf(true));window.addEventListener("pageshow",()=>{if(!document.hidden)__bgf(false)});window.addEventListener("blur",()=>{if(window.navigator.standalone&&!window._leaving)__bgf(true)});window.addEventListener("focus",()=>{if(!document.hidden&&!window._leaving)__bgf(false)});
 // 두 번 톡·길게 누르기에서 확대·돋보기·글자 선택이 뜨지 않게
-try{const st=document.createElement("style");st.textContent="html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}*:not(input):not(textarea):not([contenteditable]):not([data-save]){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}img{-webkit-user-drag:none}";(document.head||document.documentElement).appendChild(st)}catch(e){}
+try{const st=document.createElement("style");st.textContent=".tx .ln,.ln{display:block;text-wrap:balance}html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;word-break:keep-all;overflow-wrap:break-word;line-break:strict}p,li,small,.nx,.tx,.tx *,h1,h2,h3,h4,#wkP,#wkT,.bx p,.box p,#rTx,.cq{text-wrap:balance}*:not(input):not(textarea):not([contenteditable]):not([data-save]){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}img{-webkit-user-drag:none}";(document.head||document.documentElement).appendChild(st)}catch(e){}
 document.addEventListener("selectstart",e=>{if(!e.target.closest||!e.target.closest("input,textarea,[contenteditable]"))e.preventDefault()});document.addEventListener("dblclick",e=>{if(!e.target.closest("input,textarea"))e.preventDefault()},{passive:false});
 // 이미지 꾹 누르기(저장·복사 메뉴) 막기
 document.addEventListener("contextmenu",e=>{if(!e.target.closest("[data-save]"))e.preventDefault()});
@@ -281,6 +281,7 @@ const CREDITS=[["h","연근이 키우기"],["s","작은 씨앗이 꿈의 무대�
 
 // 소식 (업데이트 알림) — 최신이 위
 const NEWS=[
+ {v:"v3.8.66",d:"12월 16일",t:"더 길어진 여정",b:"꿈의 무대까지 가는 길이 조금 더 길어졌어요. 그만큼 연근이와 함께하는 시간이 늘어나요. 일기와 안내 글도 문장이 어색하게 끊기지 않게 다듬었어요."},
  {v:"v3.8.53",d:"12월 16일",t:"새 공연곡과 음악 듣기",b:"돔 공연곡과 엔딩곡, 앙코르 투어 공연곡이 모두 새 곡으로 바뀌었어요. 첫 화면에도 잔잔한 배경음이 흘러요. 공연장 화면의 '음악 듣기'에서 한 번 마친 공연의 곡을 처음부터 끝까지 들을 수 있어요. 효과음도 더 부드럽게 다듬었어요."},
  {v:"v3.8.47",d:"12월 16일",t:"새 배경음과 공연곡",b:"홈 화면 배경음이 새 곡으로 바뀌었어요. 버스킹·소규모 공연장·락 페스티벌·콘서트홀 공연곡도 두 배 가까이 길어지고 밴드 느낌으로 새로 만들었어요. 응원봉을 누를 때 소리도 손뼉처럼 시원하게 바뀌었어요."},
  {v:"v3.8.36",d:"12월 16일",t:"공연에 함성 게이지가 생겼어요",b:"공연 중 응원봉을 맞출 때마다 화면 위 함성 칸이 하나씩 켜져요. 가득 채우면 물방울 10개, 가득 찬 채로 맞출 때마다 1개씩 더, 하나도 안 놓치면 마지막에 10개를 더 받아요."},
