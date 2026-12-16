@@ -265,7 +265,7 @@ let ENDF=false,TOT0=0,TOTV=0,UNL=null,BADF=1,SPDF=1;function unlockCheck(){try{i
   M.querySelector(".ic").textContent=u.gr?"🌱":u.kind==="show"||u.venue?"🎤":"🌱";$("unlGo").textContent=u.gr?"성장 보러가기":u.venue?"갈래요!":"바로 보러가기";$("unlLater").textContent=u.venue&&!u.gr?"계속 모을래요":"계속하기";
   M.querySelector("h3").textContent=u.gr?YG.ro(u.sn)+" 성장할 준비 완료!":u.kind==="show"?u.vn+" 첫 공연 준비 완료!":u.venue?YG.VNm(u.vn)+"이 열렸어요!":YG.ro(u.vn)+" 자랄 준비 완료!";
   M.querySelector("p").innerHTML=u.gr?"물방울이 다 모였어요<br>성장하는 모습 보러 갈까요?":u.kind==="show"?"물방울이 다 모였어요<br>바로 공연장에 갈까요?":u.venue?"지금 공연장 갈래요?":"연근이가 자랄 준비가 됐어요<br>바로 보러 갈까요?";
-  try{YG.emojify&&YG.emojify(M)}catch(e){}M.classList.add("on");YG.sfx("unlock")}}catch(e){}}
+  try{YG.emojify&&YG.emojify(M)}catch(e){}M.classList.add("on");YG.sfx("unlock");try{const r=M.querySelector(".bx,div").getBoundingClientRect();YG.FX.burst(r.left+r.width/2,r.top+40,{n:18,big:true})}catch(e){}}}catch(e){}}
 window.__gs=v=>{score=v;drawDrops()};function drawDrops(n){try{const T=(TOTV+Math.round(score*WMUL)).toLocaleString();if(ENDF)$("tot").innerHTML=`<b style="color:#C0782A">${Math.floor(score).toLocaleString()}</b><span style="opacity:.55;font-weight:700"> / ${T}</span>`;else $("tot").textContent=T}catch(e){}unlockCheck();n=bowl;const pd=$("puddle"),pt=parseFloat($("pad").style.top)||34;const w=Math.min(1,bowl/FULL);
  if(bowl>=6){pd.style.opacity=1;const pw=24+70*w,phh=9+15*w;pd.style.width=pw+"px";pd.style.height=phh+"px";pd.style.marginLeft=(-pw/2)+"px";pd.style.top=(pt+22-phh/2)+"px";n=0}else pd.style.opacity=0;
  $("meter").textContent=bowl>=6?`연잎 물 ${bowl}/${FULL}`:"";const d=$("drops"),p=$("pad");d.innerHTML="";const pw=p.offsetWidth||132,phh=p.clientHeight||70,top=parseFloat(p.style.top);

@@ -1,6 +1,6 @@
 // 연근이 키우기 공통: 저장, 성장·해금 규칙, 캐릭터 레이어, 효과음
 (function(){
-const VER="v3.8.64";
+const VER="v3.8.65";
 const SLOTS=[["head","머리"],["face","얼굴"],["neck","목장식"],["clothes","상의"],["legs","하의"],["hand","손"]];
 const NAMES={dexcap:"도감 박사 학사모",silkhat:"금빛 리본 실크햇",gpants:"금줄 무대 바지",starband:"별 머리띠",goldtie:"금빛 넥타이",navyjacket:"밤하늘 재킷",navypants:"밤하늘 바지",starwand:"별 요술봉",flowercrown:"벚꽃 화관",pinkvest:"벚꽃 니트 조끼",creamshorts:"크림 반바지",lightstick:"분홍 응원봉",wguitar:"화이트 골드 기타",laptop:"연잎 노트북",bucket:"벙거지 모자",catphone:"고양이 헤드폰",cap:"분홍 야구모자",blacksg:"까만 선글라스",heartsg:"하트 선글라스",raincoat:"노란 우비",goldjacket:"반짝 금빛 재킷",micstand:"스탠드 마이크",keytar:"키타",straw:"밀짚모자",pick:"피크 목걸이",overall:"멜빵바지",chojang:"초장이",beanie:"털모자",glasses:"동그란 안경",pianoscarf:"건반 목도리",knitvest:"니트 조끼",chunjang:"춘장이",noteclip:"음표 핀",headset:"헤드셋 마이크",medal:"금메달",cape:"망토",crown:"왕관",sunglasses:"선글라스",bowtie:"나비넥타이",sequin:"스팽글 조끼",mic:"마이크",
  acoustic:"통기타",headphone:"헤드폰",beret:"베레모",scarf:"목도리",ukulele:"우쿨렐레",jazzmaster:"재즈마스터",notebook:"작곡 노트",lp:"LP판",apron:"앞치마",hoodie:"후드티",bouquet:"꽃다발",suit:"정장 재킷",tie:"넥타이",leather:"가죽 재킷",starglasses:"별 선글라스",
@@ -186,6 +186,10 @@ function sfxKind(b){if(b.dataset.sfx)return b.dataset.sfx;const id=b.id||"",t=(b
 function bindTap(root){let sx=0,sy=0,tg=null;const R=root||document;
  R.addEventListener("pointercancel",()=>{tg=null},true);R.addEventListener("pointerdown",e=>{sx=e.clientX;sy=e.clientY;if(sy>innerHeight-28||sy<16){tg=null;return}tg=e.target.closest("button,.o,.chip,.tab,.it,.bgc,.stc,.vc,.set,.setc,.mv,.pk button,[data-sfx]")},true);
  R.addEventListener("pointerup",e=>{const b=tg;tg=null;if(!b||b.dataset.nosfx)return;if(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10)return;const k=sfxKind(b),t0=Date.now();setTimeout(()=>{if(_lastS>t0-5||document.hidden)return;sfx(k,true)},60)},true)}
+// 팝업이 뜰 때 소리가 없으면 기본 "열림" 소리
+(function(){const SEL=".modal,#buyQ,#unlm,#psm,#ask,#rkR,#rkP,#resP,#jb,#exitQ,#psm";const fire=el=>{const t0=Date.now();setTimeout(()=>{if(_lastS>t0-250||document.hidden)return;try{sfx("open",true)}catch(e){}},90)};
+ const go=()=>{try{new MutationObserver(ms=>{for(const m of ms){if(m.type==="attributes"){const el=m.target;if(el.classList&&el.classList.contains("on")&&!(m.oldValue||"").split(/\s+/).includes("on")&&el.matches&&el.matches(SEL))fire(el)}else for(const n of m.addedNodes){if(n.nodeType===1&&n.matches&&n.matches("#rkR,#rkP,#resP"))fire(n)}}}).observe(document.body,{subtree:true,attributes:true,attributeFilter:["class"],attributeOldValue:true,childList:true})}catch(e){}};
+ if(document.body)go();else addEventListener("DOMContentLoaded",go)})();
 // 앱을 나가면 소리 멈추고, 돌아오면 이어서
 const vis=[];function onVis(f){vis.push(f)}
 // 화면 맨 아래(홈 막대)나 맨 위를 쓸기 시작하면 앱을 떠날 수 있으니 소리를 미리 줄여 둠 (아이폰이 나갈 때 남은 소리를 '띵' 하고 내는 것 방지)
@@ -196,7 +200,7 @@ const vis=[];function onVis(f){vis.push(f)}
 function resetCtx(){if(!ac)return;const old=ac;ac=null;try{const L=window.AudioContext.all;const i=L.indexOf(old);if(i>=0)L.splice(i,1)}catch(e){}try{if(old.__m)old.__m.disconnect()}catch(e){}try{old.close()}catch(e){}}
 let _hidAt=0;
 function __bgf(h){
- if(!h&&window._bgPaused){_hidAt=0;return}if(h){_hidAt=_hidAt||Date.now()}else{const away=_hidAt?Date.now()-_hidAt:0;_hidAt=0;if(window._ctxReset&&ac&&away>300&&!window._leaving){resetCtx();try{dispatchEvent(new Event("ygctxreset"))}catch(e){}}}
+ if(!h&&window._bgPaused){_hidAt=0;((window.AudioContext&&window.AudioContext.all)||[]).forEach(c=>{if(c===window.__holdAC)return;c.__want=1;if(c.state==="running")ramp(c,1,.3);else resumeSoft(c)});return}if(h){_hidAt=_hidAt||Date.now()}else{const away=_hidAt?Date.now()-_hidAt:0;_hidAt=0;if(window._ctxReset&&ac&&away>300&&!window._leaving){resetCtx();try{dispatchEvent(new Event("ygctxreset"))}catch(e){}}}
  document.querySelectorAll("audio").forEach(a=>{if(h){a._was=!a.paused;a.pause()}else if(a._was){const p=a.play();if(p&&p.catch)p.catch(()=>{})}});
  softAll(!h);vis.forEach(f=>{try{f(h)}catch(e){}})}
 window.__bg=__bgf;document.addEventListener("visibilitychange",()=>{if(document.hidden)window._hidT=Date.now();__bgf(document.hidden)});window.addEventListener("pagehide",()=>__bgf(true));document.addEventListener("freeze",()=>__bgf(true));window.addEventListener("pageshow",()=>{if(!document.hidden)__bgf(false)});window.addEventListener("blur",()=>{if(window.navigator.standalone&&!window._leaving)__bgf(true)});window.addEventListener("focus",()=>{if(!document.hidden&&!window._leaving)__bgf(false)});
