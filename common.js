@@ -1,6 +1,6 @@
 // 연근이 키우기 공통: 저장, 성장·해금 규칙, 캐릭터 레이어, 효과음
 (function(){
-const VER="v3.8.52";
+const VER="v3.8.53";
 const SLOTS=[["head","머리"],["face","얼굴"],["neck","목장식"],["clothes","상의"],["legs","하의"],["hand","손"]];
 const NAMES={dexcap:"도감 박사 학사모",silkhat:"금빛 리본 실크햇",gpants:"금줄 무대 바지",starband:"별 머리띠",goldtie:"금빛 넥타이",navyjacket:"밤하늘 재킷",navypants:"밤하늘 바지",starwand:"별 요술봉",flowercrown:"벚꽃 화관",pinkvest:"벚꽃 니트 조끼",creamshorts:"크림 반바지",lightstick:"분홍 응원봉",wguitar:"화이트 골드 기타",laptop:"연잎 노트북",bucket:"벙거지 모자",catphone:"고양이 헤드폰",cap:"분홍 야구모자",blacksg:"까만 선글라스",heartsg:"하트 선글라스",raincoat:"노란 우비",goldjacket:"반짝 금빛 재킷",micstand:"스탠드 마이크",keytar:"키타",straw:"밀짚모자",pick:"피크 목걸이",overall:"멜빵바지",chojang:"초장이",beanie:"털모자",glasses:"동그란 안경",pianoscarf:"건반 목도리",knitvest:"니트 조끼",chunjang:"춘장이",noteclip:"음표 핀",headset:"헤드셋 마이크",medal:"금메달",cape:"망토",crown:"왕관",sunglasses:"선글라스",bowtie:"나비넥타이",sequin:"스팽글 조끼",mic:"마이크",
  acoustic:"통기타",headphone:"헤드폰",beret:"베레모",scarf:"목도리",ukulele:"우쿨렐레",jazzmaster:"재즈마스터",notebook:"작곡 노트",lp:"LP판",apron:"앞치마",hoodie:"후드티",bouquet:"꽃다발",suit:"정장 재킷",tie:"넥타이",leather:"가죽 재킷",starglasses:"별 선글라스",
@@ -122,7 +122,7 @@ function stageIdx(s){return LEVELS[s.lv].st}
 function setWear(v){const w=Object.assign({},EMPTY);VSET[v].forEach(id=>w[SLOT[id]]=id);return w}
 // 캐릭터 레이어 (아래 → 위). 특수 표시: SF 잠든 얼굴, MOUTH 입, SQ 눈 감기
 const ARMS=["acoustic","chojang","chunjang","mic","lp"];
-const LOOPS={bgm_home:[12.636,68.442],bgm:[11.07,59.07],boss:[8.642,42.93]};
+const LOOPS={bgm_title:[19.5,45.44],bgm_home:[12.636,68.442],bgm:[11.07,59.07],boss:[8.642,42.93]};
 function seamless(ac,b,k){if(b._sl)return b._sl;const P=LOOPS[k],sr=b.sampleRate,F=Math.round(1.2*sr);let a=Math.round(P[0]*sr),e=Math.round(P[1]*sr);if(e>b.length||a<F){const LP=loopPts(b,k==="bgm"?120:k==="boss"?140:86);a=Math.max(F,Math.round(LP[0]*sr));e=Math.round(LP[1]*sr)}
  const o=ac.createBuffer(b.numberOfChannels,e,sr);for(let ch=0;ch<b.numberOfChannels;ch++){const d=b.getChannelData(ch),w=o.getChannelData(ch);w.set(d.subarray(0,e-F));for(let j=0;j<F;j++){const t=j/F;w[e-F+j]=d[e-F+j]*Math.cos(t*Math.PI/2)+d[a-F+j]*Math.sin(t*Math.PI/2)}}o._ls=a/sr;o._le=e/sr;b._sl=o;return o}
 function loopSrc(ac,b,k){const s=ac.createBufferSource();s.buffer=seamless(ac,b,k);s.loop=true;s.loopStart=s.buffer._ls;s.loopEnd=s.buffer._le;return s}
@@ -146,7 +146,8 @@ addEventListener("pageshow",e=>{if(e.persisted){window._leaving=0;document.query
 let ac=null;function useCtx(c){if(c&&c!==ac){ac=c}}function ctx(){if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state!=="running"&&ac.__want!==0){resumeSoft(ac)}return ac}
 (function(){let y0=0;["touchstart","pointerdown"].forEach(e=>document.addEventListener(e,ev=>{const t=ev.touches?ev.touches[0]:ev;y0=t?t.clientY:0},{capture:true,passive:true}));const un=()=>{try{if(document.hidden||y0>innerHeight-28||y0<16)return;((window.AudioContext&&window.AudioContext.all)||[]).forEach(x=>{if(x.state!=="running"&&(x.__want!==0||!window._leaving)&&!window._bgPaused){x.__want=1;resumeSoft(x)}});if(!load().sfx)return;const c=ctx();if(!c)return;if(!c.__ul){const b=c.createBuffer(1,1,22050),n=c.createBufferSource();n.buffer=b;n.connect(c.destination);n.start(0);c.__ul=1}if(c.state!=="running"&&c.__want!==0)resumeSoft(c)}catch(e){}};["touchend","pointerup","click","keydown"].forEach(e=>document.addEventListener(e,un,{capture:true,passive:true}))})();
 function MV(){const s=load();return s.bv==null?1:s.bv}function SV(){const s=load();return s.sv==null?1:s.sv}let _sv=1;
-function tone(f,t,d,type,v){v*=_sv;const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d+.02);return o}
+function SB(){if(ac._sb)return ac._sb;try{const i=ac.createGain(),lp=ac.createBiquadFilter(),cp=ac.createDynamicsCompressor(),cv=ac.createConvolver(),w=ac.createGain(),sr=ac.sampleRate,n=Math.floor(sr*.45),ir=ac.createBuffer(2,n,sr);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let k=0;k<n;k++)d[k]=(Math.random()*2-1)*Math.pow(1-k/n,3)*(k<sr*.004?k/(sr*.004):1)}cv.buffer=ir;lp.type="lowpass";lp.frequency.value=8500;lp.Q.value=.5;w.gain.value=.16;cp.threshold.value=-14;cp.knee.value=10;cp.ratio.value=4;cp.attack.value=.002;cp.release.value=.15;i.connect(lp);lp.connect(cp);lp.connect(cv);cv.connect(w);w.connect(cp);cp.connect(ac.destination);ac._sb=i}catch(e){ac._sb=ac.destination}return ac._sb}
+function tone(f,t,d,type,v){v*=_sv;const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g);g.connect(SB());o.start(t);o.stop(t+d+.02);return o}
 let _bz=0;function buzz(k){const s=load();if(s.vib===false)return;const n=performance.now();if(n-_bz<70)return;_bz=n;k=k||"light";
  try{if(window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.haptic){webkit.messageHandlers.haptic.postMessage(k);return}}catch(e){}
  try{if(navigator.vibrate)navigator.vibrate({light:12,medium:25,heavy:45,success:[20,40,30],error:[40,30,40]}[k]||12)}catch(e){}}
@@ -155,19 +156,19 @@ let _lastS=0;function sfx(kind,auto){if(document.hidden||Date.now()-(window._hid
  if(kind==="tap"){const o=tone(620,t,.09,"sine",.12);o.frequency.exponentialRampToValueAtTime(940,t+.06)}
  else if(kind==="open"){tone(523,t,.12,"triangle",.09);tone(784,t+.06,.16,"triangle",.08)}
  else if(kind==="close"){tone(660,t,.1,"triangle",.08);tone(440,t+.05,.14,"triangle",.07)}
- else if(kind==="wear"){tone(880,t,.18,"sine",.1);tone(1320,t+.05,.22,"sine",.06)}
- else if(kind==="lock"){tone(220,t,.15,"square",.04)}
- else if(kind==="drop"){const o=tone(900,t,.12,"sine",.08);o.frequency.exponentialRampToValueAtTime(1500,t+.08)}
- else if(kind==="shutter"){tone(1800,t,.04,"square",.05);tone(1200,t+.06,.05,"square",.04)}
+ else if(kind==="wear"){noiseF(t,.18,"bandpass",1800,.05,.8,4200);tone(880,t+.04,.18,"sine",.09);tone(1320,t+.09,.22,"sine",.055)}
+ else if(kind==="lock"){tone(233,t,.09,"triangle",.12);tone(185,t+.1,.16,"triangle",.11)}
+ else if(kind==="drop"){const o=tone(700,t,.11,"sine",.11);o.frequency.exponentialRampToValueAtTime(1600,t+.07);const o2=tone(1300,t+.05,.08,"sine",.035);o2.frequency.exponentialRampToValueAtTime(2200,t+.1)}
+ else if(kind==="shutter"){noiseF(t,.03,"bandpass",3400,.2,1.4);tone(1500,t,.02,"sine",.04);noiseF(t+.075,.05,"bandpass",2100,.18,1.1)}
  else if(kind==="poke"){const o=tone(520,t,.14,"sine",.14);o.frequency.exponentialRampToValueAtTime(1050,t+.09);tone(1560,t+.05,.08,"triangle",.04)}
  else if(kind==="gain"){[1047,1319,1568,2093].forEach((f,i)=>tone(f,t+i*.06,.25,"sine",.07))}
  else if(kind==="grow"){const o=tone(330,t,.55,"triangle",.09);o.frequency.exponentialRampToValueAtTime(990,t+.5);[1568,2093,2637].forEach((f,i)=>tone(f,t+.45+i*.07,.3,"sine",.05))}
  else if(kind==="unlock"){[659,784,988,1319].forEach((f,i)=>tone(f,t+i*.08,.35,"triangle",.09))}
  else if(kind==="dig"){const o=tone(170,t,.16,"sine",.22);o.frequency.exponentialRampToValueAtTime(70,t+.14);puffN(t,.10,900,.18)}
- else if(kind==="stamp"){const o=tone(150,t,.22,"sine",.32);o.frequency.exponentialRampToValueAtTime(48,t+.18);puffN(t,.12,700,.5);tone(2400,t,.02,"square",.03)}
+ else if(kind==="stamp"){const o=tone(150,t,.22,"sine",.32);o.frequency.exponentialRampToValueAtTime(48,t+.18);puffN(t,.12,700,.5);noiseF(t,.03,"highpass",2600,.14,1)}
  else if(kind==="page"){noiseF(t,.22,"bandpass",2600,.16,1.2)}
- else if(kind==="type"){tone(1900+Math.random()*500,t,.03,"square",.02)}  else if(kind==="type2"){tone(1700+Math.random()*600,t,.035,"square",.06);noiseF(t,.025,"highpass",3000,.08,1)}
- else if(kind==="coin"){tone(988,t,.08,"square",.05);tone(1319,t+.07,.28,"square",.05)}
+ else if(kind==="type"){noiseF(t,.022,"bandpass",3600+Math.random()*900,.16,2)}  else if(kind==="type2"){tone(1700+Math.random()*500,t,.035,"triangle",.06);noiseF(t,.025,"bandpass",3800,.12,1.5)}
+ else if(kind==="coin"){tone(1319,t,.07,"triangle",.1);tone(1976,t+.06,.34,"triangle",.09);tone(3951,t+.06,.18,"sine",.018)}
  else if(kind==="sparkle"){[1568,2093,2637,3136,2637].forEach((f,i)=>tone(f,t+i*.05,.22,"sine",.045))}
  else if(kind==="whoosh"){noiseF(t,.45,"bandpass",500,.2,.7,3200)}
  else if(kind==="pop"){const o=tone(380,t,.1,"sine",.16);o.frequency.exponentialRampToValueAtTime(900,t+.07)}
@@ -175,8 +176,8 @@ let _lastS=0;function sfx(kind,auto){if(document.hidden||Date.now()-(window._hid
  else if(kind==="fanfare"){[523,659,784,1047].forEach((f,i)=>tone(f,t+i*.12,.3,"triangle",.09));[1047,1319,1568].forEach(f=>tone(f,t+.5,.9,"triangle",.05))}
  else if(kind==="step"){const o=tone(240,t,.06,"sine",.09);o.frequency.exponentialRampToValueAtTime(120,t+.05)}
  else if(kind==="ppyong"){puffN(t,.22,1400,.35);const o=tone(260,t+.02,.26,"sine",.2);o.frequency.exponentialRampToValueAtTime(1500,t+.17);const o2=tone(520,t+.02,.2,"triangle",.06);o2.frequency.exponentialRampToValueAtTime(2600,t+.16);[1568,2093,2637].forEach((f,i)=>tone(f,t+.2+i*.06,.25,"sine",.05))}}
-function noiseF(t,d,type,f0,v,q,f1){try{const n=Math.floor(ac.sampleRate*d),b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/n);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type=type;f.frequency.setValueAtTime(f0,t);if(f1)f.frequency.exponentialRampToValueAtTime(f1,t+d);f.Q.value=q||1;g.gain.value=v*_sv;s.buffer=b;s.connect(f);f.connect(g);g.connect(ac.destination);s.start(t)}catch(e){}}
-function puffN(t,d,cut,v){try{const n=Math.floor(ac.sampleRate*d),b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type="lowpass";f.frequency.value=cut;g.gain.value=v*_sv;s.buffer=b;s.connect(f);f.connect(g);g.connect(ac.destination);s.start(t)}catch(e){}}
+function noiseF(t,d,type,f0,v,q,f1){try{const n=Math.floor(ac.sampleRate*d),b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/n);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type=type;f.frequency.setValueAtTime(f0,t);if(f1)f.frequency.exponentialRampToValueAtTime(f1,t+d);f.Q.value=q||1;g.gain.value=v*_sv;s.buffer=b;s.connect(f);f.connect(g);g.connect(SB());s.start(t)}catch(e){}}
+function puffN(t,d,cut,v){try{const n=Math.floor(ac.sampleRate*d),b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();f.type="lowpass";f.frequency.value=cut;g.gain.value=v*_sv;s.buffer=b;s.connect(f);f.connect(g);g.connect(SB());s.start(t)}catch(e){}}
 // 효과음 규칙: 열기(창·시트를 엶)=open / 닫기·돌아가기=close / 그 밖의 고르기·확인=tap
 const CLOSE_T=/^(✕|×|x|닫기|나중에|취소|안 올릴래|있을게요|일기장 덮기|좋아!?|알겠어요|확인|괜찮아요|계속하기|계속|돌아가기)$/,CLOSE_ID=/^(shX|wkX|dX|rvX|rkX|askNo|askYes|eHome|qsH|home|mh|toIntro|unlLater|pX|phX|svX|cX|iEnd|psEnd|pclose)$|X$/,OPEN_ID=/^(iCred|unlGo|dvG|exit|shopInB|rkAll)$/;
 function sfxKind(b){if(b.dataset.sfx)return b.dataset.sfx;const id=b.id||"",t=(b.textContent||"").replace(/\s+/g," ").trim();
@@ -276,6 +277,7 @@ const CREDITS=[["h","연근이 키우기"],["s","작은 씨앗이 꿈의 무대�
 
 // 소식 (업데이트 알림) — 최신이 위
 const NEWS=[
+ {v:"v3.8.53",d:"12월 16일",t:"새 공연곡과 음악 듣기",b:"돔 공연곡과 엔딩곡, 앙코르 투어 공연곡이 모두 새 곡으로 바뀌었어요. 첫 화면에도 잔잔한 배경음이 흘러요. 공연장 화면의 '음악 듣기'에서 한 번 마친 공연의 곡을 처음부터 끝까지 들을 수 있어요. 효과음도 더 부드럽게 다듬었어요."},
  {v:"v3.8.47",d:"12월 16일",t:"새 배경음과 공연곡",b:"홈 화면 배경음이 새 곡으로 바뀌었어요. 버스킹·소규모 공연장·락 페스티벌·콘서트홀 공연곡도 두 배 가까이 길어지고 밴드 느낌으로 새로 만들었어요. 응원봉을 누를 때 소리도 손뼉처럼 시원하게 바뀌었어요."},
  {v:"v3.8.36",d:"12월 16일",t:"공연에 함성 게이지가 생겼어요",b:"공연 중 응원봉을 맞출 때마다 화면 위 함성 칸이 하나씩 켜져요. 가득 채우면 물방울 10개, 가득 찬 채로 맞출 때마다 1개씩 더, 하나도 안 놓치면 마지막에 10개를 더 받아요."},
  {v:"v3.8.29",d:"12월 16일",t:"처음 물 주기 연습이 생겼어요",b:"처음 물 주기를 하면 연근이를 움직이고, 물방울을 받고, 장애물을 피하는 걸 직접 해 보며 배워요. 오른쪽 위 건너뛰기로 넘길 수 있어요."},
