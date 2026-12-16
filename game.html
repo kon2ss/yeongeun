@@ -169,7 +169,7 @@ html,body{overscroll-behavior:none;overflow:hidden;height:100%;width:100%;positi
 </div><script src="common.js"></script><script>if(typeof YG==="undefined"){try{if(!sessionStorage.getItem("ygRL")){sessionStorage.setItem("ygRL","1");location.replace(location.pathname+"?r="+Date.now()+location.hash)}}catch(_){}throw new Error("YG 불러오기 실패")}try{sessionStorage.removeItem("ygRL")}catch(_){}
 
 // 배경음: 웹오디오로 (아이폰 미리보기·무음 스위치에서도 나오게), 안 되면 원래 오디오로
-const BGM=(()=>{const el=document.getElementById("bgm");let buf=null,src=null,gain=null,rate=1,vol=.55,mut=false,want=false;
+const BGM=(()=>{const el=document.getElementById("bgm");let buf=null,src=null,gain=null,rate=1,vol=.85,mut=false,want=false;
  const dec=b=>{const c=YG.ctx();if(!c)return;try{const p=c.decodeAudioData(b,x=>{buf=x;if(want){el.pause();w.play()}},()=>{});if(p&&p.catch)p.catch(()=>{})}catch(e){}};
  try{const u=el.getAttribute("src")||"";if(u.startsWith("data:")){const s=atob(u.slice(u.indexOf(",")+1)),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);setTimeout(()=>dec(a.buffer),0)}
   else{const x=new XMLHttpRequest();x.open("GET",u);x.responseType="arraybuffer";x.onload=()=>{if(x.response&&x.response.byteLength)dec(x.response)};x.send()}}catch(e){}
@@ -298,7 +298,7 @@ const BOSSES=[
 let BM=null;let BOSSAB=null,BOSSB=null;try{fetch("boss_bgm.mp3").then(r=>r.arrayBuffer()).then(b=>{BOSSAB=b}).catch(()=>{})}catch(e){}
 function bossPrep(){try{if(BOSSB||!BOSSAB)return;const c=YG.ctx();if(!c)return;const ab=BOSSAB;BOSSAB=null;const ok=x=>{BOSSB=x},p=c.decodeAudioData(ab,ok,()=>{});if(p&&p.then)p.then(ok).catch(()=>{})}catch(e){}}
 function bossMusic(m){bossMusicStop();if(muted)return;const c=YG.ctx();if(!c)return;
- if(BOSSB){try{const out=c.createGain(),t=c.currentTime;out.gain.setValueAtTime(.0001,t);out.gain.exponentialRampToValueAtTime(.62*YG.MV(),t+.9);out.connect(c.destination);const src=YG.loopSrc(c,BOSSB,"boss");src.connect(out);src.start(t+.05);BM={src,out,c};try{BGM().fade(0,.9)}catch(e){}return}catch(e){}}
+ if(BOSSB){try{const out=c.createGain(),t=c.currentTime;out.gain.setValueAtTime(.0001,t);out.gain.exponentialRampToValueAtTime(.9*YG.MV(),t+.9);out.connect(c.destination);const src=YG.loopSrc(c,BOSSB,"boss");src.connect(out);src.start(t+.05);BM={src,out,c};try{BGM().fade(0,.9)}catch(e){}return}catch(e){}}
 const out=c.createGain();out.gain.value=.0001;out.gain.setValueAtTime(.0001,c.currentTime+.35);out.gain.exponentialRampToValueAtTime(.09*YG.MV(),c.currentTime+1.3);out.connect(c.destination);
  const st=60/m.bpm/4;let n=0,t=c.currentTime+.1;const Y=YG.SYN,RVb=Y.rev(c,out,.22),note=(k,tt,d,w,v)=>Y.voice(c,out,RVb,w==="bass"?"bass":w==="arp"?"pluck":"lead",k,tt,d,v,.25);
  // 보스 테마: 단조, 같은 리프가 반복돼서 귀에 남게 (Am-F-G-E 진행)
@@ -466,7 +466,7 @@ $("unlLater").onclick=()=>{$("unlm").classList.remove("on");pauseOff()};$("unlGo
 function goVenue(v){try{const S2=YG.load();if(YG.canGrow(S2)){const r=YG.grow(S2);if(r&&r.venue){try{S2.wear=Object.assign({},YG.EMPTY,YG.setWear(r.venue))}catch(e){}S2.hint=""}YG.save(S2)}}catch(e){}goTo("show.html#"+v+"&go")}
 YG.backGuard(()=>{if(run){if(!PAUSE)openPause()}else YG.leave("home.html")});function openPause(){if(!run||PAUSE)return;pauseOn();sndUI();$("psm").classList.add("on")}
 document.querySelectorAll(".ptg").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const s=YG.load(),k=b.dataset.k;if(k==="b"){muted=!muted;s.mute=muted;BGM().muted=muted;if(muted)bossMusicStop()}else if(k==="v"){s.vib=s.vib===false;YG.save(s);if(s.vib)YG.buzz("medium")}else{SFXON=!SFXON;s.sfx=SFXON}YG.save(s);sndUI();try{$("snd").textContent=muted?"🔇":"🔊"}catch(_){}if(SFXON&&k==="s")tone([660],.05)}));
-document.querySelectorAll(".pr.pv input").forEach(i=>{i.addEventListener("pointerdown",e=>e.stopPropagation());i.addEventListener("input",()=>{i.style.setProperty("--p",i.value+"%");const s=YG.load();if(i.dataset.v==="b"){s.bv=i.value/100;YG.save(s);try{BGM().volume=.55}catch(_){}}else{s.sv=i.value/100;YG.save(s)}});i.addEventListener("change",()=>{if(i.dataset.v==="s"&&SFXON)tone([660],.05)})});
+document.querySelectorAll(".pr.pv input").forEach(i=>{i.addEventListener("pointerdown",e=>e.stopPropagation());i.addEventListener("input",()=>{i.style.setProperty("--p",i.value+"%");const s=YG.load();if(i.dataset.v==="b"){s.bv=i.value/100;YG.save(s);try{BGM().volume=.85}catch(_){}}else{s.sv=i.value/100;YG.save(s)}});i.addEventListener("change",()=>{if(i.dataset.v==="s"&&SFXON)tone([660],.05)})});
 $("psGo").onclick=e=>{e.stopPropagation();$("psm").classList.remove("on");pauseOff()};
 $("psEnd").onclick=e=>{e.stopPropagation();$("psm").classList.remove("on");pauseOff();if(run)end()};
 const qb=$("quit");qb.addEventListener("touchend",e=>{e.preventDefault();e.stopPropagation();openPause()});qb.addEventListener("click",e=>{e.stopPropagation();openPause()});
