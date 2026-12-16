@@ -1,6 +1,6 @@
 // 연근이 키우기 공통: 저장, 성장·해금 규칙, 캐릭터 레이어, 효과음
 (function(){
-const VER="v3.8.68";
+const VER="v3.8.69";
 const SLOTS=[["head","머리"],["face","얼굴"],["neck","목장식"],["clothes","상의"],["legs","하의"],["hand","손"]];
 const NAMES={dexcap:"도감 박사 학사모",silkhat:"금빛 리본 실크햇",gpants:"금줄 무대 바지",starband:"별 머리띠",goldtie:"금빛 넥타이",navyjacket:"밤하늘 재킷",navypants:"밤하늘 바지",starwand:"별 요술봉",flowercrown:"벚꽃 화관",pinkvest:"벚꽃 니트 조끼",creamshorts:"크림 반바지",lightstick:"분홍 응원봉",wguitar:"화이트 골드 기타",laptop:"연잎 노트북",bucket:"벙거지 모자",catphone:"고양이 헤드폰",cap:"분홍 야구모자",blacksg:"까만 선글라스",heartsg:"하트 선글라스",raincoat:"노란 우비",goldjacket:"반짝 금빛 재킷",micstand:"스탠드 마이크",keytar:"키타",straw:"밀짚모자",pick:"피크 목걸이",overall:"멜빵바지",chojang:"초장이",beanie:"털모자",glasses:"동그란 안경",pianoscarf:"건반 목도리",knitvest:"니트 조끼",chunjang:"춘장이",noteclip:"음표 핀",headset:"헤드셋 마이크",medal:"금메달",cape:"망토",crown:"왕관",sunglasses:"선글라스",bowtie:"나비넥타이",sequin:"스팽글 조끼",mic:"마이크",
  acoustic:"통기타",headphone:"헤드폰",beret:"베레모",scarf:"목도리",ukulele:"우쿨렐레",jazzmaster:"재즈마스터",notebook:"작곡 노트",lp:"LP판",apron:"앞치마",hoodie:"후드티",bouquet:"꽃다발",suit:"정장 재킷",tie:"넥타이",leather:"가죽 재킷",starglasses:"별 선글라스",
@@ -427,7 +427,7 @@ const FX=(()=>{let lx=innerWidth/2,ly=innerHeight/2;
 @keyframes ambFs{0%{opacity:0}50%{opacity:.8}}
 @keyframes ambFk{0%{opacity:.2}50%{opacity:1}}
 @keyframes ambGl{0%{transform:translate(0,0);opacity:0}8%{opacity:1}50%{transform:translate(60vw,var(--dy))}92%{opacity:1}100%{transform:translate(125vw,0);opacity:0}}
-#start{padding:15px 48px!important;font-size:19px!important}html body #start,html body #tB,html body #shopInB,html body #unlGo,html body .uiM{border:0 solid transparent!important;background:none!important;box-shadow:none!important;border-image:url(ui_btn_mint.webp) 86 fill / 50% 26px stretch!important;color:#2C5A44!important;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+#start{padding:15px 48px!important;font-size:19px!important}html body #start,html body #tB,html body #shopInB,html body #unlGo,html body .uiM{border:0 solid transparent!important;background:none!important;box-shadow:none!important;border-image:url(ui_btn_mint2.webp) 86 fill / 50% 26px stretch!important;color:#2C5A44!important;text-shadow:0 1px 0 rgba(255,255,255,.6)}
 html body .ccb,html body .bqY,html body #rkY,html body #rvX,html body #rkAll,html body .uiB{border:0 solid transparent!important;background:none!important;box-shadow:none!important;border-image:url(ui_btn_brown.webp) 86 fill / 50% 24px stretch!important;color:#FFEBCB!important}
 .pill,.chip{border:1.5px solid rgba(255,255,255,.9)!important;background:linear-gradient(#FFFDF8,#FFF4E4)!important;box-shadow:0 2px 0 rgba(190,150,110,.28),0 4px 10px rgba(60,40,20,.16)!important;border-image:none!important}
 .chip{box-shadow:none!important;filter:drop-shadow(0 2px 3px rgba(60,40,20,.2))}
