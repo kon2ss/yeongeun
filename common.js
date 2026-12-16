@@ -1,6 +1,6 @@
 // 연근이 키우기 공통: 저장, 성장·해금 규칙, 캐릭터 레이어, 효과음
 (function(){
-const VER="v3.8.22";
+const VER="v3.8.23";
 const SLOTS=[["head","머리"],["face","얼굴"],["neck","목장식"],["clothes","상의"],["legs","하의"],["hand","손"]];
 const NAMES={dexcap:"도감 박사 학사모",silkhat:"금빛 리본 실크햇",gpants:"금줄 무대 바지",starband:"별 머리띠",goldtie:"금빛 넥타이",navyjacket:"밤하늘 재킷",navypants:"밤하늘 바지",starwand:"별 요술봉",flowercrown:"벚꽃 화관",pinkvest:"벚꽃 니트 조끼",creamshorts:"크림 반바지",lightstick:"분홍 응원봉",wguitar:"화이트 골드 기타",laptop:"연잎 노트북",bucket:"벙거지 모자",catphone:"고양이 헤드폰",cap:"분홍 야구모자",blacksg:"까만 선글라스",heartsg:"하트 선글라스",raincoat:"노란 우비",goldjacket:"반짝 금빛 재킷",micstand:"스탠드 마이크",keytar:"키타",straw:"밀짚모자",pick:"피크 목걸이",overall:"멜빵바지",chojang:"초장이",beanie:"털모자",glasses:"동그란 안경",pianoscarf:"건반 목도리",knitvest:"니트 조끼",chunjang:"춘장이",noteclip:"음표 핀",headset:"헤드셋 마이크",medal:"금메달",cape:"망토",crown:"왕관",sunglasses:"선글라스",bowtie:"나비넥타이",sequin:"스팽글 조끼",mic:"마이크",
  acoustic:"통기타",headphone:"헤드폰",beret:"베레모",scarf:"목도리",ukulele:"우쿨렐레",jazzmaster:"재즈마스터",notebook:"작곡 노트",lp:"LP판",apron:"앞치마",hoodie:"후드티",bouquet:"꽃다발",suit:"정장 재킷",tie:"넥타이",leather:"가죽 재킷",starglasses:"별 선글라스",
@@ -438,7 +438,7 @@ const FX=(()=>{let lx=innerWidth/2,ly=innerHeight/2;
   const tw=(cls,n,y0,y1)=>add(cls,n,p=>{p.style.left=R(2,98)+"%";p.style.top=R(y0,y1)+"%";p.style.animationDuration=R(1.6,3.6)+"s";p.style.animationDelay=-R(0,4)+"s";p.style.scale=R(.6,1.3).toFixed(2)});
   const ff=n=>add("ff",n,p=>{p.style.left=R(5,95)+"%";p.style.bottom=R(12,55)+"%";P(p,{"--dx":R(-30,30)+"px"});p.style.animationDuration=R(4,8)+"s";p.style.animationDelay=-R(0,8)+"s"});
   const side=(cls,n,d0,d1)=>add(cls,n,p=>{p.style.top=R(8,40)+"%";P(p,{"--dy":R(-30,30)+"px"});p.style.animationDuration=R(d0,d1)+"s";p.style.animationDelay=-R(0,d1)+"s";p.style.scale=R(.6,1.1).toFixed(2)});
-  const M={ff:()=>ff(9),mo:()=>fall("mo",7,13,21),notes:()=>rise("nt",7,8,13),confetti:()=>fall("cf",18,7,12),lights:()=>tw("lt",26,62,96),sparkle:()=>tw("sp",10,8,70),bubbles:()=>rise("bb",9,7,12),
+  const M={ff:()=>ff(9),mo:()=>fall("mo",7,13,21),notes:()=>rise("nt",7,8,13),confetti:()=>add("fw",4,(p,i)=>{p.style.left=R(12,88)+"%";p.style.top=R(6,30)+"%";P(p,{"--h":[0,40,180,260][i]+"deg"});p.style.animationDuration=R(3.5,5.5)+"s";p.style.animationDelay=-R(0,5)+"s"}),lights:()=>tw("lt",26,62,96),sparkle:()=>tw("sp",10,8,70),bubbles:()=>rise("bb",9,7,12),
    stars:()=>{tw("st",20,2,40);add("sh",1,p=>{p.style.animationDelay=-R(0,7)+"s"})},pt:()=>fall("pt",8,11,19),
    beam:()=>add("bm",3,(p,i)=>{p.style.left=(18+i*28)+"%";p.style.animationDuration=R(5,8)+"s";p.style.animationDelay=-R(0,6)+"s"}),
    gold:()=>fall("gd",12,14,22),page:()=>fall("pg",5,12,18),leaf:()=>fall("lf",8,9,15),ember:()=>rise("em",12,4,7),bokeh:()=>tw("bk",9,15,75),
@@ -451,8 +451,8 @@ const FX=(()=>{let lx=innerWidth/2,ly=innerHeight/2;
    proj:()=>{add("pj",1,()=>{});add("du",16,p=>{p.style.left=R(30,70)+"%";p.style.top=R(15,80)+"%";P(p,{"--dx":R(-20,20)+"px"});p.style.animationDuration=R(5,10)+"s";p.style.animationDelay=-R(0,10)+"s"});add("fs",1,p=>{p.style.left=R(20,80)+"%";p.style.animationDuration="2.2s"})},
    street:()=>{tw("bk",10,10,70);rise("wm",9,10,17)},
    night:()=>{tw("st",24,2,42);add("sh",3,(p,i)=>{p.style.left=(40+i*20)+"%";p.style.top=(6+i*7)+"%";p.style.animationDuration=(6+i*2.5)+"s";p.style.animationDelay=-R(0,8)+"s"})},
-   finale:()=>{tw("lt",26,62,96);add("fw",4,(p,i)=>{p.style.left=R(12,88)+"%";p.style.top=R(8,34)+"%";P(p,{"--h":[0,40,180,260][i]+"deg"});p.style.animationDuration=R(3.5,5.5)+"s";p.style.animationDelay=-R(0,5)+"s"})}};
-  (M[kind]||M.pt)();
+   finale:()=>{tw("lt",26,62,96);fall("cf",18,7,12)}};
+  (M[kind]||M.pt)();a.style.clipPath="";if(kind==="rain"){const im=host.querySelector("#bgimg"),cw=host.clientWidth,ch=host.clientHeight;if(im&&im.naturalWidth){const k=Math.max(cw/im.naturalWidth,ch/im.naturalHeight),ox=(cw-im.naturalWidth*k)/2,oy=(ch-im.naturalHeight*k)/2,x0=ox+im.naturalWidth*.385*k,y1=oy+im.naturalHeight*.385*k;a.style.clipPath=`inset(0 0 ${Math.max(0,ch-y1)}px ${Math.max(0,x0)}px)`}else a.style.clipPath="inset(0 0 62% 38%)"}
   a.querySelectorAll("i.cf").forEach((p,i)=>p.style.setProperty("--img",`url(fx_cf${i%6}.webp)`));a.querySelectorAll("i.bl").forEach((p,i)=>p.style.setProperty("--c",["#FF9DB8","#9FD8FF","#FFD86A","#B9F0A0","#C9A8FF"][i%5]));a.querySelectorAll("i.lf").forEach((p,i)=>p.style.setProperty("--img",`url(fx_${i%3==2?"leaf":"maple"}.webp)`));a.querySelectorAll("i.bl").forEach((p,i)=>p.style.filter=`hue-rotate(${[0,180,60,110,250][i%5]}deg)`);
   a.querySelectorAll("i.lt").forEach((p,i)=>p.style.setProperty("--img",`url(${["ls_pink","ls_purple","ls_mint"][i%3]}.webp)`));
   a.querySelectorAll("i.nt").forEach((p,i)=>p.textContent="")}
