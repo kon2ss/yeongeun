@@ -341,7 +341,8 @@ function draw(){{const st0=stage();$("ph").style.setProperty("--fy",st0<3?(st0==
 function setMouth(n,f){if(n===mouth&&!f)return;mouth=n;const m=$("mouth");if(!m)return;if(n){m.src=IM(n);m.style.display=""}else m.style.display="none"}
 // 무대 배경별 연근이 발 위치(이미지 높이 비율)·크기
 const STG_POS={busk:[.70,1],small:[.70,1],fest:[.76,1],hall:[.67,1],dome:[.75,1]};
-function ambUI(){try{const id=S.bg||"pond",indoor=["studio","dexroom","hall","dome","small"].includes(id)||/^tb_(2|8|10)$/.test(id);YG.FX.ambient($("ph"),indoor?"mo":"mix")}catch(e){}}
+const AMB={pond:"mix",busk:"notes",small:"mo",fest:"confetti",hall:"sparkle",dome:"lights",studio:"mo",dexroom:"sparkle",tb_0:"bubbles",tb_9:"mo",tb_1:"mo",tb_2:"ff",tb_3:"rain",tb_4:"stars",tb_5:"confetti",tb_6:"sparkle",tb_7:"bubbles",tb_8:"notes",tb_10:"lights"};
+function ambUI(){try{const id=S.bg||"pond",h=new Date().getHours(),night=h>=19||h<5;let k=AMB[id]||"mix";if(night&&id==="pond")k="ff";YG.FX.ambient($("ph"),k)}catch(e){}}
 function setBg(){setTimeout(ambUI,0);if(/^tb_\d+$/.test(S.bg||"")){const im=$("bgimg");im.onload=()=>{try{fit()}catch(e){}};im.src=IM(S.bg+"_s");YG.edgeBg(im);return}const b=YG.BGS.find(b=>b.id===S.bg)||YG.BGS[0],im=$("bgimg");im.onload=()=>{try{fit()}catch(e){}};im.src=IM("bg_"+b.id);YG.edgeBg(im);if(b.id==="studio")studioWall(im)}
 // 작업실 벽: 받은 기타를 벽에 걸어 둠
 const WALLG=["acoustic","chojang","wguitar","chunjang"];

@@ -1,6 +1,6 @@
 // 연근이 키우기 공통: 저장, 성장·해금 규칙, 캐릭터 레이어, 효과음
 (function(){
-const VER="v3.8.1";
+const VER="v3.8.2";
 const SLOTS=[["head","머리"],["face","얼굴"],["neck","목장식"],["clothes","상의"],["legs","하의"],["hand","손"]];
 const NAMES={dexcap:"도감 박사 학사모",silkhat:"금빛 리본 실크햇",gpants:"금줄 무대 바지",starband:"별 머리띠",goldtie:"금빛 넥타이",navyjacket:"밤하늘 재킷",navypants:"밤하늘 바지",starwand:"별 요술봉",flowercrown:"벚꽃 화관",pinkvest:"벚꽃 니트 조끼",creamshorts:"크림 반바지",lightstick:"분홍 응원봉",wguitar:"화이트 골드 기타",laptop:"연잎 노트북",bucket:"벙거지 모자",catphone:"고양이 헤드폰",cap:"분홍 야구모자",blacksg:"까만 선글라스",heartsg:"하트 선글라스",raincoat:"노란 우비",goldjacket:"반짝 금빛 재킷",micstand:"스탠드 마이크",keytar:"키타",straw:"밀짚모자",pick:"피크 목걸이",overall:"멜빵바지",chojang:"초장이",beanie:"털모자",glasses:"동그란 안경",pianoscarf:"건반 목도리",knitvest:"니트 조끼",chunjang:"춘장이",noteclip:"음표 핀",headset:"헤드셋 마이크",medal:"금메달",cape:"망토",crown:"왕관",sunglasses:"선글라스",bowtie:"나비넥타이",sequin:"스팽글 조끼",mic:"마이크",
  acoustic:"통기타",headphone:"헤드폰",beret:"베레모",scarf:"목도리",ukulele:"우쿨렐레",jazzmaster:"재즈마스터",notebook:"작곡 노트",lp:"LP판",apron:"앞치마",hoodie:"후드티",bouquet:"꽃다발",suit:"정장 재킷",tie:"넥타이",leather:"가죽 재킷",starglasses:"별 선글라스",
@@ -353,7 +353,19 @@ const FX=(()=>{let lx=innerWidth/2,ly=innerHeight/2;
 #amb i.mo{width:4px;height:4px;background:#FFF6D8;box-shadow:0 0 8px 3px rgba(255,240,190,.7)}
 #amb i.ff{width:5px;height:5px;background:#F6FFB0;box-shadow:0 0 10px 4px rgba(220,255,120,.75);top:auto;animation:ambFF ease-in-out infinite}
 @keyframes ambF{0%{transform:translate(0,0) rotate(0);opacity:0}8%{opacity:.9}85%{opacity:.85}100%{transform:translate(var(--dx),112vh) rotate(var(--rt));opacity:0}}
-@keyframes ambFF{0%,100%{transform:translate(0,0);opacity:0}20%{opacity:.95}50%{transform:translate(var(--dx),-60px);opacity:.4}80%{opacity:.95}}`;
+@keyframes ambFF{0%,100%{transform:translate(0,0);opacity:0}20%{opacity:.95}50%{transform:translate(var(--dx),-60px);opacity:.4}80%{opacity:.95}}
+#amb i.nt{width:auto;height:auto;border-radius:0;background:none;color:rgba(255,248,230,.9);font-size:18px;font-style:normal;font-weight:900;text-shadow:0 0 6px rgba(255,220,150,.8);top:auto;bottom:-8%;animation-name:ambR}
+#amb i.cf{width:7px;height:11px;border-radius:2px}
+#amb i.rn{width:1.5px;height:26px;border-radius:2px;background:linear-gradient(rgba(220,235,255,0),rgba(220,235,255,.75));top:-10%;animation-name:ambRn;animation-timing-function:linear}
+#amb i.st,#amb i.sp,#amb i.lt{width:4px;height:4px;background:#FFFBE8;box-shadow:0 0 6px 2px rgba(255,250,220,.85);animation-name:ambTw;animation-timing-function:ease-in-out;opacity:.2}
+#amb i.sp{width:5px;height:5px;border-radius:1px;rotate:45deg}
+#amb i.lt{width:5px;height:5px}
+#amb i.bb{width:10px;height:10px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95),rgba(200,235,255,.35) 45%,rgba(200,235,255,.1));border:1px solid rgba(255,255,255,.5);top:auto;bottom:-8%;animation-name:ambR}
+#amb i.sh{width:90px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);top:12%;left:70%;opacity:0;animation:ambSh 7s ease-in infinite}
+@keyframes ambR{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}85%{opacity:.8}100%{transform:translate(var(--dx),-105vh);opacity:0}}
+@keyframes ambRn{0%{transform:translate(0,0) rotate(12deg);opacity:0}10%{opacity:.8}100%{transform:translate(-30px,112vh) rotate(12deg);opacity:.6}}
+@keyframes ambTw{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.25)}}
+@keyframes ambSh{0%,82%{opacity:0;transform:translate(0,0) rotate(-28deg)}86%{opacity:1}100%{opacity:0;transform:translate(-260px,140px) rotate(-28deg)}}`;
  const st=document.createElement("style");st.textContent=css;(document.head||document.documentElement).appendChild(st);
  const SEL="button,.chip,.rb,.it,.tc2,.ccc,.setc,.vc,.stc,.mv,.tab,.o,[data-sfx]";
  addEventListener("pointerdown",e=>{lx=e.clientX;ly=e.clientY;const b=e.target.closest&&e.target.closest(SEL);if(!b||b.disabled)return;b.classList.remove("fxu");b.classList.add("fxp");const up=()=>{b.classList.remove("fxp");b.classList.add("fxu");setTimeout(()=>b.classList.remove("fxu"),340);removeEventListener("pointerup",up,true);removeEventListener("pointercancel",up,true)};addEventListener("pointerup",up,true);addEventListener("pointercancel",up,true)},{capture:true,passive:true});
@@ -368,11 +380,25 @@ const FX=(()=>{let lx=innerWidth/2,ly=innerHeight/2;
   const t0=performance.now(),d=Math.min(900,300+Math.abs(to-from)*2);cancelAnimationFrame(el._cr);const f=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3),v=Math.round(from+(to-from)*e);el.textContent=pre+v.toLocaleString()+suf;if(k<1)el._cr=requestAnimationFrame(f)};el._cr=requestAnimationFrame(f);
   try{el.animate([{scale:1},{scale:1.15},{scale:1}],{duration:380,easing:"ease-out"})}catch(e){}}
  function ambient(host,kind){if(!host)return;let a=host.querySelector("#amb");if(!a){a=document.createElement("div");a.id="amb";const ref=host.querySelector("#tod");ref&&ref.nextSibling?host.insertBefore(a,ref.nextSibling):host.appendChild(a)}
-  const h=new Date().getHours(),night=h>=19||h<5;kind=night&&kind!=="mo"?"ff":(kind||"mix");if(a._k===kind)return;a._k=kind;a.innerHTML="";const N=kind==="ff"?12:11;
-  for(let i=0;i<N;i++){const p=document.createElement("i");const k=kind==="ff"?"ff":kind==="mo"?"mo":(i%3===0?"mo":"pt");p.className=k;
-   if(k==="ff"){p.style.left=(5+Math.random()*90)+"%";p.style.bottom=(12+Math.random()*45)+"%";p.style.setProperty("--dx",(Math.random()*60-30)+"px");p.style.animationDuration=(4+Math.random()*4)+"s";p.style.animationDelay=(-Math.random()*8)+"s"}
-   else{p.style.left=(Math.random()*100)+"%";p.style.setProperty("--dx",(Math.random()*120-60)+"px");p.style.setProperty("--rt",(Math.random()*540-270)+"deg");p.style.animationDuration=(10+Math.random()*9)+"s";p.style.animationDelay=(-Math.random()*18)+"s";if(k==="pt")p.style.scale=(.7+Math.random()*.6).toFixed(2)}
-   a.appendChild(p)}}
+  if(a._k===kind)return;a._k=kind;a.innerHTML="";const R=(x,y)=>x+Math.random()*(y-x),P=(p,o)=>{for(const k in o)p.style.setProperty(k,o[k])};
+  const add=(cls,n,f)=>{for(let i=0;i<n;i++){const p=document.createElement("i");p.className=cls;f(p,i);a.appendChild(p)}};
+  const fall=(cls,n,d0,d1)=>add(cls,n,p=>{p.style.left=R(0,100)+"%";P(p,{"--dx":R(-60,60)+"px","--rt":R(-270,270)+"deg"});p.style.animationDuration=R(d0,d1)+"s";p.style.animationDelay=-R(0,d1)+"s";p.style.scale=R(.7,1.3).toFixed(2)});
+  const rise=(cls,n,d0,d1)=>add(cls,n,p=>{p.style.left=R(3,97)+"%";P(p,{"--dx":R(-40,40)+"px"});p.style.animationDuration=R(d0,d1)+"s";p.style.animationDelay=-R(0,d1)+"s";p.style.scale=R(.7,1.2).toFixed(2)});
+  const tw=(cls,n,y0,y1)=>add(cls,n,p=>{p.style.left=R(2,98)+"%";p.style.top=R(y0,y1)+"%";p.style.animationDuration=R(1.6,3.6)+"s";p.style.animationDelay=-R(0,4)+"s";p.style.scale=R(.6,1.3).toFixed(2)});
+  const ff=n=>add("ff",n,p=>{p.style.left=R(5,95)+"%";p.style.bottom=R(12,55)+"%";P(p,{"--dx":R(-30,30)+"px"});p.style.animationDuration=R(4,8)+"s";p.style.animationDelay=-R(0,8)+"s"});
+  if(kind==="ff")ff(12);
+  else if(kind==="mo")fall("mo",10,12,20);
+  else if(kind==="notes"){rise("nt",9,7,12);fall("mo",4,12,18)}
+  else if(kind==="confetti")fall("cf",22,6,11);
+  else if(kind==="rain"){fall("rn",34,.7,1.2)}
+  else if(kind==="stars"){tw("st",26,2,48);add("sh",1,p=>{p.style.animationDelay=-R(0,7)+"s"})}
+  else if(kind==="lights"){tw("lt",34,58,96);fall("mo",4,12,18)}
+  else if(kind==="sparkle"){tw("sp",14,8,80);fall("mo",5,12,20)}
+  else if(kind==="bubbles"){rise("bb",12,6,11);tw("sp",6,40,70)}
+  else{fall("pt",8,10,19);fall("mo",4,12,18)}
+  a.querySelectorAll("i.cf").forEach((p,i)=>p.style.background=["#FF8FB8","#FFD86A","#8FD3FF","#B9F0A0","#C9A8FF"][i%5]);
+  a.querySelectorAll("i.lt").forEach((p,i)=>{const c=["#FF8FB8","#C9A8FF","#8FF0D8","#FFD86A"][i%4];p.style.background=c;p.style.boxShadow=`0 0 8px 3px ${c}`});
+  a.querySelectorAll("i.nt").forEach((p,i)=>p.textContent=["♪","♫","♩"][i%3])}
  return {burst,countTo,ambient}})();
 
 window.YG={FX,edgeBg,NEWS,RANK,useCtx,leave,backGuard,resetCtx,sfxKind,CSETS,weather,wxHTML,ROAD,ALLCLEAR,credits,CURTAIN,ccPrice,ccWear,softAll,fadeAll,TOUR,tourText,tourFee,tourOpen,nxLb,VNm,SYN,SHOP,wallet,water,payShow,VFEE,dset,waitShow,dphoto,YJPIC,buzz,MV,SV,dday,today2,EMO,emoImg,emojify,HOODIE_ADULT,HSH,loopPts,seamless,loopSrc,LAST,DIARY,ro,owned,VER,onVis,SLOTS,VENUES,ITEMS,LEVELS,VSET,VG,EMPTY,today,addWater,grow,canGrow,toNext,prog,next,BGS,STAGES,NAMES,SLOT,load,save,sync,venueOpen,bgOpen,reqText,reqOk,stageIdx,setWear,layers,sfx,bindTap,ctx};
