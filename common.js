@@ -1,6 +1,6 @@
 // 연근이 키우기 공통: 저장, 성장·해금 규칙, 캐릭터 레이어, 효과음
 (function(){
-const VER="v3.8.78";
+const VER="v3.8.79";
 const SLOTS=[["head","머리"],["face","얼굴"],["neck","목장식"],["clothes","상의"],["legs","하의"],["hand","손"]];
 const NAMES={dexcap:"도감 박사 학사모",silkhat:"금빛 리본 실크햇",gpants:"금줄 무대 바지",starband:"별 머리띠",goldtie:"금빛 넥타이",navyjacket:"밤하늘 재킷",navypants:"밤하늘 바지",starwand:"별 요술봉",flowercrown:"벚꽃 화관",pinkvest:"벚꽃 니트 조끼",creamshorts:"크림 반바지",lightstick:"분홍 응원봉",wguitar:"화이트 골드 기타",laptop:"연잎 노트북",bucket:"벙거지 모자",catphone:"고양이 헤드폰",cap:"분홍 야구모자",blacksg:"까만 선글라스",heartsg:"하트 선글라스",raincoat:"노란 우비",goldjacket:"반짝 금빛 재킷",micstand:"스탠드 마이크",keytar:"키타",straw:"밀짚모자",pick:"피크 목걸이",overall:"멜빵바지",chojang:"초장이",beanie:"털모자",glasses:"동그란 안경",pianoscarf:"건반 목도리",knitvest:"니트 조끼",chunjang:"춘장이",noteclip:"음표 핀",headset:"헤드셋 마이크",medal:"금메달",cape:"망토",crown:"왕관",sunglasses:"선글라스",bowtie:"나비넥타이",sequin:"스팽글 조끼",mic:"마이크",
  acoustic:"통기타",headphone:"헤드폰",beret:"베레모",scarf:"목도리",ukulele:"우쿨렐레",jazzmaster:"재즈마스터",notebook:"작곡 노트",lp:"LP판",apron:"앞치마",hoodie:"후드티",bouquet:"꽃다발",suit:"정장 재킷",tie:"넥타이",leather:"가죽 재킷",starglasses:"별 선글라스",
@@ -204,12 +204,16 @@ function __bgf(h){
  document.querySelectorAll("audio").forEach(a=>{if(h){a._was=!a.paused;a.pause()}else if(a._was){const p=a.play();if(p&&p.catch)p.catch(()=>{})}});
  softAll(!h);vis.forEach(f=>{try{f(h)}catch(e){}})}
 // 앱으로 돌아오면 화면 위치·크기 다시 맞춤 (아이폰에서 아래가 잘리는 것 방지)
+// 아이패드처럼 넓은 화면: 아이폰 비율 그대로 통째로 확대(가장자리는 흐린 배경)
+function zoomFit(){try{const R=document.getElementById("ph")||document.getElementById("st");if(!R)return;const W=innerWidth,H=innerHeight,de=document.documentElement;
+ if(W/H<=.56||W<560){de.classList.remove("zoom");return}const LW=430,LH=Math.round(LW/.462),s=Math.min(W/LW,H/LH);de.style.setProperty("--zs",s.toFixed(4));de.style.setProperty("--zw",LW+"px");de.style.setProperty("--zh",LH+"px");de.classList.add("zoom")}catch(e){}}
+addEventListener("resize",zoomFit);addEventListener("DOMContentLoaded",zoomFit);setTimeout(zoomFit,0);
 function setIH(){try{document.documentElement.style.setProperty("--ih",innerHeight+"px")}catch(e){}}setIH();addEventListener("resize",setIH);try{visualViewport&&visualViewport.addEventListener("resize",setIH)}catch(e){}
 function refitAll(){try{if(document.activeElement&&document.activeElement.blur&&document.activeElement.tagName!=="INPUT")document.activeElement.blur()}catch(e){}[60,400,1000].forEach(d=>setTimeout(()=>{try{if(window.scrollY||document.documentElement.scrollTop||document.body.scrollTop){window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0}dispatchEvent(new Event("resize"))}catch(e){}},d))}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)refitAll()});addEventListener("pageshow",refitAll);addEventListener("focus",()=>{if(!document.hidden)refitAll()});
 window.__bg=__bgf;document.addEventListener("visibilitychange",()=>{if(document.hidden)window._hidT=Date.now();__bgf(document.hidden)});window.addEventListener("pagehide",()=>__bgf(true));document.addEventListener("freeze",()=>__bgf(true));window.addEventListener("pageshow",()=>{if(!document.hidden)__bgf(false)});window.addEventListener("blur",()=>{if(window.navigator.standalone&&!window._leaving)__bgf(true)});window.addEventListener("focus",()=>{if(!document.hidden&&!window._leaving)__bgf(false)});
 // 두 번 톡·길게 누르기에서 확대·돋보기·글자 선택이 뜨지 않게
-try{const st=document.createElement("style");st.textContent=".tx .ln,.ln{display:block;text-wrap:balance}html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;word-break:keep-all;overflow-wrap:break-word;line-break:strict}p,li,small,.nx,.tx,.tx *,h1,h2,h3,h4,#wkP,#wkT,.bx p,.box p,#rTx,.cq{text-wrap:balance}*:not(input):not(textarea):not([contenteditable]):not([data-save]){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}img{-webkit-user-drag:none}";(document.head||document.documentElement).appendChild(st)}catch(e){}
+try{const st=document.createElement("style");st.textContent="html.zoom #ph,html.zoom #st{position:fixed!important;top:50%!important;left:50%!important;bottom:auto!important;right:auto!important;width:var(--zw)!important;height:var(--zh)!important;max-width:none!important;margin:0!important;transform:translate(-50%,-50%) scale(var(--zs));transform-origin:center}.tx .ln,.ln{display:block;text-wrap:balance}html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;word-break:keep-all;overflow-wrap:break-word;line-break:strict}p,li,small,.nx,.tx,.tx *,h1,h2,h3,h4,#wkP,#wkT,.bx p,.box p,#rTx,.cq{text-wrap:balance}*:not(input):not(textarea):not([contenteditable]):not([data-save]){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}img{-webkit-user-drag:none}";(document.head||document.documentElement).appendChild(st)}catch(e){}
 document.addEventListener("selectstart",e=>{if(!e.target.closest||!e.target.closest("input,textarea,[contenteditable]"))e.preventDefault()});document.addEventListener("dblclick",e=>{if(!e.target.closest("input,textarea"))e.preventDefault()},{passive:false});
 // 이미지 꾹 누르기(저장·복사 메뉴) 막기
 document.addEventListener("contextmenu",e=>{if(!e.target.closest("[data-save]"))e.preventDefault()});
