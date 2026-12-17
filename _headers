@@ -22,3 +22,5 @@
   Cache-Control: no-cache
 /ref/*
   Access-Control-Allow-Origin: *
+/*.webp
+  Access-Control-Allow-Origin: *
