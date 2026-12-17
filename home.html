@@ -445,7 +445,7 @@ let ccConfirm=0,ccWho="";function ccBind(b){b.querySelectorAll(".ccb[data-cs]").
  if(!P.miss.length){S.wear=YG.ccWear(id);YG.save(S);YG.sfx("wear");draw();boing();say(C.name+" 완성!");render();return}
  const wl=YG.wallet(S);if(wl<P.set){msg(`물방울이 ${(P.set-wl).toLocaleString()}개 더 필요해요`,1800);return}
  buyAsk(C.name,P.set,()=>{S.total-=P.set;try{YG.sfx("coin");setTimeout(()=>YG.sfx("sparkle"),250)}catch(e){}P.miss.forEach(i=>{if(!S.got.includes(i))S.got.push(i)});S.wear=YG.ccWear(id);YG.save(S);YG.buzz("success");msg(C.name+"를 샀어요!",1600);draw();boing();growUI();render()})}))}
-function coatFix(slot,pv){const w=S.wear,OV=()=>w.legs==="overall";if(slot==="clothes"){if(w.clothes==="hoodie"&&OV())w.legs="";else if(pv==="raincoat"&&!w.clothes&&!OV())w.clothes="hoodie"}else if(slot==="legs"){if(OV()&&w.clothes==="hoodie")w.clothes=""}}
+function coatFix(slot,pv){const w=S.wear,OV=()=>w.legs==="overall";if(slot==="clothes"){if(pv==="raincoat"&&!w.clothes&&!OV())w.clothes="hoodie"}}
 let curSheet=null,curTab=null;const SHOPN="커튼콜 가게";
 function shopUI(){const on=!!(S.ending||S.allOpen||(S.dev&&S.dvShop!==false)),b=$("shopBtn");b.style.display=on?"flex":"none";if(on&&!b._i){b._i=1;b.innerHTML=`<img src="${IM("shopstall")}"><small>가게</small>`;tap(b,()=>{S.shopSeen=1;YG.save(S);shopUI();openSheet("shop")})}const d=b.querySelector(".dot");if(on&&!S.shopSeen&&!d)b.insertAdjacentHTML("beforeend",'<span class="dot"></span>');if(S.shopSeen&&d)d.remove()}
 function shopIntro(){if(!(S.ending)||S.shopSeen||S.shopIn)return;S.shopIn=1;YG.save(S);$("shopInI").src=IM("shopstall");$("shopIn").querySelector("h3").textContent="숨은 가게 발견! "+SHOPN;$("shopIn").classList.add("on");YG.sfx("unlock")}
