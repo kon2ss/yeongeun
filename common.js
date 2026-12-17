@@ -1,6 +1,6 @@
 // 연근이 키우기 공통: 저장, 성장·해금 규칙, 캐릭터 레이어, 효과음
 (function(){
-const VER="v3.9.30";
+const VER="v3.9.31";
 const SLOTS=[["head","머리"],["face","얼굴"],["neck","목장식"],["clothes","상의"],["legs","하의"],["hand","손"]];
 const NAMES={dexcap:"도감 박사 학사모",silkhat:"금빛 리본 실크햇",gpants:"금줄 무대 바지",starband:"별 머리띠",goldtie:"금빛 넥타이",navyjacket:"밤하늘 재킷",navypants:"밤하늘 바지",starwand:"별 요술봉",flowercrown:"벚꽃 화관",pinkvest:"벚꽃 니트 조끼",creamshorts:"크림 반바지",lightstick:"분홍 응원봉",wguitar:"화이트 골드 기타",laptop:"연잎 노트북",bucket:"벙거지 모자",catphone:"고양이 헤드폰",cap:"분홍 야구모자",blacksg:"까만 선글라스",heartsg:"하트 선글라스",raincoat:"노란 우비",goldjacket:"반짝 금빛 재킷",micstand:"스탠드 마이크",keytar:"키타",straw:"밀짚모자",pick:"피크 목걸이",overall:"멜빵바지",chojang:"초장이",beanie:"털모자",glasses:"동그란 안경",pianoscarf:"건반 목도리",knitvest:"니트 조끼",chunjang:"춘장이",noteclip:"음표 핀",headset:"헤드셋 마이크",medal:"금메달",cape:"망토",crown:"왕관",sunglasses:"선글라스",bowtie:"나비넥타이",sequin:"스팽글 조끼",mic:"마이크",
  acoustic:"통기타",headphone:"헤드폰",beret:"베레모",scarf:"목도리",ukulele:"우쿨렐레",jazzmaster:"재즈마스터",notebook:"작곡 노트",lp:"LP판",apron:"앞치마",hoodie:"후드티",bouquet:"꽃다발",suit:"정장 재킷",tie:"넥타이",leather:"가죽 재킷",starglasses:"별 선글라스",
@@ -132,7 +132,7 @@ const HSH=["acoustic","bouquet","chojang","chunjang","lp","mic","notebook"];
 function layers(st,w){if(st<3)return [["stage_seed_open","stage_sprout_st","stage_baby_hoodie"][st]];
  if(w&&w.clothes==="hoodie"&&!HOODIE_ADULT)w=Object.assign({},w,{clothes:""});
  if(w.legs==="overall"&&w.clothes==="hoodie")w=Object.assign({},w,{clothes:""});const HD=(!w.clothes||w.clothes==="hoodie")&&w.legs!=="overall";const L=[];const leaf=st===4&&!w.hand&&!HD,flower=st===5&&!w.head,sp=st===4?"sprout_leaf":"sprout";
- const CUT=!!w.legs;L.push((HD?(CUT?"body_hoodie_cut":"body_hoodie"):leaf?"body_leaf":(CUT?"body_cut":"body"))+(w.head==="bucket"?"_bk":""));if(w.legs)L.push(w.legs+(w.clothes==="raincoat"?"_rc":(HD&&w.legs!=="overall")?"_hd":""));if(HD&&w.legs&&w.legs!=="overall")L.push("hoodie_hem");if(w.clothes&&w.clothes!=="hoodie")L.push(w.clothes);if(w.neck)L.push(w.neck);const HT=["beret","straw","beanie","bucket","silkhat","starband","flowercrown","dexcap"].includes(w.head);L.push(w.head==="bucket"?"hood_bucket":HT?"hood_full":"hood");
+ const CUT=!!w.legs;if(w.clothes==="cape")L.push("cape_b");L.push((HD?(CUT?"body_hoodie_cut":"body_hoodie"):leaf?"body_leaf":(CUT?"body_cut":"body"))+(w.head==="bucket"?"_bk":""));if(w.legs)L.push(w.legs+(w.clothes==="raincoat"?"_rc":(HD&&w.legs!=="overall")?"_hd":""));if(HD&&w.legs&&w.legs!=="overall")L.push("hoodie_hem");if(w.clothes&&w.clothes!=="hoodie")L.push(w.clothes);if(w.neck)L.push(w.neck);const HT=["beret","straw","beanie","bucket","silkhat","starband","flowercrown","dexcap"].includes(w.head);L.push(w.head==="bucket"?"hood_bucket":HT?"hood_full":"hood");
 if(!HT)L.push(sp);L.push("SF","MOUTH","SQ");if(w.face)L.push(w.face);if(w.head)L.push(w.head);if(w.head==="straw")L.push("sprout_straw");if(flower)L.push("flower");if(w.hand)L.push(HD&&HSH.includes(w.hand)?w.hand+"_h":w.hand);if(leaf)L.push("leafobj","fist");return L}
 // 효과음
 try{if(navigator.audioSession)navigator.audioSession.type="ambient"}catch(e){}
