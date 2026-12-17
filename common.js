@@ -1,6 +1,6 @@
 // 연근이 키우기 공통: 저장, 성장·해금 규칙, 캐릭터 레이어, 효과음
 (function(){
-const VER="v3.9.34";
+const VER="v3.9.35";
 const SLOTS=[["head","머리"],["face","얼굴"],["neck","목장식"],["clothes","상의"],["legs","하의"],["hand","손"]];
 const NAMES={dexcap:"도감 박사 학사모",silkhat:"금빛 리본 실크햇",gpants:"금줄 무대 바지",starband:"별 머리띠",goldtie:"금빛 넥타이",navyjacket:"밤하늘 재킷",navypants:"밤하늘 바지",starwand:"별 요술봉",flowercrown:"벚꽃 화관",pinkvest:"벚꽃 니트 조끼",creamshorts:"크림 반바지",lightstick:"분홍 응원봉",wguitar:"화이트 골드 기타",laptop:"연잎 노트북",bucket:"벙거지 모자",catphone:"고양이 헤드폰",cap:"분홍 야구모자",blacksg:"까만 선글라스",heartsg:"하트 선글라스",raincoat:"노란 우비",goldjacket:"반짝 금빛 재킷",micstand:"스탠드 마이크",keytar:"키타",straw:"밀짚모자",pick:"피크 목걸이",overall:"멜빵바지",chojang:"초장이",beanie:"털모자",glasses:"동그란 안경",pianoscarf:"건반 목도리",knitvest:"니트 조끼",chunjang:"춘장이",noteclip:"음표 핀",headset:"헤드셋 마이크",medal:"금메달",cape:"망토",crown:"왕관",sunglasses:"선글라스",bowtie:"나비넥타이",sequin:"스팽글 조끼",mic:"마이크",
  acoustic:"통기타",headphone:"헤드폰",beret:"베레모",scarf:"목도리",ukulele:"우쿨렐레",jazzmaster:"재즈마스터",notebook:"작곡 노트",lp:"LP판",apron:"앞치마",hoodie:"후드티",bouquet:"꽃다발",suit:"정장 재킷",tie:"넥타이",leather:"가죽 재킷",starglasses:"별 선글라스",
@@ -44,21 +44,21 @@ const TOUR=[
  {c:"오래된 극장",b:"tb_6",r:{t:"오래된 극장 가는 길",l:["시내 한복판에 낡은 간판이 반짝였다.","삐걱이는 문을 밀자 오래된 나무 냄새가 났다.","이 무대에 섰던 사람들을 잠깐 떠올렸다."]},v:"hall",t:"붉은 의자가 가득한 낡은 극장이었다.\n삐걱이는 무대 바닥마저 박자를 맞추는 것 같았다.\n붉은 의자에 파묻혀, 오래된 무대가 품어 주는 노래를 들었다.",x:{both:"낡은 무대 위에 YJ와 나란히 서서 인사했다.",yg:"맨 앞줄의 YJ가 일어나서 박수를 쳐 줬다."}},
  {c:"섬마을 선착장",b:"tb_7",r:{t:"섬마을 가는 길",l:["배를 타고 한참을 흔들리며 건넜다.","선착장에 내리자 갈매기가 먼저 반겨 줬다.","배 시간 전까지, 짧지만 꽉 찬 무대가 될 거다."]},v:"busk",t:"배를 기다리던 사람들이 하나둘 모였다.\n뱃고동 소리가 마지막 후렴을 대신 불러 줬다.\n떠나는 배 위에서도 나는 손을 흔들었다.",x:{both:"떠나는 배를 향해 YJ와 같이 손을 흔들었다.",yg:"배에 오른 YJ가 멀어질 때까지 손을 흔들어 줬다."}},
  {c:"처음 그 거리",b:"tb_8",r:{t:"처음 그 거리로",l:["익숙한 정류장에서 내리자 마음이 이상하게 떨렸다.","처음 그날 서 있던 자리가 그대로였다.","그때보다 조금은 단단해졌을까."]},v:"busk",t:"모든 게 시작된 그 거리로 다시 돌아왔다.\n그날처럼 사람들이 하나둘 걸음을 멈췄다.\n그날 멈춰 섰던 나는, 오늘도 같은 자리에 서 있었다.",x:{both:"그날은 관객이었던 내가, 오늘은 YJ 옆에 서 있었다.",yg:"그날 YJ가 노래하던 자리에 오늘은 내가 서고, YJ가 멈춰 섰다."}},
- {c:"다시, 돔",b:"tb_10",r:{t:"다시, 돔으로",l:["투어 동안 걸어온 길이 하나씩 떠올랐다.","저 멀리 둥근 지붕 위로 불빛이 다시 피어올랐다.","마지막 밤이니까, 아끼지 말고 다 쏟아내자."]},v:"dome",t:"투어의 마지막 밤, 다시 돔에 불이 켜졌다.\n투어 내내 모은 불빛이 객석을 가득 채웠다.\n그 불빛 중 하나가 나였다는 게 좋았다.",x:{both:"이번엔 무대 위에서, YJ와 같이 그 불빛을 바라봤다.",yg:"객석 한가운데서 YJ가 불빛 하나를 흔들어 줬다."}}];
+ {c:"다시, 돔",b:"tb_10",r:{t:"다시, 돔으로",l:["투어 동안 걸어온 길이 하나씩 떠올랐다.","저 멀리 둥근 지붕 위로 불빛이 다시 피어올랐다.","마지막 밤이니까, 아끼지 말고 다 쏟아내자."]},v:"dome",t:"투어의 마지막 밤, 다시 돔에 불이 켜졌다.\n투어 내내 모은 불빛이 객석을 가득 채웠다.\n오늘만큼은 마지막 곡이 오지 않기를 바랐다.",x:{both:"이번엔 무대 위에서, YJ와 같이 그 불빛을 바라봤다.",yg:"객석 한가운데서 YJ가 불빛 하나를 흔들어 줬다."}}];
 function tourText(T,c){const L=T.t.split("\n");if(c&&c!=="yj"&&T.x&&T.x[c])L[L.length-1]=T.x[c];return L.join("\n")}
 function tourFee(i){return 150+i*25}
 function tourOpen(s){if(s.dev||s.tourAll)return TOUR.length;if(!s.ending)return 0;const t=s.tour||{};if(!t.s)return 1;const d0=new Date(t.s+"T00:00:00"),d1=new Date(today2()+"T00:00:00");return Math.min(TOUR.length,Math.max(1,Math.round((d1-d0)/864e5)+1))}
 const DIARY={
  busk:{t:"버스킹",a:"노래가 퍼지자 사람들이 하나둘 멈춰 섰다.\n기타 케이스 위로 작은 박수가 쌓여 갔다.\n다음에도 이 거리에서 또 만날 수 있을까.",
-  b:"노래가 퍼지자 사람들이 하나둘 멈춰 섰다.\n기타 케이스 위로 작은 박수가 쌓여 갔다.\n나도 그 사람들 중 하나였다."},
+  b:"노래가 퍼지자 사람들이 하나둘 멈춰 섰다.\n기타 케이스 위로 작은 박수가 쌓여 갔다.\n나는 그 박수 소리가 좋아서 한참을 서 있었다."},
  small:{t:"소규모 공연장",a:"무대와 맨 앞줄이 이렇게 가까운 줄 몰랐다.\n작은 방이 노래 하나로 꽉 찼다.\n노래하다 눈이 마주친 것 같았다.",
   b:"무대와 맨 앞줄이 이렇게 가까운 줄 몰랐다.\n작은 방이 노래 하나로 꽉 찼다.\n맨 앞줄에서 올려다본 얼굴이 아직도 생생하다."},
  fest:{t:"락 페스티벌",a:"음악이 터지자 땅이 흔들렸다!\n후렴이 오자 모두가 한목소리가 됐다.\n목이 다 쉬었는데 하나도 안 아깝다.",
-  b:"음악이 터지자 땅이 흔들렸다!\n후렴이 오자 모두가 한목소리가 됐다.\n무대 아래, 수많은 손 사이에 내 손도 있었다."},
+  b:"음악이 터지자 땅이 흔들렸다!\n후렴이 오자 모두가 한목소리가 됐다.\n떼창 속에서 나도 목이 터져라 따라 불렀다."},
  hall:{t:"콘서트홀",a:"객석 불이 꺼지자 무대만 환하게 빛났다.\n첫 음이 울리자 홀 전체가 숨을 죽였다.\n여기까지 오다니, 가슴이 벅찼다.",
   b:"객석 불이 꺼지자 무대만 환하게 빛났다.\n첫 음이 울리자 홀 전체가 숨을 죽였다.\n버스킹 때부터 지켜본 무대라 내 일처럼 벅찼다."},
- dome:{t:"돔 공연장",a:"불빛이 바다처럼 반짝였다.\n마지막 곡이 끝나고도 그 빛은 한참 동안 꺼지지 않았다.\n작은 거리 공연에서 여기까지, 먼 길이었는데 꼭 하루 같았다.\n오늘을 평생 기억할 거야.",
-  b:"불빛이 바다처럼 반짝였다.\n마지막 곡이 끝나고도 그 빛은 한참 동안 꺼지지 않았다.\n작은 거리 공연에서 여기까지, 먼 길이었는데 꼭 하루 같았다.\n그 먼 길 내내, 나는 객석에서 작은 불빛 하나를 들고 있었다."}};
+ dome:{t:"돔 공연장",a:"불빛이 바다처럼 반짝였다.\n마지막 곡이 끝나도 그 빛은 오래 꺼지지 않았다.\n작은 거리에서 여기까지, 꼭 하루 같았다.\n오늘을 평생 기억할 거야.",
+  b:"불빛이 바다처럼 반짝였다.\n마지막 곡이 끝나도 그 빛은 오래 꺼지지 않았다.\n작은 거리에서 여기까지, 꼭 하루 같았다.\n그 길 내내 나는 객석에서\n작은 불빛 하나를 들고 있었다."}};
 function dset(el,s,k,noHl){if(k==null)k=s.length;const E=x=>x.replace(/&/g,"&amp;").replace(/</g,"&lt;"),i=s.lastIndexOf("\n"),F=s.split("\n");let pos=0;el.innerHTML=F.map((t,j)=>{const st=pos;pos+=t.length+1;const n=Math.max(0,Math.min(t.length,k-st)),a=E(t.slice(0,n)),rest=t.slice(n),hl=!noHl&&i>=0&&k>i&&j===F.length-1;return '<span class="ln">'+(hl?'<span class="hl">'+a+"</span>":a)+(rest?'<span style="visibility:hidden">'+E(rest)+"</span>":"")+"</span>"}).join("")}
 function dday(s,k){const v=(s.sd||{})[k];const d=v?new Date(v+"T12:00:00"):new Date();return d.getFullYear()+"년 "+(d.getMonth()+1)+"월 "+d.getDate()+"일 "+"일월화수목금토"[d.getDay()]+"요일"}
 function today2(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
@@ -167,6 +167,7 @@ let _lastS=0;function sfx(kind,auto){if(document.hidden||Date.now()-(window._hid
  else if(kind==="dig"){const o=tone(170,t,.16,"sine",.22);o.frequency.exponentialRampToValueAtTime(70,t+.14);puffN(t,.10,900,.18)}
  else if(kind==="stamp"){const o=tone(150,t,.22,"sine",.32);o.frequency.exponentialRampToValueAtTime(48,t+.18);puffN(t,.12,700,.5);noiseF(t,.03,"highpass",2600,.14,1)}
  else if(kind==="page"){noiseF(t,.22,"bandpass",2600,.16,1.2)}
+ else if(kind==="swish"){noiseF(t,.16,"bandpass",1500,.07,.9);tone(880,t+.02,.07,"sine",.035);tone(1175,t+.06,.08,"sine",.03)}
  else if(kind==="type"){noiseF(t,.022,"bandpass",3600+Math.random()*900,.16,2)}  else if(kind==="type2"){tone(1700+Math.random()*500,t,.035,"triangle",.06);noiseF(t,.025,"bandpass",3800,.12,1.5)}
  else if(kind==="coin"){tone(1319,t,.07,"triangle",.1);tone(1976,t+.06,.34,"triangle",.09);tone(3951,t+.06,.18,"sine",.018)}
  else if(kind==="sparkle"){[1568,2093,2637,3136,2637].forEach((f,i)=>tone(f,t+i*.05,.22,"sine",.045))}
