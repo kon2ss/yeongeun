@@ -642,7 +642,7 @@ function checkUpd(){if(!/^https?:$/.test(location.protocol))return;fetch("ver.js
  o.querySelector("#updGo").onclick=async()=>{try{YG.save(S)}catch(e){}try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.replace(location.pathname.replace(/[^/]*$/,"")+"home.html?v="+encodeURIComponent(j.v))};o.querySelector("#updX").onclick=()=>{try{sessionStorage.setItem("ygUpdX",j.v)}catch(e){}o.remove()}}).catch(()=>{})}
 setTimeout(checkUpd,2500);setInterval(()=>{if(!document.hidden)checkUpd()},90000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(checkUpd,800)});
 if(S.bgToast){delete S.bgToast;S.fg=S.fg||{};S.fg.nBgs=1;try{const nb=bgNew();S.bgShow=Array.from(new Set((S.bgShow||[]).concat(nb,[S.bg])));S.bgSeen=Array.from(new Set((S.bgSeen||[]).concat(nb,[S.bg])))}catch(e){}YG.save(S);setTimeout(()=>{try{msg("배경을 바꿨어요",1600)}catch(e){}},900)}
-function rankUI(){try{newsUI()}catch(e){}const b=$("rankB");if(b)b.style.display=YG.RANK&&YG.RANK.ON&&S.ending?"":"none"}
+function rankUI(){try{newsUI()}catch(e){}const b=$("rankB");if(b)b.style.display=YG.RANK&&YG.RANK.ON&&(S.ending||S.dev||S.allOpen)?"":"none"}
 function tourUI(){try{rankUI()}catch(e){}const b=$("tourB");if(!b)return;b.style.display=S.ending?"":"none";const t=S.tour||{},n=(t.done||[]).length,op=YG.tourOpen(S);b.classList.toggle("spark",!!S.ending&&n<op&&n<10);YG.emojify&&YG.emojify(b)}
 function diaryUI(){tourUI();const n=diaryList().length;$("dia").style.display=n?"":"none";$("dia").classList.toggle("spark",S.twist===1);$("dia").innerHTML="📔<small>일기</small>"+(S.dnew&&S.twist!==1?'<span class="dt"></span>':"")}
 function pointDiary(){say("어? 일기장이 반짝여…");pointLater($("dia"))}
