@@ -14,7 +14,7 @@ html,body{height:100%;background:#1a120c;font-family:-apple-system,"Apple SD Got
 #top b{font-size:19px;letter-spacing:1px;text-shadow:0 2px 8px rgba(0,0,0,.6);color:#FFE6C2}
 #home{position:absolute;left:12px;top:0;height:38px;border:0;border-radius:999px;padding:0 15px;font:inherit;font-weight:800;font-size:14px;background:rgba(255,244,228,.94);color:#5A3E2B;box-shadow:0 3px 0 rgba(80,50,30,.35)}
 #cnt{position:absolute;right:12px;top:8px;font-size:12px;font-weight:800;background:rgba(0,0,0,.35);border-radius:999px;padding:5px 10px;color:#FFE3BE}
-#tt{position:absolute;left:50%;top:300px;width:min(84%,400px);aspect-ratio:837/699;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 14px 18px rgba(0,0,0,.55))}
+#tt{position:absolute;left:50%;top:300px;width:min(70%,330px);aspect-ratio:837/699;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 14px 18px rgba(0,0,0,.55))}
 #tt>img.base{position:absolute;inset:0;width:100%;height:100%}
 #plat{position:absolute;left:7.53%;top:9.44%;width:66.43%;aspect-ratio:1}
 #rec{position:absolute;inset:0;border-radius:50%;opacity:0}
@@ -116,7 +116,7 @@ function okOf(x){const sh=S.shown||[],td=((S.tour||{}).done)||[];if(S.dev)return
 function rng(seed){let s=seed*9301+49297;return()=>{s=(s*9301+49297)%233280;return s/233280}}
 const DC={};
 function disc(x,cb){if(DC[x.id]){cb(DC[x.id]);return}const N=480,c=document.createElement("canvas");c.width=c.height=N;const g=c.getContext("2d"),R=N/2,st=x.st,r=rng(x.l+3);
- g.save();g.beginPath();g.arc(R,R,R,0,7);g.clip();
+ g.save();g.beginPath();g.arc(R,R,R-1,0,Math.PI*2);g.clip();
  if(st.k==="black"){const gr=g.createRadialGradient(R,R,R*.3,R,R,R);gr.addColorStop(0,"#17151b");gr.addColorStop(1,"#0a090c");g.fillStyle=gr;g.fillRect(0,0,N,N)}
  else if(st.k==="solid"){g.fillStyle=st.c[0];g.fillRect(0,0,N,N)}
  else if(st.k==="clear"){const gr=g.createRadialGradient(R,R,R*.2,R,R,R);gr.addColorStop(0,st.c[0]+"cc");gr.addColorStop(1,st.c[0]);g.fillStyle=gr;g.fillRect(0,0,N,N);g.globalAlpha=.18;g.fillStyle="#fff";for(let i=0;i<5;i++){g.beginPath();g.arc(R+(r()-.5)*R,R+(r()-.5)*R,R*(.3+r()*.5),0,7);g.fill()}g.globalAlpha=1}
@@ -124,10 +124,10 @@ function disc(x,cb){if(DC[x.id]){cb(DC[x.id]);return}const N=480,c=document.crea
  else if(st.k==="marble"){g.fillStyle=st.c[0];g.fillRect(0,0,N,N);g.filter="blur(5px)";for(let i=0;i<46;i++){g.strokeStyle=st.c[1+(i%(st.c.length-1))];g.globalAlpha=.35+r()*.5;g.lineWidth=4+r()*22;g.beginPath();let px=r()*N,py=r()*N;g.moveTo(px,py);for(let k=0;k<3;k++){g.bezierCurveTo(r()*N,r()*N,r()*N,r()*N,(px=r()*N),(py=r()*N))}g.stroke()}g.filter="none";g.globalAlpha=1}
  else if(st.k==="splat"){g.fillStyle=st.c[0];g.fillRect(0,0,N,N);for(let i=0;i<120;i++){g.fillStyle=st.c[1+(i%(st.c.length-1))];g.globalAlpha=.6+r()*.4;const a=r()*7,d=R*(.36+r()*.6),rr=1+r()*r()*9;g.beginPath();g.arc(R+Math.cos(a)*d,R+Math.sin(a)*d,rr,0,7);g.fill()}g.globalAlpha=1}
  // 소리골
- for(let rr=R*.37;rr<R*.985;rr+=1.6){g.strokeStyle=((rr|0)%3===0)?"rgba(0,0,0,.22)":"rgba(255,255,255,.035)";g.lineWidth=.8;g.beginPath();g.arc(R,R,rr,0,7);g.stroke()}
- [[.37,.5],[.62,.35],[.8,.35],[.975,.6]].forEach(([f,a])=>{g.strokeStyle="rgba(0,0,0,"+a+")";g.lineWidth=2;g.beginPath();g.arc(R,R,R*f,0,7);g.stroke()});
- g.strokeStyle="rgba(255,255,255,.18)";g.lineWidth=1.5;g.beginPath();g.arc(R,R,R*.99,0,7);g.stroke();g.restore();
- const im=new Image();im.onload=()=>{g.save();g.beginPath();g.arc(R,R,R*.34,0,7);g.clip();g.drawImage(im,R-R*.34,R-R*.34,R*.68,R*.68);g.restore();g.fillStyle="#e8e1d4";g.beginPath();g.arc(R,R,R*.035,0,7);g.fill();g.fillStyle="#2a241c";g.beginPath();g.arc(R,R,R*.022,0,7);g.fill();DC[x.id]=c.toDataURL("image/png");cb(DC[x.id])};im.src="lp_l"+String(x.l).padStart(2,"0")+".webp"}
+ {let q=0;for(let rr=R*.37;rr<R*.97;rr+=2.2,q++){g.strokeStyle=q%2?"rgba(255,255,255,.035)":"rgba(0,0,0,.14)";g.lineWidth=1.1;g.beginPath();g.arc(R,R,rr,0,Math.PI*2);g.stroke()}}
+ [[.365,.35],[.62,.22],[.8,.22]].forEach(([f,a])=>{g.strokeStyle="rgba(0,0,0,"+a+")";g.lineWidth=3;g.beginPath();g.arc(R,R,R*f,0,Math.PI*2);g.stroke()});
+ g.restore();
+ const im=new Image();im.onload=()=>{g.save();g.beginPath();g.arc(R,R,R*.34,0,Math.PI*2);g.clip();g.drawImage(im,R-R*.34,R-R*.34,R*.68,R*.68);g.restore();g.fillStyle="#e8e1d4";g.beginPath();g.arc(R,R,R*.035,0,7);g.fill();g.fillStyle="#2a241c";g.beginPath();g.arc(R,R,R*.022,0,7);g.fill();DC[x.id]=c.toDataURL("image/png");cb(DC[x.id])};im.src="lp_l"+String(x.l).padStart(2,"0")+".webp"}
 let LAC=null;function lac(){try{if(!LAC)LAC=new(window.AudioContext||window.webkitAudioContext)();if(LAC.state!=="running")LAC.resume()}catch(e){}return LAC}
 function sOn(){try{return YG.load().sfx!==false}catch(e){return true}}
 function nBuf(c,d){const b=c.createBuffer(1,Math.max(1,c.sampleRate*d|0),c.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;return b}
@@ -168,8 +168,9 @@ async function pick(i,el){if(busy)return;if(i===cur){toggle();return}busy=true;c
  const D=(x,y,k,r)=>`translate(${x-dw*(1-k)/2}px,${y-dw*(1-k)/2}px) scale(${k}) rotate(${r||0}deg)`;dk.style.transformOrigin="50% 50%";
  // 1) 서랍에서 쏙 꺼내기
  lsx("pull");
- sl.animate([{transform:`translate(${sx}px,${sy}px) scale(${sc})`},{transform:`translate(${sx}px,${sy-40}px) scale(${sc*1.05})`,offset:.25},{transform:`translate(${X}px,${Y}px) scale(1) rotate(-3deg)`}],{duration:650,easing:"cubic-bezier(.3,.7,.3,1)",fill:"forwards"});
- dk.animate([{transform:D(sx,sy,sc*.96)},{transform:D(sx,sy-40,sc)},{transform:D(X+big*.02,Y+big*.02,1)}],{duration:650,easing:"cubic-bezier(.3,.7,.3,1)",fill:"forwards"});
+ const sw=sr.width,m1=sc*1.05;
+ sl.animate([{transform:`translate(${sx}px,${sy}px) scale(${sc})`},{transform:`translate(${sx-sw*.025}px,${sy-40}px) scale(${m1})`,offset:.25},{transform:`translate(${X}px,${Y}px) scale(1)`}],{duration:650,easing:"cubic-bezier(.3,.7,.3,1)",fill:"forwards"});
+ dk.animate([{transform:D(sx+sw*.02,sy+sw*.02,sc)},{transform:D(sx-sw*.025+big*m1*.02,sy-40+big*m1*.02,m1),offset:.25},{transform:D(X+big*.02,Y+big*.02,1)}],{duration:650,easing:"cubic-bezier(.3,.7,.3,1)",fill:"forwards"});
  await W(680);tx.animate([{opacity:0},{opacity:1}],{duration:250,fill:"forwards"});
  // 2) 재킷에서 LP 빼기
  lsx("slide");

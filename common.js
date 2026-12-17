@@ -1,6 +1,6 @@
 // 연근이 키우기 공통: 저장, 성장·해금 규칙, 캐릭터 레이어, 효과음
 (function(){
-const VER="v3.8.96";
+const VER="v3.8.97";
 const SLOTS=[["head","머리"],["face","얼굴"],["neck","목장식"],["clothes","상의"],["legs","하의"],["hand","손"]];
 const NAMES={dexcap:"도감 박사 학사모",silkhat:"금빛 리본 실크햇",gpants:"금줄 무대 바지",starband:"별 머리띠",goldtie:"금빛 넥타이",navyjacket:"밤하늘 재킷",navypants:"밤하늘 바지",starwand:"별 요술봉",flowercrown:"벚꽃 화관",pinkvest:"벚꽃 니트 조끼",creamshorts:"크림 반바지",lightstick:"분홍 응원봉",wguitar:"화이트 골드 기타",laptop:"연잎 노트북",bucket:"벙거지 모자",catphone:"고양이 헤드폰",cap:"분홍 야구모자",blacksg:"까만 선글라스",heartsg:"하트 선글라스",raincoat:"노란 우비",goldjacket:"반짝 금빛 재킷",micstand:"스탠드 마이크",keytar:"키타",straw:"밀짚모자",pick:"피크 목걸이",overall:"멜빵바지",chojang:"초장이",beanie:"털모자",glasses:"동그란 안경",pianoscarf:"건반 목도리",knitvest:"니트 조끼",chunjang:"춘장이",noteclip:"음표 핀",headset:"헤드셋 마이크",medal:"금메달",cape:"망토",crown:"왕관",sunglasses:"선글라스",bowtie:"나비넥타이",sequin:"스팽글 조끼",mic:"마이크",
  acoustic:"통기타",headphone:"헤드폰",beret:"베레모",scarf:"목도리",ukulele:"우쿨렐레",jazzmaster:"재즈마스터",notebook:"작곡 노트",lp:"LP판",apron:"앞치마",hoodie:"후드티",bouquet:"꽃다발",suit:"정장 재킷",tie:"넥타이",leather:"가죽 재킷",starglasses:"별 선글라스",
@@ -59,7 +59,7 @@ const DIARY={
   b:"객석 불이 꺼지자 무대만 환하게 빛났다.\n첫 음이 울리자 홀 전체가 숨을 죽였다.\n버스킹 때부터 지켜본 무대라 내 일처럼 벅찼다."},
  dome:{t:"돔 공연장",a:"불빛이 바다처럼 반짝였다.\n마지막 곡이 끝나고도 그 빛은 한참 동안 꺼지지 않았다.\n작은 거리 공연에서 여기까지, 먼 길이었는데 꼭 하루 같았다.\n오늘을 평생 기억할 거야.",
   b:"불빛이 바다처럼 반짝였다.\n마지막 곡이 끝나고도 그 빛은 한참 동안 꺼지지 않았다.\n작은 거리 공연에서 여기까지, 먼 길이었는데 꼭 하루 같았다.\n그 먼 길 내내, 나는 객석에서 작은 불빛 하나를 들고 있었다."}};
-function dset(el,s,k,noHl){if(k==null)k=s.length;const E=x=>x.replace(/&/g,"&amp;").replace(/</g,"&lt;"),i=s.lastIndexOf("\n"),L=s.slice(0,k).split("\n");el.innerHTML=L.map((t,j)=>{const hl=!noHl&&i>=0&&k>i&&j===L.length-1;return '<span class="ln">'+(hl?'<span class="hl">'+E(t)+"</span>":E(t))+"</span>"}).join("")}
+function dset(el,s,k,noHl){if(k==null)k=s.length;const E=x=>x.replace(/&/g,"&amp;").replace(/</g,"&lt;"),i=s.lastIndexOf("\n"),F=s.split("\n");let pos=0;el.innerHTML=F.map((t,j)=>{const st=pos;pos+=t.length+1;const n=Math.max(0,Math.min(t.length,k-st)),a=E(t.slice(0,n)),rest=t.slice(n),hl=!noHl&&i>=0&&k>i&&j===F.length-1;return '<span class="ln">'+(hl?'<span class="hl">'+a+"</span>":a)+(rest?'<span style="visibility:hidden">'+E(rest)+"</span>":"")+"</span>"}).join("")}
 function dday(s,k){const v=(s.sd||{})[k];const d=v?new Date(v+"T12:00:00"):new Date();return d.getFullYear()+"년 "+(d.getMonth()+1)+"월 "+d.getDate()+"일 "+"일월화수목금토"[d.getDay()]+"요일"}
 function today2(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 const BGS=[
