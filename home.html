@@ -548,7 +548,7 @@ else if(curSheet==="news"){$("shT").textContent="📢 소식";tabs([]);newsRead(
   tap($("dvReset"),()=>{if(el_confirm()){localStorage.removeItem("ygState");S=YG.load();YG.save(S);setBg();draw();growUI();msg("처음부터 시작해요",1400);render()}})}}
 let rc=0;function el_confirm(){rc++;if(rc<2){msg("한 번 더 누르면 초기화돼요",1600);setTimeout(()=>rc=0,1800);return false}rc=0;return true}
 tap($("nShow"),()=>{if(S.hint){S.hint="";YG.save(S)}$("nShow").classList.remove("pulse");openSheet("show")});
-tap($("nItems"),()=>{const nw=(S.lastNew||[]).find(id=>YG.SLOT[id]);openSheet("items",setDot()?"set":(nw?YG.SLOT[nw]:"set"))});tap($("nBgs"),()=>openSheet("bgs"));tap($("grow"),()=>openSheet("show"));tap($("dev"),()=>openSheet("dev"));tap($("alb"),()=>openSheet("album"));
+tap($("nItems"),()=>{const nw=(S.lastNew||[]).find(id=>YG.SLOT[id]);openSheet("items",setDot()?"set":(nw?YG.SLOT[nw]:(S.lastTab||"set")))});tap($("nBgs"),()=>openSheet("bgs"));tap($("grow"),()=>openSheet("show"));tap($("dev"),()=>openSheet("dev"));tap($("alb"),()=>openSheet("album"));
 tap($("goGame"),()=>{clearTimeout(ptT);$("goGame").classList.remove("pulse");if(pointAt===$("goGame")){pointAt=null;placePoint()}bgmOff();YG.leave("game.html")});
 // 👇 안내 손가락
 let pointAt=null;function zr(el){const r=el.getBoundingClientRect(),de=document.documentElement;if(!de.classList.contains("zoom"))return r;const z=parseFloat(getComputedStyle(de).getPropertyValue("--zs"))||1,R=$("ph").getBoundingClientRect();return{left:(r.left-R.left)/z,top:(r.top-R.top)/z,right:(r.right-R.left)/z,bottom:(r.bottom-R.top)/z,width:r.width/z,height:r.height/z,x:(r.left-R.left)/z,y:(r.top-R.top)/z}}
