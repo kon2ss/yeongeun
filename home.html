@@ -291,7 +291,7 @@ html,body{overscroll-behavior:none;overflow:hidden;height:100%;width:100%;positi
 #intro .ib:active{transform:translateY(3px) scale(.97)}
 #intro #amb{z-index:1}
 #iCopy{color:rgba(255,240,215,.55)!important}
-</style></head><body><div id="bgfill"></div><div id="ph">
+#bub .hl{color:#2F7DB8;font-weight:900;background:linear-gradient(transparent 62%,rgba(150,210,255,.55) 62%);padding:0 1px}#nav #goGame.nudge{animation:ngB .9s ease-in-out 2}@keyframes ngB{30%{transform:scale(1.1)}60%{transform:scale(.97)}}</style></head><body><div id="bgfill"></div><div id="ph">
 <img id="bgimg" alt=""><div id="tod"></div>
 <div id="top"><h1><img id="topLogo" alt="연근이 키우기"><small id="ver"></small></h1><div class="chip" id="drops">💧 0</div><div class="chip" id="news" style="position:relative">📢<i id="newsDot" style="display:none;position:absolute;right:3px;top:3px;width:8px;height:8px;border-radius:50%;background:#E0607A"></i></div><div class="chip" id="toIntro" title="첫 화면" aria-label="첫 화면">🚪</div><div class="chip" id="cfg">⚙️</div><div class="chip" id="dev" style="display:none">🛠</div></div>
 <div id="grow" data-sfx="open"><div class="r"><span id="gl"></span><span id="gp" class="w"></span></div><div class="bar"><i id="gb"></i></div></div>
@@ -389,9 +389,9 @@ function growUI(total){try{shopUI()}catch(e){}const tot=total==null?S.total:tota
  $("nBgs").innerHTML='<i>🏞</i>배경'+(bgNew().length?'<span class="dot"></span>':"");YG.emojify&&YG.emojify($("nBgs"));
  $("nShow").classList.toggle("pulse",!!S.hint);diaryUI();placePoint()}
 function bgNew(){const op=YG.BGS.filter(g=>YG.bgOpen(g,S)).map(g=>g.id);if(!S.bgSeen){S.bgSeen=op;YG.save(S)}return op.filter(x=>!S.bgSeen.includes(x))}
-function say(t,f){if(BUR&&!f)return;const bb=$("bub");if(bb.style.visibility==="hidden"&&!BUR)bb.style.visibility="";const b=$("bub");b.textContent=t;b.classList.add("pop");setTimeout(()=>b.classList.remove("pop"),220)}
+function say(t,f){if(BUR&&!f)return;const bb=$("bub");if(bb.style.visibility==="hidden"&&!BUR)bb.style.visibility="";const b=$("bub");if(/⟦/.test(t)){const es=x=>x.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"})[c]);b.innerHTML=es(t).replace(/⟦(.+?)⟧/g,'<b class="hl">$1</b>');try{const g=$("goGame");g.classList.remove("nudge");void g.offsetWidth;g.classList.add("nudge")}catch(_){}}else b.textContent=t;b.classList.add("pop");setTimeout(()=>b.classList.remove("pop"),220)}
 let lastLine="";function pickLine(){const L=pickLine0(),id=S.bg||"pond",bad=AMB_IN.has(id)||id==="tb_3"||id==="tb_4"?/햇살|햇볕|하늘|노을|날씨/:null;if(!bad)return L;const f=(L||[]).filter(t=>!bad.test(t));return f.length?f:(toYou()?GEN_YOU:GEN_ME).filter(t=>!bad.test(t))}
-function nudgeLines(){try{if(S.ending||S.allOpen)return null;const nx=YG.next(S);if(!nx)return null;const k=Math.max(0,nx.at-(S.total||0));if(k<=0)return null;const n=nx.n,K=k.toLocaleString();return ["다음은 "+n+"! 물방울 "+K+"개만 더 모아 줘","물 주러 가자! 얼른 더 크고 싶어",n+"까지 물방울 "+K+"개 남았어","물 많이 마시면 쑥 자랄 수 있어!",nx.venue?"물방울 모아서 "+n+" 가 보자!":"물방울 모아서 쑥쑥 크자!"]}catch(e){return null}}
+function nudgeLines(){try{if(S.ending||S.allOpen)return null;const nx=YG.next(S);if(!nx)return null;const k=Math.max(0,nx.at-(S.total||0));if(k<=0)return null;const n=nx.n,K=k.toLocaleString();return ["다음은 ⟦"+n+"⟧! 물방울 ⟦"+K+"개⟧만 더 모아 줘","⟦물 주러 가자!⟧ 얼른 더 크고 싶어","⟦"+n+"⟧까지 물방울 ⟦"+K+"개⟧ 남았어","⟦물 많이 마시면⟧ 쑥 자랄 수 있어!",nx.venue?"⟦물방울 모아서⟧ "+n+" 가 보자!":"⟦물방울 모아서⟧ 쑥쑥 크자!"]}catch(e){return null}}
 function pickLine0(){const NG=nudgeLines();if(NG&&Math.random()<.5)return NG;const st=stage();if(st<3)return EARLY[st];const r=Math.random(),w=S.wear;
  const Y=toYou();if(w.hand&&LINES[w.hand]&&r<.2)return (!Y&&ME_HAND[w.hand])||LINES[w.hand];const worn=["head","face","neck","clothes","legs"].map(k=>w[k]).filter(x=>WEAR[x]);
  if(worn.length&&r<.35){const x=worn[Math.random()*worn.length|0];return (!Y&&ME_WEAR[x])||WEAR[x]}let hr=new Date().getHours();if(hr<5)hr+=24;const tm=(Y?TIME_YOU:TIME_ME).find(([a,b])=>hr>=a&&hr<b);if(tm&&r<.5)return tm[2];return Y?GEN_YOU:GEN_ME}
