@@ -800,7 +800,7 @@ function begin(){introDone=true;setTimeout(a2hs,5000);if(!S.dug&&!S.total&&!S.lv
  let rkN=null;try{rkN=JSON.parse(localStorage.getItem("ygRkNew")||"null");localStorage.removeItem("ygRkNew")}catch(e){}
  if(rkN&&S.ending&&S.endGuide&&$("rankB")&&$("rankB").style.display!=="none"){window._rkC=null;setTimeout(()=>{$("bub").style.visibility="";say(`오늘 순위 ${rkN.r}위에 올랐어! 트로피를 눌러 봐`,1);window._rkT="day";$("rankB").classList.add("spark");pointLater($("rankB"));$("rankB").addEventListener("click",()=>$("rankB").classList.remove("spark"),{once:true})},700)}else if(S.ending&&!S.endGuide&&!S.dev&&!S.allOpen)setTimeout(()=>endGuide(0),800);else if(S.twist===1)setTimeout(pointDiary,600);
  else if(S.hint)setTimeout(guideShow,600);
- else if(S.dnew&&diaryList().length)setTimeout(()=>{$("bub").style.visibility="";say("오늘 공연 일기 썼어! 읽어 볼래?",1);$("dia").classList.add("spark","newd");pointLater($("dia"))},900);
+ else if(S.dnew&&diaryList().length&&!(S.fg&&S.fg.diaHint)&&!(S.gain||YG.canGrow(S))){S.fg=S.fg||{};S.fg.diaHint=1;YG.save(S);setTimeout(()=>{$("bub").style.visibility="";say("오늘 공연 일기 썼어! 읽어 볼래?",1);$("dia").classList.add("spark","newd");pointLater($("dia"))},900)}
  if(S.gain||YG.canGrow(S))setTimeout(arriveW,500);else if(S.lastNew&&S.lastNew.length)say("새 코스튬! 코스튬에서 봐줘");else if(S.twist!==1&&!S.hint)talk();  setTimeout(()=>{if(!bgShowcase())setTimeout(firstGuide,600)},2600)}
 // 첫 화면(인트로): 앱을 켤 때마다 한 번
 let seen=false;try{seen=sessionStorage.getItem("ygIntro")==="1"}catch(e){}
