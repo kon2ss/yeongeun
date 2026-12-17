@@ -5,7 +5,7 @@
 img{-webkit-touch-callout:none;-webkit-user-drag:none}
 html,body{height:100%;background:#1a120c;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;overflow:hidden;color:#FFF3E0}
 #st{position:fixed;top:0;bottom:0;left:0;right:0;margin:0 auto;max-width:520px;overflow:hidden;background:#1a120c}
-#bg{position:absolute;inset:0;background:url(lp_bg.webp) center 62%/cover no-repeat;filter:saturate(1.05)}
+#bg{position:absolute;inset:0;background:url(lp_bg.webp) center 62%/cover no-repeat;filter:brightness(.74) saturate(1.05)}
 #bg:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 55% at 50% 38%,rgba(255,190,110,.18),rgba(0,0,0,0) 60%),linear-gradient(180deg,rgba(20,12,6,.55),rgba(20,12,6,.05) 30%,rgba(20,12,6,.1) 60%,rgba(20,12,6,.75))}
 .bulbs{position:absolute;left:0;right:0;top:0;height:30%;pointer-events:none}
 .bulbs i{position:absolute;width:5px;height:5px;border-radius:50%;background:#FFD79A;box-shadow:0 0 8px 3px rgba(255,200,120,.55);animation:tw 3s ease-in-out infinite}
@@ -62,8 +62,25 @@ html,body{height:100%;background:#1a120c;font-family:-apple-system,"Apple SD Got
 #fly .ft{position:absolute;text-align:center;font-weight:900;color:#FFE9C9;text-shadow:0 2px 8px #000;font-size:18px;white-space:nowrap}
 #dim{position:absolute;inset:0;background:rgba(10,6,3,.55);opacity:0;transition:opacity .3s;z-index:6;pointer-events:none}
 #dim.on{opacity:1}
+#enter{position:absolute;inset:0;z-index:30;background:#0d0805;pointer-events:none;animation:enO 1.4s ease-out .15s forwards}
+@keyframes enO{0%{opacity:1}100%{opacity:0;visibility:hidden}}
+.bulbs i{opacity:0;animation:bon .25s steps(2) forwards,tw 3s ease-in-out infinite}
+@keyframes bon{0%{opacity:0}50%{opacity:1}75%{opacity:.2}100%{opacity:1}}
+#glow{position:absolute;left:50%;top:38%;width:130%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,196,120,.32),rgba(255,170,90,.12) 35%,rgba(0,0,0,0) 62%);pointer-events:none;z-index:1;opacity:0;animation:gin 2s ease-out .6s forwards,gbr 6s ease-in-out 2.6s infinite}
+@keyframes gin{to{opacity:1}}@keyframes gbr{0%,100%{opacity:1}50%{opacity:.75}}
+#dust{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+#dust i{position:absolute;width:3px;height:3px;border-radius:50%;background:rgba(255,225,170,.75);box-shadow:0 0 6px rgba(255,210,140,.8);animation:dst linear infinite}
+@keyframes dst{0%{transform:translate(0,0);opacity:0}15%{opacity:.9}85%{opacity:.7}100%{transform:translate(var(--dx),-140px);opacity:0}}
+#notes{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+#notes i{position:absolute;font-style:normal;font-size:18px;color:rgba(255,226,170,.9);text-shadow:0 0 8px rgba(255,190,110,.8);animation:nfl 2.6s ease-out forwards}
+@keyframes nfl{0%{transform:translate(0,0) scale(.6);opacity:0}20%{opacity:1}100%{transform:translate(var(--dx),-120px) scale(1.1) rotate(var(--r));opacity:0}}
+#tt{animation:ttin .9s cubic-bezier(.2,.8,.3,1.2) .5s both}
+@keyframes ttin{0%{opacity:0;transform:translateX(-50%) translateY(18px) scale(.94)}100%{opacity:1;transform:translateX(-50%)}}
+#now{animation:fin .7s ease-out .8s both}#crate{animation:cin .8s cubic-bezier(.2,.8,.3,1) .9s both}
+@keyframes fin{0%{opacity:0;transform:translateX(-50%) translateY(-10px)}100%{opacity:1;transform:translateX(-50%)}}
+@keyframes cin{0%{transform:translateY(60px);opacity:0}100%{transform:none;opacity:1}}
 </style></head><body>
-<div id="st"><div id="bg"></div><div class="bulbs" id="bulbs"></div>
+<div id="st"><div id="bg"></div><div id="glow"></div><div id="dust"></div><div class="bulbs" id="bulbs"></div><div id="notes"></div><div id="enter"></div>
 <div id="top"><button id="home">홈으로</button><b>LP 라운지</b><span id="cnt"></span></div>
 <div id="tt"><img class="base" src="lp_table.webp" alt=""><div id="plat"><div id="rec"></div><div class="sheen" id="sheen" style="opacity:0"></div></div><div id="arm"><img src="lp_arm.webp" alt=""></div></div>
 <div id="now"><b id="nT">LP를 골라 주세요</b><small id="nS">공연을 마친 곡이 서랍에 하나씩 쌓여요</small><div class="bar"><i id="pg"></i></div><div class="tm"><span id="t0">0:00</span><span id="t1">0:00</span></div>
@@ -161,7 +178,8 @@ au.ontimeupdate=()=>{const d=au.duration;$("t0").textContent=fmt(au.currentTime)
 au.onended=()=>{arm(ARM_REST);$("rec").classList.remove("spin");setTimeout(()=>step(1),900)};
 tap($("bPlay"),toggle);tap($("bStop"),stop);tap($("bPrev"),()=>step(-1));tap($("bNext"),()=>step(1));
 tap($("home"),()=>{try{au.pause()}catch(e){}YG.leave("home.html")});
-(function(){const b=$("bulbs");for(let i=0;i<18;i++){const e=document.createElement("i");e.style.left=(3+i*5.4+Math.random()*2)+"%";e.style.top=(6+Math.sin(i*.7)*4+Math.random()*3)+"%";e.style.animationDelay=-Math.random()*3+"s";b.appendChild(e)}})();
+(function(){const b=$("bulbs");for(let i=0;i<18;i++){const e=document.createElement("i");e.style.left=(3+i*5.4+Math.random()*2)+"%";e.style.top=(6+Math.sin(i*.7)*4+Math.random()*3)+"%";e.style.animationDelay=(0.5+i*0.06)+"s,"+(-Math.random()*3)+"s";b.appendChild(e)}const d=$("dust");for(let i=0;i<22;i++){const e=document.createElement("i");e.style.left=(8+Math.random()*84)+"%";e.style.top=(25+Math.random()*55)+"%";e.style.setProperty("--dx",(Math.random()*60-30)+"px");e.style.animationDuration=(6+Math.random()*6)+"s";e.style.animationDelay=(-Math.random()*10)+"s";d.appendChild(e)}})();
+setInterval(()=>{if(au.paused||busy)return;const p=$("plat").getBoundingClientRect(),n=$("notes"),r=n.getBoundingClientRect(),e=document.createElement("i");e.textContent=Math.random()<.5?"\u266A":"\u266B";e.style.left=(p.left-r.left+p.width*(.15+Math.random()*.7))+"px";e.style.top=(p.top-r.top+p.height*.2)+"px";e.style.setProperty("--dx",(Math.random()*80-40)+"px");e.style.setProperty("--r",(Math.random()*40-20)+"deg");n.appendChild(e);setTimeout(()=>e.remove(),2700)},900);
 try{YG.backGuard&&YG.backGuard(()=>{try{au.pause()}catch(e){}YG.leave("home.html")})}catch(e){}
 function lay(){const n=$("now"),t=$("tt"),c=$("crate");const top=n.offsetTop+n.offsetHeight+12,bot=c.offsetTop-8;t.style.top=Math.max(top,(top+bot)/2-t.offsetHeight/2)+"px"}addEventListener("resize",lay);render();lay();setTimeout(lay,300);
 </script>
