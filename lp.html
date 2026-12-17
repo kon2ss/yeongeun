@@ -45,7 +45,7 @@ html,body{height:100%;background:#1a120c;font-family:-apple-system,"Apple SD Got
 #rail::-webkit-scrollbar{display:none}
 .sl{flex:none;width:92px;height:118px;position:relative;transition:transform .2s}
 .sl .cv{position:absolute;left:0;top:0;width:92px;height:92px;border-radius:5px;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.15)}
-.sl .cv img{position:absolute;left:8%;top:8%;width:84%;height:84%;border-radius:50%}
+.sl .cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sl .cv:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,0) 40%,rgba(0,0,0,.12))}
 .sl small{position:absolute;left:-4px;right:-4px;top:98px;font-size:10.5px;font-weight:800;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#FFF0DC;text-shadow:0 1px 3px rgba(0,0,0,.8)}
 .sl.on{transform:translateY(-8px)}.sl.on .cv{box-shadow:0 0 0 2px #FFD58F,0 6px 14px rgba(0,0,0,.5)}
@@ -55,7 +55,7 @@ html,body{height:100%;background:#1a120c;font-family:-apple-system,"Apple SD Got
 #empty{position:absolute;left:0;right:0;top:44px;text-align:center;font-size:13px;color:#FFE3C0;opacity:.85;display:none}
 #fly{position:fixed;left:0;top:0;width:0;height:0;z-index:20;pointer-events:none}
 #fly .fs{position:absolute;border-radius:6px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.55)}
-#fly .fs img{position:absolute;left:8%;top:8%;width:84%;height:84%;border-radius:50%}
+#fly .fs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #fly .fs:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.3),rgba(255,255,255,0) 40%,rgba(0,0,0,.15))}
 #fly .fd{position:absolute;border-radius:50%}
 #fly .fd canvas{width:100%;height:100%;display:block}
@@ -145,7 +145,7 @@ document.addEventListener("pointerdown",()=>lac(),{capture:true,once:true});
 const SLV=["#E9D6B8","#C9D9E0","#F2C9C9","#3B2A4A","#1F2236","#2A1F2F","#BFDCEB","#EADFC8","#D9B48A","#3E5A44","#A7B4C4","#1D2650","#F7D3E3","#5C1622","#BDE6E2","#2D2738"];
 const au=$("au");let cur=-1,busy=false,TAPT=0;
 function tap(el,f){let u=false,sx=0,sy=0,mv=false;el.addEventListener("touchstart",e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;mv=false},{passive:true});el.addEventListener("touchmove",e=>{const t=e.touches[0];if(Math.abs(t.clientX-sx)>10||Math.abs(t.clientY-sy)>10)mv=true},{passive:true});el.addEventListener("touchend",e=>{u=true;if(mv)return;e.preventDefault();g(e)});el.addEventListener("click",e=>{if(!u)g(e);u=false});function g(e){const n=Date.now();if(n-TAPT<380)return;TAPT=n;f(e)}}
-function render(){S=YG.load();const seen=S.lpSeen||[];let n=0,h="";SONGS.forEach((x,i)=>{const ok=okOf(x);if(ok)n++;if(!ok&&x.ti!=null&&!S.ending&&!S.dev&&!S.allOpen)return;h+=`<div class="sl${ok?"":" lk"}${i===cur?" on":""}" data-i="${i}"><div class="cv" style="background:${SLV[i]}"><img src="lp_l${String(x.l).padStart(2,"0")}.webp" alt=""></div>${ok&&!seen.includes(x.id)?'<span class="nw">NEW</span>':""}<small>${ok?x.t:"아직 못 모은 LP"}</small></div>`});
+function render(){S=YG.load();const seen=S.lpSeen||[];let n=0,h="";SONGS.forEach((x,i)=>{const ok=okOf(x);if(ok)n++;if(!ok&&x.ti!=null&&!S.ending&&!S.dev&&!S.allOpen)return;h+=`<div class="sl${ok?"":" lk"}${i===cur?" on":""}" data-i="${i}"><div class="cv" style="background:${SLV[i]}"><img src="lp_c${String(x.l).padStart(2,"0")}.webp" alt=""></div>${ok&&!seen.includes(x.id)?'<span class="nw">NEW</span>':""}<small>${ok?x.t:"아직 못 모은 LP"}</small></div>`});
  $("rail").innerHTML=h;$("cnt").textContent=n+" / "+(S.ending||S.dev||S.allOpen?16:6);$("empty").style.display=n?"none":"block";
  $("rail").querySelectorAll(".sl").forEach(el=>tap(el,()=>{const i=+el.dataset.i;if(!okOf(SONGS[i])){try{YG.sfx("lock")}catch(e){}return}pick(i,el)}))}
 const fmt=t=>!isFinite(t)?"0:00":Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
@@ -160,7 +160,7 @@ async function pick(i,el){if(busy)return;if(i===cur){toggle();return}busy=true;c
  const dimg=await new Promise(r=>disc(x,r));await liftOff();cur=i;render();
  const fly=$("fly");fly.innerHTML="";const sr=rectOf(el.querySelector(".cv")),pr=rectOf($("plat")),vw=innerWidth,vh=innerHeight;
  const big=Math.min(vw*.5,210),cx=vw/2-big*.32,cy=vh*.42;
- const sl=document.createElement("div");sl.className="fs";sl.style.cssText=`left:0;top:0;width:${big}px;height:${big}px;background:${SLV[i]}`;sl.innerHTML=`<img src="lp_l${String(x.l).padStart(2,"0")}.webp">`;
+ const sl=document.createElement("div");sl.className="fs";sl.style.cssText=`left:0;top:0;width:${big}px;height:${big}px;background:${SLV[i]}`;sl.innerHTML=`<img src="lp_c${String(x.l).padStart(2,"0")}.webp">`;
  const dk=document.createElement("div");dk.className="fd";dk.style.cssText=`left:0;top:0;width:${big*.96}px;height:${big*.96}px`;dk.innerHTML=`<canvas></canvas>`;const dc=dk.querySelector("canvas");dc.width=dc.height=480;const di=new Image();di.src=dimg;await new Promise(r=>{di.onload=r;if(di.complete)r()});dc.getContext("2d").drawImage(di,0,0);
  const tx=document.createElement("div");tx.className="ft";tx.textContent=x.t;tx.style.cssText=`left:${vw/2}px;top:${cy+big/2+18}px;transform:translateX(-50%);opacity:0`;
  sl.style.transformOrigin="0 0";fly.append(dk,sl,tx);$("dim").classList.add("on");
