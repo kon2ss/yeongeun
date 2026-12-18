@@ -393,7 +393,7 @@ const FX=(()=>{let lx=innerWidth/2,ly=innerHeight/2;
 .modal.on .box,#tut.on .bx,#shopIn.on .bx,#buyQ>div,#rkP>div,#rkR>div,#endb.on .bx,#ask.on .bx,#psm.on>div,#unlm.on>div{animation:fxPop .42s cubic-bezier(.3,1.2,.5,1) both}
 @keyframes fxToast{0%{opacity:0;translate:0 -10px;scale:.9}60%{opacity:1;translate:0 2px;scale:1.03}100%{translate:0 0;scale:1}}
 #msg{animation:fxToast .34s ease-out}
-.fxShine{position:relative;overflow:hidden}.fxShine::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%) no-repeat;background-size:250% 100%;background-position:160% 0;animation:fxSw2 3.6s ease-in-out infinite;pointer-events:none}@keyframes fxSw2{0%,55%{background-position:160% 0}100%{background-position:-60% 0}}
+.fxShine{position:relative;overflow:hidden}#qsB::after,#intro .ib::after,.uiM::after,.uiB::after,#unlGo::after,#rkAll::after{border-radius:999px!important}.fxShine::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%) no-repeat;background-size:250% 100%;background-position:160% 0;animation:fxSw2 3.6s ease-in-out infinite;pointer-events:none}@keyframes fxSw2{0%,55%{background-position:160% 0}100%{background-position:-60% 0}}
 @keyframes fxSw{0%,62%{left:-60%}100%{left:130%}}
 #wkT,#tH,#shT,.qn,#endb h2,#ct,#tut h3{text-shadow:0 2px 0 rgba(255,255,255,.85),0 4px 10px rgba(90,60,30,.18)}
 .fxpt{position:fixed;left:0;top:0;pointer-events:none;z-index:2147483600;will-change:transform,opacity}
