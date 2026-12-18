@@ -761,7 +761,7 @@ const EG=[
  ["① 함께 서는 무대","공연장에서 YJ와 연근이가<br>한 무대에 같이 설 수 있어요.",`<div class="tf">${TC('<img class="yg" src="'+IM("i_ygfull")+'">',"연근이")}<b class="ar">+</b>${TC('<img class="yg" src="'+IM("yj_mic_sing")+'">',"YJ")}</div>`],
  ["② 앙코르 투어","홈의 <b>투어</b> 버튼에서 하루에 한 곳씩<br>새 무대를 돌아요. 다녀오면 배경도 받아요.",`<div class="tf sm">${TC('<img src="'+IM("t_bg_tb_1")+'">',"첫째 날")}${AR}${TC('<img src="'+IM("t_bg_tb_5")+'">',"다섯째 날")}${AR}${TC('<img src="'+IM("t_bg_tb_10")+'">',"다시, 돔")}</div>`],
  ["③ 커튼콜 가게","무대가 끝난 뒤에만 여는 비밀 가게예요.<br>홈 오른쪽 <b>가게</b>에서 모은 물방울로 새 코스튬을 사요.",`<div class="tf">${TC('<img src="'+IM("i_drop")+'">',"모은 물방울")}${AR}${TC('<img src="'+IM("shopstall")+'">',"커튼콜 가게")}${AR}${TC('<img src="'+IM("i_costume")+'">',"새 코스튬")}</div>`],
- ["④ 스피드 모드","<b>물 주기</b> 시작 화면에서 켤 수 있어요.<br>더 빠르게, 더 많이!",`<div class="tf">${TC('<img src="'+IM("i_drop")+'">',"물 주기")}${AR}${TC('<img src="'+IM("i_bolt")+'">',"스피드 모드")}</div>`],
+ ["④ 스피드 모드","<b>물 주기</b>랑 <b>공연하기</b>에 스피드 모드가 추가됐어요.<br>시작 화면에서 켜면 더 빠르게, 더 많이!",`<div class="tf">${TC('<img src="'+IM("i_drop")+'">',"물 주기")}${AR}${TC('<img src="'+IM("i_bolt")+'">',"스피드 모드")}</div>`],
  ["⑤ 순위","물 주기 <b>한 판 점수</b>로 순위에 올라요.<br>홈의 🏆 버튼에서 이번 주·전체 순위를 봐요.",`<div class="tf">${TC('<img src="'+IM("i_drop")+'">',"한 판 점수")}${AR}${TC('<img src="'+IM("i_trophy")+'">',"이번 주 · 전체")}</div>`]];
 function endGuide(i=0){const t=$("tut");if(i===0){S.fg=S.fg||{};S.fg.tourB=1;S.shopIn=1;YG.save(S);$("shopIn").classList.remove("on")}if(i>=EG.length){t.classList.remove("on");t.onpointerdown=t.onpointerup=null;S.endGuide=1;S.fg=S.fg||{};S.fg.tourB=1;YG.save(S);try{tourUI()}catch(e){}return}
  const[h,p,a]=EG[i];$("tI").innerHTML=a;$("tH").textContent=h;$("tP").innerHTML=p;$("tB").style.display="";
