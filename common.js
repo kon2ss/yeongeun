@@ -25,10 +25,10 @@ const LEVELS=[
  {n:"씨앗",st:0,at:0,icon:"🌰"},
  {n:"아기연근이",st:2,at:180,icon:"👶",gift:["hoodie"]},
  {n:"버스킹",st:3,at:520,icon:"🎸",venue:"busk",gift:["notebook","beret"]},
- {n:"소규모 공연장",st:3,at:1150,icon:"🏠",venue:"small"},
- {n:"락 페스티벌",st:3,at:2100,icon:"⚡",venue:"fest",gift:["cape"]},
- {n:"콘서트홀",st:3,at:3500,icon:"🎻",venue:"hall",gift:["medal"]},
- {n:"돔 공연장",st:3,at:5400,icon:"👑",venue:"dome",gift:["bouquet"]}];
+ {n:"소규모 공연장",st:3,at:1250,icon:"🏠",venue:"small"},
+ {n:"락 페스티벌",st:3,at:2300,icon:"⚡",venue:"fest",gift:["cape"]},
+ {n:"콘서트홀",st:3,at:3800,icon:"🎻",venue:"hall",gift:["medal"]},
+ {n:"돔 공연장",st:3,at:5800,icon:"👑",venue:"dome",gift:["bouquet"]}];
 const LAST=LEVELS.length-1;
 const VENUES=LEVELS.map((L,i)=>L.venue?{id:L.venue,name:L.n==="버스킹"?"버스킹":L.n,lv:i,items:VSET[L.venue],guitar:VG[L.venue]}:null).filter(Boolean);
 const ITEMS=[];LEVELS.forEach((L,i)=>{(L.venue?VSET[L.venue]:[]).concat(L.gift||[]).forEach(id=>{if(!ITEMS.some(x=>x.id===id))ITEMS.push({id,lv:i,venue:L.venue&&VSET[L.venue].includes(id)?L.venue:null,name:NAMES[id],slot:SLOT[id]})})});
