@@ -427,7 +427,7 @@ function tap(el,f,fast){let u=false,sx=0,sy=0,mv=false;el.addEventListener("touc
 // 쓰다듬기 · 꾹 누르기(남은 물방울)
 let lpT=0,lpDone=false;
 $("yg").addEventListener("pointerdown",()=>{lpDone=false;clearTimeout(lpT);lpT=setTimeout(()=>{lpDone=true;const nx=YG.next(S);
- say(!nx?"꿈의 무대까지 왔어! 고마워 💗":YG.waitShow(S)?(YG.water(S)>=(YG.VFEE[YG.waitShow(S).venue]||0)?`${YG.waitShow(S).n} 공연장에 가자! 💧${YG.VFEE[YG.waitShow(S).venue]||0}방울로 공연할 수 있어`:`💧 ${(YG.VFEE[YG.waitShow(S).venue]||0)-YG.water(S)}방울 더 모으면 ${YG.waitShow(S).n} 공연!`):YG.canGrow(S)?(YG.next(S).st>YG.stageIdx(S)?"자랄 준비 완료! 💧":"새 무대 열 준비 완료! 💧"):`${nx.venue?nx.n+" 열려면":YG.ro(nx.n)+" 자라려면"} 💧 ${YG.toNext(S)}방울 필요해!`);boing();YG.sfx("open");puff(["💧"],3)},550)});
+ say(!nx?"꿈의 무대까지 왔어! 고마워 💗":YG.waitShow(S)?(YG.water(S)>=(YG.VFEE[YG.waitShow(S).venue]||0)?YG.goShowMsg(YG.waitShow(S)):`💧 ${(YG.VFEE[YG.waitShow(S).venue]||0)-YG.water(S)}방울 더 모으면 ${YG.waitShow(S).n} 공연!`):YG.canGrow(S)?(YG.next(S).st>YG.stageIdx(S)?"자랄 준비 완료! 💧":"새 무대 열 준비 완료! 💧"):`${nx.venue?nx.n+" 열려면":YG.ro(nx.n)+" 자라려면"} 💧 ${YG.toNext(S)}방울 필요해!`);boing();YG.sfx("open");puff(["💧"],3)},550)});
 ["pointerup","pointercancel","pointerleave"].forEach(ev=>$("yg").addEventListener(ev,()=>clearTimeout(lpT)));
 tap($("yg"),()=>{if(BUR){digTap();return}if(G){growHit();return}if(lpDone)return;if(wakeUp())return;YG.sfx("poke");boing();talk();puff(S.wear.hand&&stage()>=3?["♪","♫"]:["💗","✨"],2);
  const sq=$("sq");if(sq){sq.style.display="";clearTimeout(sq._t);sq._t=setTimeout(()=>sq.style.display="none",450)}else{const si=$("stimg");if(si){const nn=si.dataset.n;si.src=IM(nn+"_sq");clearTimeout(si._t);si._t=setTimeout(()=>{if(si.isConnected)si.src=IM(nn)},450)}}S.pets++;YG.save(S)},true);
@@ -631,7 +631,7 @@ function arrive(){const g=S.gain||0;S.gain=0;YG.save(S);if(!g){if(YG.canGrow(S))
  say("💧"+g+"방울 고마워!");
  setTimeout(()=>{growUI();puff(["💗","✨"],3);
   if(YG.canGrow(S)){say(YG.next(S).st>YG.stageIdx(S)?"어? 몸이 근질근질…":"어? 어디서 음악 소리가…");setTimeout(startGrow,1200)}
-  else{const nx=YG.next(S),wv=YG.waitShow(S);if(wv)say(YG.water(S)>=(YG.VFEE[wv.venue]||0)?`${wv.n} 공연장에 가자! 💧${YG.VFEE[wv.venue]||0}방울로 공연할 수 있어`:`💧 ${(YG.VFEE[wv.venue]||0)-YG.water(S)}방울 더 모으면 ${wv.n} 공연!`);else if(nx)say(`${nx.st>YG.stageIdx(S)?"다음 성장":"다음 무대"}까지 💧 ${YG.toNext(S)}방울!`);else say("꿈의 무대까지 왔어! 고마워")}},n*120+800)}
+  else{const nx=YG.next(S),wv=YG.waitShow(S);if(wv)say(YG.water(S)>=(YG.VFEE[wv.venue]||0)?YG.goShowMsg(wv):`💧 ${(YG.VFEE[wv.venue]||0)-YG.water(S)}방울 더 모으면 ${wv.n} 공연!`);else if(nx)say(`${nx.st>YG.stageIdx(S)?"다음 성장":"다음 무대"}까지 💧 ${YG.toNext(S)}방울!`);else say("꿈의 무대까지 왔어! 고마워")}},n*120+800)}
 function startGrow(){YG.sfx("grow");const nx=YG.next(S);if(!nx)return;S.view=null;draw();GL=nx.st>YG.stageIdx(S)?GL0:GLV;
  const popF=()=>{const r=YG.grow(S);if(r&&r.venue)S.hint=r.venue;YG.save(S);S._r=r;draw();growUI();lookIcon()};
  if(!(nx.st>YG.stageIdx(S))){popF();YG.sfx("unlock");puff(["✨","💗"],6);boing();setTimeout(()=>afterGrow(),300);return} // 무대만 열릴 땐 터치 이벤트 없이 바로

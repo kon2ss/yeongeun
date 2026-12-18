@@ -488,3 +488,4 @@ html body .ccb,html body .bqY,html body #rkY,html body #rvX,html body #rkAll,htm
 
 window.YG={FX,edgeBg,NEWS,RANK,useCtx,leave,backGuard,resetCtx,sfxKind,CSETS,weather,wxHTML,ROAD,ALLCLEAR,credits,CURTAIN,ccPrice,ccWear,softAll,fadeAll,TOUR,tourText,tourFee,tourOpen,nxLb,VNm,SYN,SHOP,wallet,water,payShow,VFEE,dset,waitShow,dphoto,YJPIC,buzz,MV,SV,dday,today2,EMO,emoImg,emojify,HOODIE_ADULT,HSH,loopPts,seamless,loopSrc,LAST,DIARY,ro,owned,VER,onVis,SLOTS,VENUES,ITEMS,LEVELS,VSET,VG,EMPTY,today,addWater,grow,canGrow,toNext,prog,next,BGS,STAGES,NAMES,SLOT,load,save,sync,venueOpen,bgOpen,reqText,reqOk,stageIdx,setWear,layers,sfx,bindTap,ctx};
 })();
+try{YG.goShowMsg=w=>{const n=w.n||"",p=/공연장$/.test(n)?n:n+" 무대",f=YG.VFEE[w.venue]||0;return f>0?`${p}에 가자! 공연할 물방울이 다 모였어 💧`:`${p}에 가자! 바로 공연할 수 있어 🎤`}}catch(e){}
