@@ -5,7 +5,7 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{height:100%;background:#2a221c;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;color:#4A362A;overflow:hidden}
 #ph{position:relative;height:100%;overflow:hidden;overflow:clip;background:#BFE0D4}
-#bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 #tod{position:absolute;inset:0;pointer-events:none;transition:background 2s}
 .dex{background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:12px}.dex h4{font-size:15px;display:flex;justify-content:space-between}.dex h4 b{color:#E07A9A}
 .dx{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:#6B4E38;margin-top:7px}.dx span{width:62px}.dx .bar{flex:1;margin:0}.dx em{font-style:normal;width:44px;text-align:right;color:#9A8066}
@@ -429,8 +429,10 @@ let lpT=0,lpDone=false;
 $("yg").addEventListener("pointerdown",()=>{lpDone=false;clearTimeout(lpT);lpT=setTimeout(()=>{lpDone=true;const nx=YG.next(S);
  say(!nx?"꿈의 무대까지 왔어! 고마워 💗":YG.waitShow(S)?(YG.water(S)>=(YG.VFEE[YG.waitShow(S).venue]||0)?YG.goShowMsg(YG.waitShow(S)):`💧 ${(YG.VFEE[YG.waitShow(S).venue]||0)-YG.water(S)}방울 더 모으면 ${YG.waitShow(S).n} 공연!`):YG.canGrow(S)?(YG.next(S).st>YG.stageIdx(S)?"자랄 준비 완료! 💧":"새 무대 열 준비 완료! 💧"):`${nx.venue?nx.n+" 열려면":YG.ro(nx.n)+" 자라려면"} 💧 ${YG.toNext(S)}방울 필요해!`);boing();YG.sfx("open");puff(["💧"],3)},550)});
 ["pointerup","pointercancel","pointerleave"].forEach(ev=>$("yg").addEventListener(ev,()=>clearTimeout(lpT)));
-tap($("yg"),()=>{if(BUR){digTap();return}if(G){growHit();return}if(lpDone)return;if(wakeUp())return;YG.sfx("poke");boing();talk();puff(S.wear.hand&&stage()>=3?["♪","♫"]:["💗","✨"],2);
- const sq=$("sq");if(sq){sq.style.display="";clearTimeout(sq._t);sq._t=setTimeout(()=>sq.style.display="none",450)}else{const si=$("stimg");if(si){const nn=si.dataset.n;si.src=IM(nn+"_sq");clearTimeout(si._t);si._t=setTimeout(()=>{if(si.isConnected)si.src=IM(nn)},450)}}S.pets++;YG.save(S)},true);
+const ygTap=()=>{if(BUR){digTap();return}if(G){growHit();return}if(lpDone)return;if(wakeUp())return;YG.sfx("poke");boing();talk();puff(S.wear.hand&&stage()>=3?["♪","♫"]:["💗","✨"],2);
+ const sq=$("sq");if(sq){sq.style.display="";clearTimeout(sq._t);sq._t=setTimeout(()=>sq.style.display="none",450)}else{const si=$("stimg");if(si){const nn=si.dataset.n;si.src=IM(nn+"_sq");clearTimeout(si._t);si._t=setTimeout(()=>{if(si.isConnected)si.src=IM(nn)},450)}}S.pets++;YG.save(S)};tap($("yg"),ygTap,true);
+// 빈 곳 터치: 안내창 아래 ~ 아래 버튼 위, 오른쪽 버튼 안쪽 어디든 연근이 반응
+(function(){const bg=$("bgimg");if(!bg)return;let lt=0;bg.addEventListener("click",e=>{try{const R=id=>{const el=$(id);return el&&el.offsetParent!==null?el.getBoundingClientRect():null};const g=R("grow")||R("top"),n=R("nav"),sd=R("side");const y=e.clientY,x=e.clientX;if(g&&y<g.bottom)return;if(n&&y>n.top)return;if(sd&&x>sd.left-4)return;const now=Date.now();if(now-lt<250)return;lt=now;ygTap()}catch(_){}})})();
 // 배경음
 const bgm=$("bgm");bgm.volume=.85;let bgB=null,bgS=null,bgWant=false;const BGEL=false;
 (function(){if(BGEL)return;const u=bgm.getAttribute("src")||"";const dec=buf=>{const ac=YG.ctx();if(!ac)return;try{const p=ac.decodeAudioData(buf,b=>{bgB=b;if(bgWant){bgm.pause();bgmOn()}},()=>{});if(p&&p.catch)p.catch(()=>{})}catch(e){}};
