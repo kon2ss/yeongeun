@@ -705,7 +705,7 @@ function endBoard(){const s=YG.load(),ALLC=[...new Set(YG.ITEMS.map(x=>x.id).con
  const grow=`<div class="eg"><div class="eg1"><img src="${IM("i_seedfull")}"><small>씨앗</small></div><b>›</b><div class="eg1"><img src="${IM("i_babyfull")}"><small>아기 연근이</small></div><b>›</b><div class="eg1 egb"><div class="egm">${me}</div><small>지금의 연근이</small></div></div>`;
  const vs=["busk","small","fest","hall","dome"],VN={busk:"거리",small:"작은 공연장",fest:"페스티벌",hall:"콘서트홀",dome:"돔"};
  const stamps=`<div class="ev">`+vs.map((v,k)=>`<div class="ev1${(s.shown||[]).includes(v)?" ok":""}" style="--r:${(k%2?2:-2)}deg"><img src="${IM("t_bg_"+v)}"><small>${VN[v]}</small></div>`).join("")+`</div>`;
- const g=[["i_drop","모은 물방울",(s.total||0).toLocaleString()],["i_costume","모은 코스튬",items+"/"+ALLC.length],["i_frame","열린 배경",YG.BGS.filter(g=>YG.bgOpen(g,s)).length+"개"],["i_camera","찍은 사진",(s.album||[]).length+"장"],["i_trophy","공연 횟수",Math.max(s.shows||0,(s.shown||[]).length)+"번"],["i_ticket","다녀온 공연장",(s.shown||[]).length+"곳"]];
+ const g=[["i_drop","모은 물방울",(s.total||0).toLocaleString()],["i_costume","모은 코스튬",items+"벌"],["i_frame","열린 배경",YG.BGS.filter(g=>YG.bgOpen(g,s)).length+"개"],["i_camera","찍은 사진",(s.album||[]).length+"장"],["i_lightstick","공연 횟수",Math.max(s.shows||0,(s.shown||[]).length)+"번"],["i_ticket","다녀온 공연장",(s.shown||[]).length+"곳"]];
  $("ehead").innerHTML=grow+stamps;
  $("egr").innerHTML=g.map(x=>`<div><img src="${IM(x[0])}"><b>${x[2]}</b><span>${x[1]}</span></div>`).join("");YG.emojify&&YG.emojify($("endb"));$("endb").classList.add("on");confetti();YG.sfx("unlock")}
 tap($("eBoth"),()=>{const s=YG.load();s.cast="both";YG.save(s);S=s;$("endb").classList.remove("on");run("dome")});
