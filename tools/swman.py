@@ -11,3 +11,12 @@ for f in names:
 js='const MAN='+json.dumps(man,separators=(',',':'))+';'
 s=re.sub(r'const MAN=\{.*?\};',lambda _:js,s,flags=re.S) if m else re.sub(r'const FILES=\[.*?\];',lambda _:js,s,flags=re.S)
 open('sw.js','w',encoding='utf-8').write(s);print(len(man),'files')
+# common.js 버전 꼬리표: 페이지마다 맞는 common.js를 폰 캐시에서 바로 꺼내 쓰게 함
+ch=hashlib.sha256(open('common.js','rb').read()).hexdigest()[:8]
+only=sys.argv[1:]  # 특정 html만 고칠 때
+for f in sorted(os.listdir('.')):
+    if not f.endswith('.html') or (only and f not in only): continue
+    h=open(f,encoding='utf-8').read()
+    h2=re.sub(r'src="common\.js(\?v=[0-9a-f]*)?"','src="common.js?v='+ch+'"',h)
+    if h2!=h: open(f,'w',encoding='utf-8').write(h2)
+print('common.js?v='+ch)
