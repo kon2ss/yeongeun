@@ -3,7 +3,7 @@ if(location.hostname==="yeongeun.pages.dev"){try{window.stop()}catch(e){}try{nav
 // 연근이 키우기 공통: 저장, 성장·해금 규칙, 캐릭터 레이어, 효과음
 (function(){
 
-(function(){try{const st=document.createElement("style");st.textContent="html:not(.duo) #top{right:14px!important}html:not(.duo) #quit{margin-right:0!important}html.duo #quit{margin-right:48px!important}";(document.head||document.documentElement).appendChild(st);const fx=()=>{try{const w=innerWidth,h=innerHeight;document.documentElement.classList.toggle("duo",w>=376&&w<=380&&h/w<1.9)}catch(e){}};fx();addEventListener("resize",fx);addEventListener("orientationchange",()=>setTimeout(fx,350))}catch(e){}})();
+(function(){try{const st=document.createElement("style");st.textContent="html:not(.duo) #top{right:14px!important}html:not(.duo) #grow{right:14px!important}html:not(.duo) #quit{margin-right:0!important}html.duo #quit{margin-right:48px!important}";(document.head||document.documentElement).appendChild(st);const fx=()=>{try{const w=innerWidth,h=innerHeight;document.documentElement.classList.toggle("duo",w>=376&&w<=380&&h/w<1.9)}catch(e){}};fx();addEventListener("resize",fx);addEventListener("orientationchange",()=>setTimeout(fx,350))}catch(e){}})();
 (function(){try{document.addEventListener("scroll",e=>{const t=e.target;if(t&&t.nodeType===1&&t.scrollLeft&&t.matches&&t.matches(".modal,#shopIn,#tut,#morning,#svBox,#a2g,#acm,#mdm,#psm,#unlm,#resP,#ask,#endb,#ov,#wake"))t.scrollLeft=0},true)}catch(e){}})();
 const VER="v3.9.103";
 const SLOTS=[["head","머리"],["face","얼굴"],["neck","목장식"],["clothes","상의"],["legs","하의"],["hand","손"]];
