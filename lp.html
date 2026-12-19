@@ -41,7 +41,7 @@ html,body{height:100%;background:#1a120c;font-family:-apple-system,"Apple SD Got
 #crate .wood{position:absolute;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 4px);height:150px;z-index:-1;border-radius:12px 12px 16px 16px;background:repeating-linear-gradient(90deg,rgba(0,0,0,0) 0 38px,rgba(0,0,0,.08) 38px 40px),linear-gradient(180deg,#B07A47,#8A5A31);box-shadow:inset 0 3px 0 rgba(255,220,170,.35),inset 0 -5px 0 rgba(0,0,0,.2),0 -2px 14px rgba(0,0,0,.4)}
 
 #crate h5{position:absolute;left:20px;top:-2px;z-index:1;font-size:12px;font-weight:800;color:#FFE0B5;opacity:.85;text-shadow:0 1px 4px #000}
-#rail{position:absolute;left:8px;right:8px;top:24px;bottom:calc(env(safe-area-inset-bottom) + 8px);display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;padding:6px 18px 0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#rail{position:absolute;left:8px;right:8px;top:12px;bottom:calc(env(safe-area-inset-bottom) + 8px);display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;padding:18px 18px 0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 #rail::-webkit-scrollbar{display:none}
 .sl{flex:none;width:92px;height:118px;position:relative;transition:transform .2s}
 .sl .cv{position:absolute;left:0;top:0;width:92px;height:92px;border-radius:5px;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.15)}
@@ -212,7 +212,7 @@ function grain(B,pos,dt,el){const c=LAC;if(!c||!B)return;const fw=dt>=0,buf=fw?B
  const up=e=>{if(!SC)return;const s=SC;SC=null;const cv=rec.querySelector("canvas");try{au.currentTime=s.pos}catch(_){}const r=((s.rot%360)+360)%360;cv.style.transform="";cv.style.animationDelay=(-(r/360)*1.8)+"s";if(s.wasPlay){rec.classList.add("spin");rec.classList.remove("pz");const q=au.play();if(q&&q.catch)q.catch(()=>{})}else{rec.classList.add("spin","pz")}};
  rec.addEventListener("pointerup",up);rec.addEventListener("pointercancel",up)})();
 
-function lay(){const n=$("now"),t=$("tt"),c=$("crate");const top=n.offsetTop+n.offsetHeight+12,bot=c.offsetTop-8;t.style.top=Math.max(top,(top+bot)/2-t.offsetHeight/2)+"px"}addEventListener("resize",lay);render();lay();setTimeout(lay,300);
+function lay(){const n=$("now"),t=$("tt"),c=$("crate");const top=n.offsetTop+n.offsetHeight+12,bot=c.offsetTop-8;t.style.width="";const av=bot-top;if(t.offsetHeight>av&&av>60)t.style.width=Math.floor(av*837/699)+"px";t.style.top=Math.max(top,(top+bot)/2-t.offsetHeight/2)+"px"}addEventListener("resize",lay);render();lay();setTimeout(lay,300);
 </script>
 <script>if(/^https?:/.test(location.protocol)&&"serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}</script>
 </body></html>
