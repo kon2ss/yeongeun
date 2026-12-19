@@ -89,7 +89,7 @@ html,body{height:100%;background:#1a120c;font-family:-apple-system,"Apple SD Got
 <div id="crate"><h5>LP 서랍</h5><div id="empty"></div><div class="wood"></div><div id="rail"></div></div>
 </div><div id="fly"></div>
 <audio id="au" preload="none" playsinline></audio>
-<script src="common.js?v=eaffee01"></script>
+<script src="common.js?v=38c807cd"></script>
 <script>
 const $=i=>document.getElementById(i);
 const SONGS=[
@@ -100,7 +100,7 @@ const SONGS=[
  {id:"dome",f:"m_dome",l:4,t:"우리가 만든 별바다",v:"dome",st:{k:"black"}},
  {id:"finale",f:"m_finale",l:5,t:"끝까지, 함께",sub:"엔딩곡",st:{k:"black"}},
  {id:"t0",f:"m_t0",l:6,t:"파도가 박자를 맞춰",ti:0,st:{k:"marble",c:["#2E6FA8","#EAF4FA","#5CB8C9","#1C4C7A"]}},
- {id:"t1",f:"m_t1",l:7,t:"조용히 넘기는 페이지",ti:1,st:{k:"solid",c:["#E8D9BC"]}},
+ {id:"t1",f:"m_t1",l:7,t:"조용히 넘기는 페이지",ti:1,st:{k:"marble",c:["#24305E","#E8D9BC","#3E4C85","#F3EAD8"]}},
  {id:"t2",f:"m_t2",l:8,t:"Bookmark",ti:2,st:{k:"clear",c:["#C0702C"]}},
  {id:"t3",f:"m_t3",l:9,t:"모닥불 코드",ti:3,st:{k:"splat",c:["#2F5A3A","#F29A3A","#FFD45C","#F6EBD0"]}},
  {id:"t4",f:"m_t4",l:10,t:"빗소리 반주",ti:4,st:{k:"marble",c:["#55657A","#B9C7D6","#2E3B4C","#E6EEF5"]}},
@@ -128,6 +128,7 @@ function disc(x,cb){if(DC[x.id]){cb(DC[x.id]);return}const N=480,c=document.crea
  {let q=0;for(let rr=R*.37;rr<R*.97;rr+=2.2,q++){g.strokeStyle=q%2?"rgba(255,255,255,.035)":"rgba(0,0,0,.14)";g.lineWidth=1.1;g.beginPath();g.arc(R,R,rr,0,Math.PI*2);g.stroke()}}
  [[.365,.35],[.62,.22],[.8,.22]].forEach(([f,a])=>{g.strokeStyle="rgba(0,0,0,"+a+")";g.lineWidth=3;g.beginPath();g.arc(R,R,R*f,0,Math.PI*2);g.stroke()});
  g.restore();
+ g.strokeStyle="rgba(255,240,215,.55)";g.lineWidth=R*.018;g.beginPath();g.arc(R,R,R*.985,0,Math.PI*2);g.stroke();
  const im=new Image();im.onload=()=>{g.save();g.beginPath();g.arc(R,R,R*.34,0,Math.PI*2);g.clip();g.drawImage(im,R-R*.34,R-R*.34,R*.68,R*.68);g.restore();g.fillStyle="#e8e1d4";g.beginPath();g.arc(R,R,R*.035,0,7);g.fill();g.fillStyle="#2a241c";g.beginPath();g.arc(R,R,R*.022,0,7);g.fill();DC[x.id]=c.toDataURL("image/png");cb(DC[x.id])};im.src="lp_l"+String(x.l).padStart(2,"0")+".webp"}
 let LAC=null;function lac(){try{if(!LAC)LAC=new(window.AudioContext||window.webkitAudioContext)();if(LAC.state!=="running")LAC.resume()}catch(e){}return LAC}let _lpH=0;document.addEventListener("visibilitychange",()=>{if(document.hidden){_lpH=_lpH||Date.now()}else{const aw=_lpH?Date.now()-_lpH:0;_lpH=0;if(aw>300&&LAC){try{LAC.close()}catch(e){}LAC=null}}});["touchend","click"].forEach(ev=>document.addEventListener(ev,()=>{if(document.hidden)return;const c=lac();try{if(c&&!c.__ul){const b=c.createBuffer(1,1,22050),n=c.createBufferSource();n.buffer=b;n.connect(c.destination);n.start(0);c.__ul=1}}catch(e){}},{capture:true,passive:true}));
 function sOn(){try{return YG.load().sfx!==false}catch(e){return true}}
