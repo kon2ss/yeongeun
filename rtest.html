@@ -259,10 +259,10 @@ try{if(!localStorage.getItem("rtTut2")){localStorage.setItem("rtTut2","1");setTi
 .cxT{position:relative;width:230px;height:200px;display:flex;align-items:center;justify-content:center}
 .cxI{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 6px 14px rgba(40,10,50,.45))}
 .cxI.rd,.cxI.pl{width:300px}.cxI.nm{width:190px}
-.cxI.in{animation:cxIn .5s cubic-bezier(.3,1.7,.5,1) both}@keyframes cxIn{0%{transform:translate(-50%,-50%) translateY(-40px) scale(.3) rotate(-8deg);opacity:0}100%{transform:translate(-50%,-50%);opacity:1}}
-.cxI.nin{animation:cxNi .42s cubic-bezier(.3,1.9,.5,1) both}@keyframes cxNi{0%{transform:translate(-50%,-50%) scale(.2) rotate(-25deg);opacity:0}100%{transform:translate(-50%,-50%);opacity:1}}
-.cxI.out{animation:cxOut .28s ease-in forwards}@keyframes cxOut{to{transform:translate(-50%,-50%) scale(1.5);opacity:0}}
-.cxI.st{animation:cxSt .5s cubic-bezier(.3,1.8,.5,1) both}@keyframes cxSt{0%{transform:translate(-50%,-50%) scale(2.3) rotate(8deg);opacity:0}60%{transform:translate(-50%,-50%) scale(.92) rotate(-2deg);opacity:1}100%{transform:translate(-50%,-50%)}}
+.cxI.in{animation:cxIn .3s cubic-bezier(.3,1.5,.5,1) both}@keyframes cxIn{0%{transform:translate(-50%,-50%) scale(.7);opacity:0}100%{transform:translate(-50%,-50%);opacity:1}}
+.cxI.nin{animation:cxNi .3s cubic-bezier(.3,1.5,.5,1) both}@keyframes cxNi{0%{transform:translate(-50%,-50%) scale(.7);opacity:0}100%{transform:translate(-50%,-50%);opacity:1}}
+.cxI.out{animation:cxOut .18s ease-in forwards}@keyframes cxOut{to{transform:translate(-50%,-50%) scale(.92);opacity:0}}
+.cxI.st{animation:cxSt .3s cubic-bezier(.3,1.5,.5,1) both}@keyframes cxSt{0%{transform:translate(-50%,-50%) scale(.7);opacity:0}100%{transform:translate(-50%,-50%);opacity:1}}
 .cxR{position:absolute;left:50%;top:55%;width:130px;height:130px;margin:-65px;border-radius:50%;border:5px solid var(--rc,#ffb3dc);box-shadow:0 0 18px var(--rc,#ffb3dc);animation:cxRg .7s ease-out forwards;pointer-events:none}@keyframes cxRg{from{transform:scale(.8);opacity:1}to{transform:scale(2.3);opacity:0}}
 .cxC{position:absolute;left:50%;top:50%;width:10px;height:14px;margin:-7px -5px;border-radius:3px;background:var(--c);animation:cxCf 1s cubic-bezier(.2,.7,.4,1) forwards;pointer-events:none}@keyframes cxCf{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--rt));opacity:0}}`;
 const st=document.createElement("style");st.textContent=css;(document.head||document.documentElement).appendChild(st);
