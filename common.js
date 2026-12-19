@@ -63,7 +63,7 @@ const DIARY={
  hall:{t:"콘서트홀",a:"객석 불이 꺼지자 무대만 환하게 빛났다.\n첫 음이 울리자 홀 전체가 숨을 죽였다.\n여기까지 오다니, 가슴이 벅찼다.",
   b:"객석 불이 꺼지자 무대만 환하게 빛났다.\n첫 음이 울리자 홀 전체가 숨을 죽였다.\n버스킹 때부터 지켜본 무대라 내 일처럼 벅찼다."},
  dome:{t:"돔 공연장",a:"불빛이 바다처럼 반짝였다.\n마지막 곡이 끝나도 그 빛은 오래 꺼지지 않았다.\n작은 거리에서 여기까지, 꼭 하루 같았다.\n오늘을 평생 기억할 거야.",
-  b:"불빛이 바다처럼 반짝였다.\n마지막 곡이 끝나도 그 빛은 오래 꺼지지 않았다.\n작은 거리에서 여기까지, 꼭 하루 같았다.\n그 길 내내 나는 객석에서\n작은 불빛 하나를 들고 있었다."}};
+  b:"불빛이 바다처럼 반짝였다.\n마지막 곡이 끝나도 그 빛은 오래 꺼지지 않았다.\n작은 거리에서 여기까지, 꼭 하루 같았다.\n나 또한 그 길 위에서\n같이 공연하는 마음으로 응원했었다."}};
 function dset(el,s,k,noHl){if(k==null)k=s.length;const E=x=>x.replace(/&/g,"&amp;").replace(/</g,"&lt;"),i=s.lastIndexOf("\n"),F=s.split("\n");let pos=0;el.innerHTML=F.map((t,j)=>{const st=pos;pos+=t.length+1;const n=Math.max(0,Math.min(t.length,k-st)),a=E(t.slice(0,n)),rest=t.slice(n),hl=!noHl&&i>=0&&k>i&&j===F.length-1;return '<span class="ln">'+(hl?'<span class="hl">'+a+"</span>":a)+(rest?'<span style="visibility:hidden">'+E(rest)+"</span>":"")+"</span>"}).join("")}
 function dday(s,k){const v=(s.sd||{})[k];const d=v?new Date(v+"T12:00:00"):new Date();return d.getFullYear()+"년 "+(d.getMonth()+1)+"월 "+d.getDate()+"일 "+"일월화수목금토"[d.getDay()]+"요일"}
 function today2(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
