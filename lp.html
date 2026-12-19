@@ -147,7 +147,7 @@ const SLV=["#E9D6B8","#C9D9E0","#F2C9C9","#3B2A4A","#1F2236","#2A1F2F","#BFDCEB"
 const au=$("au");let cur=-1,busy=false,TAPT=0;
 function tap(el,f){let u=false,sx=0,sy=0,mv=false;el.addEventListener("touchstart",e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;mv=false},{passive:true});el.addEventListener("touchmove",e=>{const t=e.touches[0];if(Math.abs(t.clientX-sx)>10||Math.abs(t.clientY-sy)>10)mv=true},{passive:true});el.addEventListener("touchend",e=>{u=true;if(mv)return;e.preventDefault();g(e)});el.addEventListener("click",e=>{if(!u)g(e);u=false});function g(e){const n=Date.now();if(n-TAPT<380)return;TAPT=n;f(e)}}
 function render(){S=YG.load();const seen=S.lpSeen||[];let n=0,h="";SONGS.forEach((x,i)=>{const ok=okOf(x);if(ok)n++;if(!ok&&x.ti!=null&&!S.ending&&!S.dev&&!S.allOpen)return;h+=`<div class="sl${ok?"":" lk"}${i===cur?" on":""}" data-i="${i}"><div class="cv" style="background:${SLV[i]}"><img src="lp_c${String(x.l).padStart(2,"0")}.webp" alt=""></div>${ok&&!seen.includes(x.id)?'<span class="nw">NEW</span>':""}<small>${ok?x.t:"아직 못 모은 LP"}</small></div>`});
- $("rail").innerHTML=h;$("cnt").textContent=n+" / "+(S.ending||S.dev||S.allOpen?16:6);$("empty").style.display=n?"none":"block";
+ $("rail").innerHTML=h;$("cnt").textContent=n+" / "+(S.ending||S.dev||S.allOpen?SONGS.length:6);$("empty").style.display=n?"none":"block";
  $("rail").querySelectorAll(".sl").forEach(el=>tap(el,()=>{const i=+el.dataset.i;if(!okOf(SONGS[i])){try{YG.sfx("lock")}catch(e){}return}pick(i,el)}))}
 const fmt=t=>!isFinite(t)?"0:00":Math.floor(t/60)+":"+String(Math.floor(t%60)).padStart(2,"0");
 const ARM_REST=-8,ARM_A=24,ARM_B=37;
