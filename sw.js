@@ -4,7 +4,7 @@ const AC="yg-assets";const KEY=f=>"/"+f+"?h="+MAN[f];
 self.addEventListener("install",e=>{self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==AC)await caches.delete(k);try{const c=await caches.open(AC);const ok=new Set(Object.keys(MAN).map(KEY));for(const r of await c.keys()){const u=new URL(r.url);if(!ok.has(u.pathname+u.search))await c.delete(r)}}catch(_){}await self.clients.claim()})())});
 let pre=null;self.addEventListener("message",e=>{if(e.data!=="precache"||pre)return;pre=(async()=>{const c=await caches.open(AC);for(const f of Object.keys(MAN)){try{const k=KEY(f);if(!(await c.match(k))){const r=await fetch(f,{cache:"no-cache"});if(r.ok&&!r.redirected)await c.put(k,r)}}catch(_){}}})();e.waitUntil(pre)});
-self.addEventListener("fetch",e=>{const q=e.request,u=new URL(q.url);if(q.method!=="GET"||u.origin!==location.origin||q.mode==="navigate"||u.pathname.startsWith("/api/")||/ver\.json$/.test(u.pathname))return;
+self.addEventListener("fetch",e=>{const q=e.request,u=new URL(q.url);if(q.method!=="GET"||u.origin!==location.origin||q.mode==="navigate"||u.pathname.startsWith("/api/")||/ver\.json$/.test(u.pathname)||q.headers.get("range"))return;
  if(/\.(js|html)$/.test(u.pathname)||u.pathname==="/"||!/\.[a-z0-9]+$/i.test(u.pathname))return;
  let f;try{f=decodeURIComponent(u.pathname.slice(1))}catch(_){f=u.pathname.slice(1)}if(!MAN[f])return;
  e.respondWith((async()=>{const c=await caches.open(AC),k=KEY(f);const m=await c.match(k);if(m)return m;const r=await fetch(q);if(r&&r.ok&&r.status===200&&!r.redirected&&!q.headers.get("range"))c.put(k,r.clone());return r})())});
