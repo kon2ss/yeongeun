@@ -108,7 +108,8 @@ const SONGS=[
  {id:"t6",f:"m_t6",l:12,t:"앙코르를 외쳐",ti:6,st:{k:"marble",c:["#F59AC0","#FFE38A","#9CD7F5","#FFFFFF"]}},
  {id:"t7",f:"m_t7",l:13,t:"엔딩 크레딧",ti:7,st:{k:"solid",c:["#8E1C2C"]}},
  {id:"t8",f:"m_t8",l:14,t:"배 떠나기 전 한 곡",ti:8,st:{k:"clear",c:["#3FB6B0"]}},
- {id:"t9",f:"m_t9",l:15,t:"다시, 그 거리에서",ti:9,st:{k:"half",c:["#111014","#B49AE6"]}}];
+ {id:"t9",f:"m_t9",l:15,t:"다시, 그 거리에서",ti:9,st:{k:"half",c:["#111014","#B49AE6"]}},
+ {id:"t10",f:"m_t10",l:16,t:"한 번 더, 앙코르",ti:10,st:{k:"splat",c:["#2A1B4E","#FFD45C","#F59AC0","#FFFFFF"]}}];
 let S=YG.load();
 function subOf(x){if(x.sub)return x.sub;if(x.v){const V=YG.VENUES.find(z=>z.id===x.v);return (V?V.name:"")+" 공연곡"}const T=YG.TOUR[x.ti];return "앙코르 투어 Day "+(x.ti+1)+" · "+(T?T.c:"")}
 function okOf(x){const sh=S.shown||[],td=((S.tour||{}).done)||[];if(S.dev||S.allOpen||S.tourAll)return true;if(x.v)return sh.includes(x.v);if(x.id==="finale")return !!S.ending;return td.includes(x.ti)}
@@ -142,7 +143,7 @@ function lsx(k){if(!sOn())return;const c=lac();if(!c)return;const t=c.currentTim
  else if(k==="drop"){tone(2200,.02,.04);const s=c.createBufferSource(),b=c.createBuffer(1,c.sampleRate*1.2|0,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()<.0009?(Math.random()*2-1)*.9:0)+(Math.random()*2-1)*.012;s.buffer=b;const fl=c.createBiquadFilter();fl.type="highpass";fl.frequency.value=1200;const gg=c.createGain();gg.gain.setValueAtTime(.35,t);gg.gain.exponentialRampToValueAtTime(.0001,t+1.2);s.connect(fl);fl.connect(gg);gg.connect(o);s.start(t)}
  else if(k==="lift"){tone(1700,.025,.03);noise(.3,500,2,.02,.05,.2,"bandpass")}}
 document.addEventListener("pointerdown",()=>lac(),{capture:true,once:true});
-const SLV=["#E9D6B8","#C9D9E0","#F2C9C9","#3B2A4A","#1F2236","#2A1F2F","#BFDCEB","#EADFC8","#D9B48A","#3E5A44","#A7B4C4","#1D2650","#F7D3E3","#5C1622","#BDE6E2","#2D2738"];
+const SLV=["#E9D6B8","#C9D9E0","#F2C9C9","#3B2A4A","#1F2236","#2A1F2F","#BFDCEB","#EADFC8","#D9B48A","#3E5A44","#A7B4C4","#1D2650","#F7D3E3","#5C1622","#BDE6E2","#2D2738","#2A1B4E"];
 const au=$("au");let cur=-1,busy=false,TAPT=0;
 function tap(el,f){let u=false,sx=0,sy=0,mv=false;el.addEventListener("touchstart",e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;mv=false},{passive:true});el.addEventListener("touchmove",e=>{const t=e.touches[0];if(Math.abs(t.clientX-sx)>10||Math.abs(t.clientY-sy)>10)mv=true},{passive:true});el.addEventListener("touchend",e=>{u=true;if(mv)return;e.preventDefault();g(e)});el.addEventListener("click",e=>{if(!u)g(e);u=false});function g(e){const n=Date.now();if(n-TAPT<380)return;TAPT=n;f(e)}}
 function render(){S=YG.load();const seen=S.lpSeen||[];let n=0,h="";SONGS.forEach((x,i)=>{const ok=okOf(x);if(ok)n++;if(!ok&&x.ti!=null&&!S.ending&&!S.dev&&!S.allOpen)return;h+=`<div class="sl${ok?"":" lk"}${i===cur?" on":""}" data-i="${i}"><div class="cv" style="background:${SLV[i]}"><img src="lp_c${String(x.l).padStart(2,"0")}.webp" alt=""></div>${ok&&!seen.includes(x.id)?'<span class="nw">NEW</span>':""}<small>${ok?x.t:"아직 못 모은 LP"}</small></div>`});
