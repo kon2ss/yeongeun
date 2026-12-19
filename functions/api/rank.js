@@ -36,9 +36,11 @@ export async function onRequestPost({request,env:E0}){const RL=await relay(reque
  if(b.score!=null){
   const sc=Math.floor(+b.score),dur=+b.dur,ph=Math.floor(+b.ph||0);
   if(!(sc>0&&sc<1e6&&dur>=5&&dur<=7200&&ph>=0&&ph<=8))return J({err:"range"},400);
-  if(sc>dur*60+500)return J({err:"fast"},400);
+  // 실측: 잘하는 자동 플레이가 실제 1초에 물방울 약 3개 → 넉넉히 1초 12개 + 미션·보스 보너스 600까지만 인정
+  if(sc>dur*12+600)return J({err:"fast"},400);
+  // 한 판이 dur초 걸렸으면 직전 기록 뒤 최소 그만큼(80%)은 지나야 함 (최소 8초)
   const last=await env.DB.prepare("SELECT MAX(t) t FROM sc WHERE uid=?").bind(uid).first();
-  if(last&&last.t&&now-last.t<8000)return J({err:"often"},429);
+  if(last&&last.t&&now-last.t<Math.max(8000,dur*800))return J({err:"often"},429);
   const has=await env.DB.prepare("SELECT 1 FROM us WHERE uid=?").bind(uid).first();if(!has)return J({err:"noname"},400);
   await env.DB.prepare("INSERT INTO sc(uid,score,wk,t) VALUES(?,?,?,?)").bind(uid,sc,week(now),now).run()}
  const [d,w,a]=await Promise.all([board(env.DB,uid,"day",now),board(env.DB,uid,"week",now),board(env.DB,uid,"all",now)]);return J({ok:1,day:d,week:w,all:a,reset:nextMon(now)})}
