@@ -924,6 +924,7 @@ tap($("bye"),()=>{$("bye").classList.remove("on");intro()});
 // 코스튬 그림 미리 받아 두기 (처음 열 때 늦게 뜨는 문제)
 setTimeout(()=>{try{const ids=Object.keys(YG.NAMES||{}),got=new Set(S.got||[]);const q=[];ids.forEach(id=>q.push("t_"+id));ids.filter(id=>got.has(id)).forEach(id=>{q.push(id);if((YG.SLOT||{})[id]==="legs")q.push(id+"_hd");if((YG.HSH||[]).includes(id))q.push(id+"_h")});window._pre=[];let i=0;const step=()=>{for(let k=0;k<6&&i<q.length;k++,i++){const m=new Image();m.decoding="async";m.src=IM(q[i]);window._pre.push(m)}if(i<q.length)setTimeout(step,120)};step()}catch(e){}},2500);
 
+setTimeout(()=>{try{if(sessionStorage.getItem("ygOpenTour")){sessionStorage.removeItem("ygOpenTour");if(typeof openSheet==="function")openSheet("tour")}}catch(e){}},650);
 // 홈 빈 화면을 눌러도 연근이를 누른 것처럼
 try{$("ph").addEventListener("click",e=>{if(e._yg)return;const t=e.target;if(!t||t.closest("button,a,input,select,label,#top,#grow,#nav,#side,#bub,#yg,.chip,.modal,#diary,#sheet,#shBody,#intro,#wake,#tut,#point,#cfg,.sheet,[data-sfx]"))return;if(curSheet||busyUI())return;const ev=new MouseEvent("click",{bubbles:true});ev._yg=1;$("yg").dispatchEvent(ev)})}catch(e){}
 </script></body></html>
