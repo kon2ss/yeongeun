@@ -355,6 +355,15 @@ html,body{overscroll-behavior:none;overflow:hidden;height:100%;width:100%;positi
 #lastS.stick .ls1{opacity:1;animation:lsW 2.4s ease-in-out infinite alternate}
 #lastS.mid .ls1{top:50%}
 #lastS.off .ls1{animation:none;transform:none}#lastS.off .ls1 img{filter:brightness(.18) saturate(.3)}#lastS.off .ls1::after{opacity:0;animation:none}
+#lastS.iris .pin{width:34vmin;height:34vmin}#lastS.dark .pin{width:0;height:0;transition:width 1.6s ease-in,height 1.6s ease-in}#lastS.dark .ly,#lastS.dark .lb{opacity:0;transition:opacity 1.4s}
+#lastS .ls1{top:69%;z-index:3;transition:opacity 1s,top 3.2s cubic-bezier(.45,0,.3,1)}#lastS.stick .ls1{opacity:1;animation:lsW2 .9s ease-in-out infinite alternate}@keyframes lsW2{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+#lastS.mid .ls1{top:50%}
+#lastS .lsx{position:absolute;width:var(--w);height:calc(var(--w)*1.9);margin:calc(var(--w)*-.95) 0 0 calc(var(--w)*-.5);opacity:0;transform-origin:50% 100%;transition:opacity .5s;z-index:2}
+#lastS .lsx img{width:100%;height:100%;object-fit:contain;filter:brightness(.12) saturate(.2);transition:filter .35s}
+#lastS .lsx.on img{filter:brightness(1.12)}
+#lastS .lsx::after{content:"";position:absolute;left:50%;top:22%;width:300%;height:160%;margin:-80% 0 0 -150%;border-radius:50%;background:radial-gradient(circle,var(--c),transparent 65%);opacity:0;transition:opacity .4s}
+#lastS .lsx.on::after{opacity:.55}#lastS .lsx.sh{opacity:1}#lastS .lsx.on{animation:lsW2 var(--d) ease-in-out infinite alternate}
+#lastS .fd{position:absolute;inset:0;background:#000;opacity:0;z-index:8;pointer-events:none;transition:opacity 4s ease-in}#lastS.fade .fd{opacity:1}
 @keyframes lsW{0%{transform:rotate(-12deg)}100%{transform:rotate(12deg)}}@keyframes lsG{0%{opacity:.6;transform:scale(.9)}100%{opacity:1;transform:scale(1.1)}}
 .ev{position:relative}.ev::before{content:"";position:absolute;left:9%;right:9%;top:31px;border-top:3px dashed #D9B99A;z-index:0}.ev1{z-index:1;opacity:1!important}
 .c10 #yj.play{animation:hopY .62s cubic-bezier(.3,.7,.4,1) infinite}.c30 #yj.play{animation-duration:.46s}.c10 #yj.play::after{animation:hopS .62s cubic-bezier(.3,.7,.4,1) infinite}.c30 #yj.play::after{animation-duration:.46s}
@@ -693,18 +702,22 @@ function finale(){const C=SET.dome,b=60000/C.bpm;S=YG.load();{const s0=YG.load()
 }
 // 엔딩 마지막 장면: 객석에 혼자 선 연근이 → 핀 조명이 점점 작아지며 암전 → 응원봉 하나 켜짐
 function lastScene(done){let fired=false;const go=()=>{if(fired)return;fired=true;try{L.remove()}catch(_){}done&&done()};
- const L=document.createElement("div");L.id="lastS";L.innerHTML=`<img class="lb" src="${IM(SET.dome.bg)}" alt=""><div class="ly"><img src="${IM("pose_calm")}" alt=""></div><i class="pin"></i><div class="ls1"><img src="${IM("i_lightstick")}" alt=""></div>`;document.body.appendChild(L);
+ const L=document.createElement("div");L.id="lastS";L.innerHTML=`<img class="lb" src="${IM(SET.dome.bg)}" alt=""><div class="ly"><img src="${IM("pose_calm")}" alt=""></div><i class="pin"></i><div class="ls1"><img src="${IM("i_lightstick")}" alt=""></div><i class="fd"></i>`;document.body.appendChild(L);
  const y=L.querySelector(".ly img"),pin=L.querySelector(".pin");
  requestAnimationFrame(()=>L.classList.add("on"));
  try{playB("aMur",.25)}catch(_){}
  setTimeout(()=>{try{y.src=IM("pose_wave")}catch(_){}},2600);setTimeout(()=>{try{y.src=IM("pose_calm")}catch(_){}},4200);
  setTimeout(()=>L.classList.add("iris"),5000);
- setTimeout(()=>{L.classList.add("dark");try{YG.sfx("chime")}catch(_){}},9200);
- setTimeout(()=>L.classList.add("stick"),9600);
- setTimeout(()=>L.classList.add("mid"),11200);
- setTimeout(()=>{L.classList.add("off");try{if(ac&&S.sfx!==false){const t=ac.currentTime,V=YG.SV();[0,.045].forEach((d,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type="square";o.frequency.value=i?1400:2200;g.gain.setValueAtTime(.18*V,t+d);g.gain.exponentialRampToValueAtTime(.001,t+d+.03);o.connect(g);g.connect(OUT||ac.destination);o.start(t+d);o.stop(t+d+.04)})}}catch(_){}},14800);
- setTimeout(()=>L.classList.add("out"),16400);
- setTimeout(go,17800)}
+ setTimeout(()=>{L.classList.add("stick");try{YG.sfx("chime")}catch(_){}},6800);
+ setTimeout(()=>L.classList.add("dark"),9600);
+ setTimeout(()=>L.classList.add("mid"),11000);
+ setTimeout(()=>{const W=innerWidth,H=innerHeight,C=["#FF8FD0","#B79BFF","#8FE8C8","#FFB3E0","#C9A8FF"],IMG=["ls_pink","ls_purple","ls_mint","i_lightstick"],P=[];const cols=Math.max(5,Math.round(W/62)),rows=Math.max(8,Math.round(H/86));
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const x=(c+.5+(Math.random()-.5)*.6+(r%2?.25:-.25))/cols*W,y=(r+.5+(Math.random()-.5)*.5)/rows*H,dx=x-W/2,dy=y-H/2,d=Math.hypot(dx,dy);if(d<70)continue;P.push({x,y,d})}
+  P.sort((a,b)=>a.d-b.d+(Math.random()-.5)*60);const N=P.length,TT=6200;
+  P.forEach((q,i)=>{const e=document.createElement("div"),w=Math.round(26+Math.min(1,q.d/(H*.6))*20+Math.random()*8),k=i%IMG.length;e.className="lsx";e.style.cssText=`left:${q.x}px;top:${q.y}px;--w:${w}px;--c:${C[k%C.length]};--d:${(.7+Math.random()*.5).toFixed(2)}s;animation-delay:${(-Math.random()).toFixed(2)}s`;e.innerHTML=`<img src="${IM(IMG[k])}" alt="">`;L.appendChild(e);
+   const t=Math.pow(i/N,.62)*TT;setTimeout(()=>{e.classList.add("sh");setTimeout(()=>{e.classList.add("on");if(i%9===0)try{YG.sfx("sparkle",true)}catch(_){}},180)},t)})},13800);
+ setTimeout(()=>{L.classList.add("fade")},21500);
+ setTimeout(go,26000)}
 function endBoard(){const s=YG.load(),ALLC=[...new Set(YG.ITEMS.map(x=>x.id).concat(YG.SHOP.map(x=>x.id)))],items=new Set(YG.owned(s).filter(x=>ALLC.includes(x))).size;
  const me=YG.layers(3,Object.assign({head:"",face:"",neck:"",hand:"",clothes:"",legs:""},s.wear||{})).filter(n=>!["SF","MOUTH","SQ"].includes(n)).map(n=>`<img src="${IM(n)}">`).join("");
  const grow=`<div class="eg"><div class="eg1"><img src="${IM("i_seedfull")}"><small>씨앗</small></div><b>›</b><div class="eg1"><img src="${IM("i_babyfull")}"><small>아기 연근이</small></div><b>›</b><div class="eg1 egb"><div class="egm">${me}</div><small>지금의 연근이</small></div></div>`;
