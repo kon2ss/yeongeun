@@ -434,9 +434,9 @@ const BOSSES=[
  {e:"boss_storm",q:"번쩍이는 곳을 조심해!",n:"천둥 구름",h:["i_bolt","i_hail"],p:"warn",m:{fx:{r:1.08,dr:2.4},bpm:160,root:52,w:"sawtooth",sc:[0,3,5,6,7,10]}},
  {e:"boss_whale",q:"오로라 물결 타고 간다~",n:"오로라 고래",h:["i_aurora","i_starfish"],p:"wave",m:{fx:{r:.93,lp:2800,ec:.3},bpm:118,root:59,w:"triangle",sc:[0,2,3,7,9]}},
  {e:"boss_ufo",q:"빔 발사 준비!",n:"우주선 대장",h:["i_alien","i_meteor"],p:"beam",m:{fx:{r:1.12,hp:280,dr:1.6},bpm:168,root:58,w:"sawtooth",sc:[0,1,3,5,6,8]}}];
-let BM=null;let BOSSAB=null,BOSSB=null;try{fetch("boss_bgm.mp3").then(r=>r.arrayBuffer()).then(b=>{BOSSAB=b}).catch(()=>{})}catch(e){}
-function bossPrep(){try{if(BOSSB||!BOSSAB)return;const c=YG.ctx();if(!c)return;const ab=BOSSAB;BOSSAB=null;const ok=x=>{BOSSB=x},p=c.decodeAudioData(ab,ok,()=>{});if(p&&p.then)p.then(ok).catch(()=>{})}catch(e){}}
-function bossMusic(m){window._bmArg=m;bossMusicStop();if(muted)return;const c=YG.ctx();if(!c)return;
+let BM=null;let BOSSAB=null,BOSSB=null;try{fetch("boss_bgm.mp3").then(r=>r.arrayBuffer()).then(b=>{BOSSAB=b;try{bossPrep()}catch(_){}}).catch(()=>{})}catch(e){}
+function bossPrep(){try{if(BOSSB||!BOSSAB)return;const c=YG.ctx();if(!c)return;const ab=BOSSAB;BOSSAB=null;const ok=x=>{if(BOSSB)return;BOSSB=x;try{YG.loopSrc(c,x,"boss")}catch(_){}try{if(BM&&BM.iv&&!muted)bossMusic(window._bmArg)}catch(_){}},p=c.decodeAudioData(ab,ok,()=>{});if(p&&p.then)p.then(ok).catch(()=>{})}catch(e){}}
+function bossMusic(m){window._bmArg=m;bossMusicStop();if(muted)return;const c=YG.ctx();if(!c)return;if(!BOSSB)try{bossPrep()}catch(_){}
  if(BOSSB){try{const out=c.createGain(),t=c.currentTime;out.gain.setValueAtTime(.0001,t);out.gain.exponentialRampToValueAtTime(.9*YG.MV(),t+.9);out.connect(c.destination);const src=YG.loopSrc(c,BOSSB,"boss");const F=(m&&m.fx)||{};src.playbackRate.value=F.r||1;let nd=src;
    if(F.dr){const w=c.createWaveShaper(),cv=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/511.5-1;cv[i]=Math.tanh(F.dr*x)/Math.tanh(F.dr)}w.curve=cv;const g=c.createGain();g.gain.value=.8;nd.connect(w);w.connect(g);nd=g}
    if(F.lp){const f=c.createBiquadFilter();f.type="lowpass";f.frequency.value=F.lp;f.Q.value=.7;nd.connect(f);nd=f}
@@ -450,7 +450,7 @@ const out=c.createGain();out.gain.value=.0001;out.gain.setValueAtTime(.0001,c.cu
   RIFF=[0,0,12,0,10,0,7,0, 0,0,12,0,15,14,12,10],
   HOOK=[[0,2],[3,2],[7,3],[8,1],[7,2],[5,2],[3,4], [2,2],[3,2],[5,2],[7,2],[3,4],[2,2],[-1,2]];
  let hk=[],acc=0;HOOK.forEach(([d,l])=>{hk.push([acc,d,l]);acc+=l});
- const iv=setInterval(()=>{while(t<c.currentTime+.25){const s16=n%16,bar=(n>>4)%4,big=(n>>6)%2,rt=R0+PR[bar];
+ const iv=setInterval(()=>{if(t<c.currentTime)t=c.currentTime+.02;while(t<c.currentTime+.7){const s16=n%16,bar=(n>>4)%4,big=(n>>6)%2,rt=R0+PR[bar];
   if(s16%2===0)note(rt-12+(s16===14?12:0),t,st*1.8,"bass",.55);
   note(rt+12+RIFF[s16],t,st*.9,"arp",s16%4===0?.2:.13);
   if(s16===0||s16===8)CHD[bar].forEach(d=>Y.voice(c,out,RVb,"strings",R0+12+d,t,st*7.6,.09,.4));
