@@ -201,8 +201,9 @@ const vis=[];function onVis(f){vis.push(f)}
 // 화면 맨 아래(홈 막대)나 맨 위를 쓸기 시작하면 앱을 떠날 수 있으니 소리를 미리 줄여 둠 (아이폰이 나갈 때 남은 소리를 '띵' 하고 내는 것 방지)
 (function(){let tm=0,on=0;const dn=()=>{((window.AudioContext&&window.AudioContext.all)||[]).forEach(c=>{if(c.__want!==0&&c.__m)try{const t=c.currentTime,g=c.__m.gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(0,t+.03)}catch(e){}})};
  const up=()=>{if(document.hidden||window._leaving)return;((window.AudioContext&&window.AudioContext.all)||[]).forEach(c=>{if(c.__want!==0&&c.state==="running")ramp(c,1,.25)})};
- addEventListener("touchstart",e=>{const t=e.touches&&e.touches[0];if(!t)return;const H=innerHeight;if(t.clientY>H-30||t.clientY<14){on=1;dn();clearTimeout(tm);tm=setTimeout(()=>{on=0;up()},900)}},{capture:true,passive:true});
- addEventListener("touchend",()=>{if(on){clearTimeout(tm);tm=setTimeout(()=>{on=0;up()},450)}},{capture:true,passive:true})})();
+ let sy=-1,sd=0;addEventListener("touchstart",e=>{const t=e.touches&&e.touches[0];sy=-1;if(!t||e.touches.length>1)return;const H=innerHeight;if(t.clientY>H-30){sy=t.clientY;sd=-1}else if(t.clientY<14){sy=t.clientY;sd=1}},{capture:true,passive:true});
+ addEventListener("touchmove",e=>{if(sy<0||on)return;const t=e.touches&&e.touches[0];if(!t)return;if((t.clientY-sy)*sd>22){on=1;dn();clearTimeout(tm);tm=setTimeout(()=>{on=0;up()},900)}},{capture:true,passive:true});
+ addEventListener("touchend",()=>{sy=-1;if(on){clearTimeout(tm);tm=setTimeout(()=>{on=0;up()},450)}},{capture:true,passive:true})})();
 function resetCtx(){if(!ac)return;const old=ac;ac=null;try{const L=window.AudioContext.all;const i=L.indexOf(old);if(i>=0)L.splice(i,1)}catch(e){}try{if(old.__m)old.__m.disconnect()}catch(e){}try{old.close()}catch(e){}}
 let _hidAt=0;
 function __bgf(h){
