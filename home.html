@@ -309,7 +309,7 @@ input[type=range]::-webkit-slider-runnable-track{-webkit-appearance:none;height:
 @keyframes iTipP{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.06);opacity:.85}}
 #intro .ib{border:0 solid transparent!important;background:none!important;box-shadow:none!important;border-image:url(ui_btn_brown.webp) 86 fill / 50% 24px stretch!important;color:#FFEBCB!important;font-weight:900;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
 #intro .ib.main{border-image:url(ui_btn_mint2.webp) 86 fill / 50% 26px stretch!important;color:#2C5A44!important;font-size:19px;padding:16px 0}
-#intro .ib.ghost{border-image:none!important;filter:none;color:rgba(255,233,200,.7)!important;font-weight:700}
+#intro .ib.ghost{border-image:none!important;filter:none;color:rgba(255,233,200,.7)!important;font-weight:700}#intro #iCred.ib.ghost{position:relative;z-index:3;color:#FFEBCB!important;background:rgba(40,26,16,.62)!important;border:1.5px solid rgba(255,225,180,.55)!important;border-radius:999px!important;padding:8px 22px!important;font-size:15px!important;text-shadow:0 1px 2px rgba(0,0,0,.5)}
 #intro .ib:active{transform:translateY(3px) scale(.97)}
 #intro #amb{z-index:1}
 #iCopy{color:rgba(255,240,215,.55)!important}
@@ -344,7 +344,7 @@ input[type=range]::-webkit-slider-runnable-track{-webkit-appearance:none;height:
 <div id="shade"></div><div id="flash"></div><div id="msg"></div><div id="err"></div>
 <audio id="bgm" src="bgm_home2.mp3" loop preload="auto" playsinline></audio>
 </div>
-<script src="common.js?v=5ae37be9"></script>
+<script src="common.js?v=dedd7924"></script>
 <script>if(typeof YG==="undefined"){try{if(!sessionStorage.getItem("ygRL")){sessionStorage.setItem("ygRL","1");location.replace(location.pathname+"?r="+Date.now()+location.hash)}}catch(_){}throw new Error("YG 불러오기 실패")}try{sessionStorage.removeItem("ygRL")}catch(_){}
 
 onerror=(m,s,l)=>{const e=document.getElementById("err");e.style.display="block";e.textContent="오류: "+m+" ("+l+")"};
@@ -905,7 +905,7 @@ tap($("iNew"),()=>{{const hasP=((S.total||0)>0||(S.got||[]).length>0||(S.lv||0)>
   $("iNew")._c=0;FIRST=true;clearTimeout(ptT);pointAt=null;placePoint();document.querySelectorAll("#nav .pulse").forEach(b=>b.classList.remove("pulse"));try{if(curSheet)closeSheet()}catch(e){}setBg();draw();growUI();lookIcon();try{diaryUI()}catch(e){}try{devChip()}catch(e){}YG.sfx("close");closeIntro();return}
  YG.save(S);setBg();draw();growUI();lookIcon();closeIntro()});
 tap($("toIntro"),()=>{if(G)return;if(curSheet)closeSheet();bgmOff();introDone=false;YG.sfx("close");intro()});
-addEventListener("credon",()=>{try{bgmOff()}catch(e){}});addEventListener("credoff",()=>{try{bgmOn()}catch(e){}});
+let _crT=false;addEventListener("credon",()=>{try{_crT=!!tlW;if(_crT)titleOff()}catch(e){}try{bgmOff()}catch(e){}});addEventListener("credoff",()=>{try{if(_crT&&$("intro").classList.contains("on")){titleOn();return}}catch(e){}try{bgmOn()}catch(e){}});
 tap($("iCred"),e=>{try{e&&e.stopPropagation&&e.stopPropagation()}catch(_){}YG.credits()});
 tap($("iEnd"),e=>{try{e&&e.stopPropagation&&e.stopPropagation()}catch(_){}bgWant=false;bgmOff();try{YG.fadeAll(.3)}catch(e){}setTimeout(()=>{try{YG.ctx().suspend()}catch(e){}},380);
  let K=document.getElementById("kOut");if(!K){K=document.createElement("div");K.id="kOut";K.style.cssText="position:fixed;inset:0;background:#05040a;z-index:9999;opacity:0;transition:opacity .35s;pointer-events:auto";document.body.appendChild(K)}requestAnimationFrame(()=>K.style.opacity=1);
