@@ -21,6 +21,13 @@ export async function onRequestGet({request,env}){
 export async function onRequestPost({request,env}){
  if(!env.DB)return J({err:"nodb"},503);await init(env.DB);
  let b;try{b=await request.json()}catch(e){return J({err:"bad"},400)}
+ if(b.admin!=null){if(!env.ADMIN_KEY)return J({err:"nokey"},503);if(String(b.admin)!==String(env.ADMIN_KEY))return J({err:"auth"},403);const now=Date.now(),db=env.DB;
+  if(b.del){const u2=String(b.del);await db.batch([db.prepare("DELETE FROM sc WHERE uid=?").bind(u2),db.prepare("DELETE FROM us WHERE uid=?").bind(u2)])}
+  if(b.clear==="day")await db.prepare("DELETE FROM sc WHERE t>=?").bind(dayStart(now)).run();
+  if(b.clear==="week")await db.prepare("DELETE FROM sc WHERE wk=?").bind(week(now)).run();
+  if(b.clear==="all")await db.prepare("DELETE FROM sc").run();
+  const L=(await db.prepare("SELECT s.uid,u.name,MAX(s.score) b,COUNT(*) n FROM sc s LEFT JOIN us u ON u.uid=s.uid GROUP BY s.uid ORDER BY b DESC LIMIT 100").all()).results||[];
+  return J({ok:1,list:L})}
  const uid=String(b.uid||"");if(!/^[a-z0-9]{12,40}$/.test(uid))return J({err:"uid"},400);
  const now=Date.now();
  if(b.name!=null){const n=okName(b.name);if(!n)return J({err:"name"},400);await env.DB.prepare("INSERT INTO us(uid,name,t) VALUES(?,?,?) ON CONFLICT(uid) DO UPDATE SET name=excluded.name,t=excluded.t").bind(uid,n,now).run()}
