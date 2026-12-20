@@ -340,7 +340,7 @@ input[type=range]::-webkit-slider-runnable-track{-webkit-appearance:none;height:
 <div id="shade"></div><div id="flash"></div><div id="msg"></div><div id="err"></div>
 <audio id="bgm" src="bgm_home2.mp3" loop preload="auto" playsinline></audio>
 </div>
-<script src="common.js?v=133e07df"></script>
+<script src="common.js?v=b62e17b9"></script>
 <script>if(typeof YG==="undefined"){try{if(!sessionStorage.getItem("ygRL")){sessionStorage.setItem("ygRL","1");location.replace(location.pathname+"?r="+Date.now()+location.hash)}}catch(_){}throw new Error("YG 불러오기 실패")}try{sessionStorage.removeItem("ygRL")}catch(_){}
 
 onerror=(m,s,l)=>{const e=document.getElementById("err");e.style.display="block";e.textContent="오류: "+m+" ("+l+")"};
@@ -541,7 +541,7 @@ else if(curSheet==="news"){$("shT").textContent="📢 소식";tabs([]);newsRead(
    const NP=(B.top||[]).length,CH=NP<=1?((B.top||[]).some(x=>x.me)?["첫 번째 주인공이에요! 링크를 친구에게 보내 볼까요","지금은 혼자지만, 곧 친구들이 올 거예요"]:["지금 한 판 하면 바로 순위에 올라요","같이 겨룰 친구가 기다리고 있어요"]):NP<5?["같이 키우는 친구가 생겼어요","오늘도 물방울 모아 줘서 고마워요","순위보다 즐겁게, 한 방울씩 천천히"]:["연근이를 키워 준 모두가 1등이에요","같이 키우는 친구들이 이렇게나 많아요","한 판 한 판이 연근이에게 큰 응원이에요","오늘도 물방울 모아 줘서 고마워요"];let h=`<div style="text-align:center;font-size:13px;color:#9A8066;margin:2px 0 10px;font-weight:700">${CH[Math.floor(Date.now()/36e5)%CH.length]}</div>`+(B.top.length?B.top.map(x=>row(x,x.me)).join(""):`<p style="text-align:center;color:#9A8066;font-size:14px;padding:24px 0">아직 아무도 없어요<br>첫 번째 주인공이 되어 줘!</p>`);
    if(B.me&&!B.top.some(x=>x.me))h+=`<div style="text-align:center;color:#B8A48A">⋮</div>`+row({r:B.me.rank,name:B.me.name,b:B.me.b,t:B.me.t},1);
    b.innerHTML=h+foot;YG.emojify&&YG.emojify(b);bindCh()};
-  const bindCh=()=>{const c=$("rkCh");if(c)c.onclick=()=>{const n=prompt("새 닉네임 (2~8글자)",R.name()||"");if(n==null)return;R.setName(n.trim()).then(()=>{msg("닉네임을 바꿨어요",1400);render()}).catch(e=>msg(e.code==="name"?"그 이름은 쓸 수 없어요":"지금은 연결이 안 돼요",1800))}};
+  const bindCh=()=>{const c=$("rkCh");if(c)c.onclick=()=>{const n=prompt("새 닉네임 (2~8글자)",R.name()||"");if(n==null)return;R.setName(n.trim()).then(()=>{msg("닉네임을 바꿨어요",1400);render()}).catch(e=>msg(e.code==="vipbad"?"코드가 맞지 않아요":e.code==="vip"?"그 이름은 코드가 있어야 써요":e.code==="name"?"그 이름은 쓸 수 없어요":"지금은 연결이 안 돼요",1800))}};
   if(window._rkC&&Date.now()-window._rkC.t<20000){draw(window._rkC.j)}else{b.innerHTML=`<p style="text-align:center;color:#9A8066;padding:30px 0">순위 불러오는 중…</p>`+foot;bindCh();R.get().then(j=>{window._rkC={t:Date.now(),j};draw(j)}).catch(()=>{if(curSheet==="rank"){b.innerHTML=`<p style="text-align:center;color:#9A8066;padding:30px 0">지금은 순위를 불러올 수 없어요<br>잠시 후에 다시 열어 줘요</p>`+foot;bindCh()}})}}
   else if(curSheet==="album"){$("shT").textContent="🖼 앨범 · 도감";tabs([]);
   if(!S.album.length){b.innerHTML=dexHTML()+`<p style="font-size:14px;color:#9A8066;padding:20px 4px;text-align:center">아직 사진이 없어요<br>📸 버튼으로 연근이를 찍어 줘요</p>`;return}

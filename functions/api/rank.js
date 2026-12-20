@@ -8,6 +8,10 @@ function nextMon(t){const d=new Date(week(t)+"T00:00:00Z");return d.getTime()+7*
 const READY=new WeakSet();
 async function init(db){if(READY.has(db))return;await db.batch([db.prepare("CREATE TABLE IF NOT EXISTS sc(uid TEXT,score INTEGER,wk TEXT,t INTEGER)"),db.prepare("CREATE INDEX IF NOT EXISTS sc_wk ON sc(wk,score)"),db.prepare("CREATE INDEX IF NOT EXISTS sc_uid ON sc(uid,t)"),db.prepare("CREATE TABLE IF NOT EXISTS us(uid TEXT PRIMARY KEY,name TEXT,t INTEGER)")]);READY.add(db)}
 function okName(n){n=(n||"").trim();if(n.length<2||n.length>8)return null;const l=n.toLowerCase().replace(/[\s0-9_.\-]/g,"").replace(/[ㅣ]/g,"");if(BAD.some(b=>l.includes(b)))return null;if(!/^[0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣ _.\-]+$/.test(n))return null;return n}
+// 연정 본인 이름("연정", "연정 공식" 등)은 비밀 코드가 있어야 씀 — 코드는 해시로만 보관
+const VIPH="fee5b390df1dcd5c3262907103964273b984fdb1fb79cea36bb62ed78d595780";
+function vipName(n){const k=n.toLowerCase().replace(/[^가-힣a-z]/g,"");return k==="연정"||k==="연정이"||k==="yeonjeong"||(/연정|yeonjeong/.test(k)&&/공식|본인|진짜|official|real/.test(k))}
+async function vipOk(c){if(c==null)return false;const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("yg-vip:"+String(c).replace(/\s/g,"")));return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("")===VIPH}
 function dayStart(t){const d=new Date(t+9*3600e3);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-9*3600e3}
 async function board(db,uid,kind,now){
  const W=kind==="week"?["s.wk=?",[week(now)]]:kind==="day"?["s.t>=?",[dayStart(now)]]:["1=1",[]];const w2=W[0].replace("s.","");
@@ -32,7 +36,7 @@ export async function onRequestPost({request,env:E0}){const RL=await relay(reque
   return J({ok:1,list:L})}
  const uid=String(b.uid||"");if(!/^[a-z0-9]{12,40}$/.test(uid))return J({err:"uid"},400);
  const now=Date.now();
- if(b.name!=null){const n=okName(b.name);if(!n)return J({err:"name"},400);await env.DB.prepare("INSERT INTO us(uid,name,t) VALUES(?,?,?) ON CONFLICT(uid) DO UPDATE SET name=excluded.name,t=excluded.t").bind(uid,n,now).run()}
+ if(b.name!=null){const n=okName(b.name);if(!n)return J({err:"name"},400);if(vipName(n)&&!(await vipOk(b.vip)))return J({err:b.vip==null?"vip":"vipbad"},403);await env.DB.prepare("INSERT INTO us(uid,name,t) VALUES(?,?,?) ON CONFLICT(uid) DO UPDATE SET name=excluded.name,t=excluded.t").bind(uid,n,now).run()}
  if(b.score!=null){
   const sc=Math.floor(+b.score),dur=+b.dur,ph=Math.floor(+b.ph||0);
   if(!(sc>0&&sc<1e6&&dur>=5&&dur<=7200&&ph>=0&&ph<=8))return J({err:"range"},400);
