@@ -46,7 +46,7 @@ function zoomFit(){try{YGZ.sync()}catch(e){}}
 
 (function(){try{const st=document.createElement("style");st.textContent="html:not(.duo) #top{right:14px!important}html:not(.duo) #grow{right:14px!important}html:not(.duo) #quit{margin-right:0!important}html.duo #quit{margin-right:48px!important}";(document.head||document.documentElement).appendChild(st);const fx=()=>{try{const w=innerWidth,h=innerHeight;document.documentElement.classList.toggle("duo",w>=376&&w<=380&&h/w<1.9)}catch(e){}};fx();addEventListener("resize",fx);addEventListener("orientationchange",()=>setTimeout(fx,350))}catch(e){}})();
 (function(){try{document.addEventListener("scroll",e=>{const t=e.target;if(t&&t.nodeType===1&&t.scrollLeft&&t.matches&&t.matches(".modal,#shopIn,#tut,#morning,#svBox,#a2g,#acm,#mdm,#psm,#unlm,#resP,#ask,#endb,#ov,#wake"))t.scrollLeft=0},true)}catch(e){}})();
-const VER="v3.9.188";
+const VER="v1.0.0";
 const SLOTS=[["head","머리"],["face","얼굴"],["neck","목장식"],["clothes","상의"],["legs","하의"],["hand","손"]];
 const NAMES={dexcap:"도감 박사 학사모",silkhat:"금빛 리본 실크햇",gpants:"금줄 무대 바지",starband:"별 머리띠",goldtie:"금빛 넥타이",navyjacket:"밤하늘 재킷",navypants:"밤하늘 바지",starwand:"별 요술봉",flowercrown:"벚꽃 화관",pinkvest:"벚꽃 니트 조끼",creamshorts:"크림 반바지",lightstick:"분홍 응원봉",wguitar:"화이트 골드 기타",laptop:"연잎 노트북",bucket:"벙거지 모자",catphone:"고양이 헤드폰",cap:"분홍 야구모자",blacksg:"까만 선글라스",heartsg:"하트 선글라스",raincoat:"노란 우비",goldjacket:"반짝 금빛 재킷",micstand:"스탠드 마이크",keytar:"키타",straw:"밀짚모자",pick:"피크 목걸이",overall:"멜빵바지",chojang:"초장이",beanie:"털모자",glasses:"동그란 안경",pianoscarf:"건반 목도리",knitvest:"니트 조끼",chunjang:"춘장이",noteclip:"음표 핀",headset:"헤드셋 마이크",medal:"음표 목걸이",cape:"망토",crown:"왕관",sunglasses:"선글라스",bowtie:"나비넥타이",sequin:"스팽글 조끼",mic:"마이크",
  acoustic:"지민이",headphone:"헤드폰",beret:"베레모",scarf:"목도리",ukulele:"우쿨렐레",jazzmaster:"재즈마스터",notebook:"작곡 노트",lp:"LP판",apron:"앞치마",hoodie:"후드티",bouquet:"꽃다발",suit:"정장 재킷",tie:"넥타이",leather:"가죽 재킷",starglasses:"별 선글라스",
@@ -356,6 +356,9 @@ const ALLCLEAR=["아침부터 은하 너머까지, 모든 하늘을 지나왔어
 
 // 소식 (업데이트 알림) — 최신이 위
 const NEWS=[
+  {v:"v1.0.0",d:"12월 20일",t:"연근이 키우기 정식 출시",b:"연근이 키우기가 정식으로 문을 열었어요! 작은 씨앗을 물방울로 키워 꿈의 무대까지 함께 가 주세요. 앞으로 새로운 소식은 여기에서 알려 드릴게요."}];
+// 개발 기록 (정식 출시 전, 개발자 메뉴에서만 보여요) — 최신이 위
+const DEVNEWS=[
  {v:"v3.8.66",d:"12월 16일",t:"더 길어진 여정",b:"꿈의 무대까지 가는 길이 조금 더 길어졌어요. 그만큼 연근이와 함께하는 시간이 늘어나요. 일기와 안내 글도 문장이 어색하게 끊기지 않게 다듬었어요."},
  {v:"v3.8.53",d:"12월 16일",t:"새 공연곡과 음악 듣기",b:"돔 공연곡과 엔딩곡, 앙코르 투어 공연곡이 모두 새 곡으로 바뀌었어요. 첫 화면에도 잔잔한 배경음이 흘러요. 공연장 화면의 '음악 듣기'에서 한 번 마친 공연의 곡을 처음부터 끝까지 들을 수 있어요. 효과음도 더 부드럽게 다듬었어요."},
  {v:"v3.8.47",d:"12월 16일",t:"새 배경음과 공연곡",b:"홈 화면 배경음이 새 곡으로 바뀌었어요. 버스킹·소규모 공연장·락 페스티벌·콘서트홀 공연곡도 두 배 가까이 길어지고 밴드 느낌으로 새로 만들었어요. 응원봉을 누를 때 소리도 손뼉처럼 시원하게 바뀌었어요."},
@@ -583,7 +586,7 @@ const CHV=["ls_cherry","ls_cherry_b","ls_cherry_c","ls_cherry_d"],CHC=["#FFB3CF"
  
  return {burst,countTo,ambient,audPos,CHV,CHC,flash,ring}})();
 
-window.YG={ldLabel,ldGo,FX,edgeBg,NEWS,RANK,useCtx,leave,backGuard,resetCtx,sfxKind,CSETS,weather,wxHTML,ROAD,ALLCLEAR,credits,ccPrice,ccWear,softAll,fadeAll,TOUR,tourText,tourFee,tourOpen,nxLb,VNm,SYN,SHOP,wallet,water,payShow,VFEE,dset,waitShow,dphoto,YJPIC,buzz,MV,SV,dday,today2,EMO,emoImg,emojify,HOODIE_ADULT,HSH,loopPts,seamless,loopSrc,LAST,DIARY,ro,owned,VER,SLOTS,VENUES,ITEMS,LEVELS,VSET,VG,EMPTY,today,addWater,grow,canGrow,toNext,prog,next,BGS,STAGES,NAMES,SLOT,load,save,sync,venueOpen,bgOpen,reqText,reqOk,stageIdx,setWear,layers,sfx,bindTap,ctx};
+window.YG={ldLabel,ldGo,FX,edgeBg,NEWS,DEVNEWS,RANK,useCtx,leave,backGuard,resetCtx,sfxKind,CSETS,weather,wxHTML,ROAD,ALLCLEAR,credits,ccPrice,ccWear,softAll,fadeAll,TOUR,tourText,tourFee,tourOpen,nxLb,VNm,SYN,SHOP,wallet,water,payShow,VFEE,dset,waitShow,dphoto,YJPIC,buzz,MV,SV,dday,today2,EMO,emoImg,emojify,HOODIE_ADULT,HSH,loopPts,seamless,loopSrc,LAST,DIARY,ro,owned,VER,SLOTS,VENUES,ITEMS,LEVELS,VSET,VG,EMPTY,today,addWater,grow,canGrow,toNext,prog,next,BGS,STAGES,NAMES,SLOT,load,save,sync,venueOpen,bgOpen,reqText,reqOk,stageIdx,setWear,layers,sfx,bindTap,ctx};
 })();
 try{YG.goShowMsg=w=>{const n=w.n||"",p=/공연장$/.test(n)?n:n+" 무대",f=YG.VFEE[w.venue]||0;return f>0?`${p}에 가자! 공연할 물방울이 다 모였어 💧`:`${p}에 가자! 바로 공연할 수 있어 🎤`}}catch(e){}
 ;(function(){try{if(window.__noBounce)return;window.__noBounce=1;const can=el=>{for(let e=el;e&&e!==document.documentElement;e=e.parentElement){const cs=getComputedStyle(e);if(/(auto|scroll)/.test(cs.overflowY)&&e.scrollHeight>e.clientHeight+1)return true;if(/(auto|scroll)/.test(cs.overflowX)&&e.scrollWidth>e.clientWidth+1)return true;if(e.tagName==="INPUT"||e.tagName==="TEXTAREA")return true}return false};document.addEventListener("touchmove",e=>{try{if(e.touches&&e.touches.length>1)return;if(!can(e.target)&&e.cancelable)e.preventDefault()}catch(_){}},{passive:false})}catch(_){}})();
