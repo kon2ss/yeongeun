@@ -340,7 +340,7 @@ input[type=range]::-webkit-slider-runnable-track{-webkit-appearance:none;height:
 <div id="shade"></div><div id="flash"></div><div id="msg"></div><div id="err"></div>
 <audio id="bgm" src="bgm_home2.mp3" loop preload="auto" playsinline></audio>
 </div>
-<script src="common.js?v=12e0701e"></script>
+<script src="common.js?v=bd4e1b1d"></script>
 <script>if(typeof YG==="undefined"){try{if(!sessionStorage.getItem("ygRL")){sessionStorage.setItem("ygRL","1");location.replace(location.pathname+"?r="+Date.now()+location.hash)}}catch(_){}throw new Error("YG 불러오기 실패")}try{sessionStorage.removeItem("ygRL")}catch(_){}
 
 onerror=(m,s,l)=>{const e=document.getElementById("err");e.style.display="block";e.textContent="오류: "+m+" ("+l+")"};
@@ -830,7 +830,7 @@ function bgShowcase(){try{if(window._bgsc&&Date.now()-window._bgsc<4000)return t
  (()=>{
   const pop=()=>{if(busyUI()||$("wake").classList.contains("on")){setTimeout(pop,900);return}$("wkI").innerHTML=`<img src="${IM("t_bg_"+id)}" style="width:78%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,.2)">`;$("wkT").textContent="새 배경이 열렸어요!";$("wkG").innerHTML="";$("wkP").textContent=g.name+" · 배경에서 언제든 바꿀 수 있어요";
    $("wkB").innerHTML=`<button class="x wkBg" id="wkS" style="background:#D6F0D0;color:#2F6B2A">이 배경으로 바꾸기</button><button class="x" id="wkX">나중에</button>`;$("wake").classList.add("on");$("wake")._t=Date.now();try{YG.sfx("unlock")}catch(e){}
-   tap($("wkS"),()=>{if(Date.now()-$("wake")._t<500)return;$("wake").classList.remove("on");S.bg=id;S.bgSeen=Array.from(new Set((S.bgSeen||[]).concat(nn,[id])));S.bgShow=Array.from(new Set((S.bgShow||[]).concat(nn,[id])));S.fg=S.fg||{};S.fg.nBgs=1;YG.save(S);try{growUI()}catch(_){}try{if(pointAt===$("nBgs")){pointAt=null;placePoint()}}catch(_){}YG.sfx("tap");swap(IM("bg_"+id),()=>{try{setBg()}catch(e){}puff(["✨","💗"],8);try{boing()}catch(e){}});setTimeout(bgShowcase,1400)});
+   tap($("wkS"),()=>{if(Date.now()-$("wake")._t<500)return;$("wake").classList.remove("on");S.bg=id;S.bgSeen=Array.from(new Set((S.bgSeen||[]).concat(nn,[id])));S.bgShow=Array.from(new Set((S.bgShow||[]).concat(nn,[id])));S.fg=S.fg||{};S.fg.nBgs=1;YG.save(S);try{growUI()}catch(_){}try{if(pointAt===$("nBgs")){pointAt=null;placePoint()}}catch(_){}YG.sfx("tap");swap(IM(/^tb_\d+$/.test(id)?id+"_s":"bg_"+id),()=>{try{setBg()}catch(e){}puff(["✨","💗"],8);try{boing()}catch(e){}});setTimeout(bgShowcase,1400)});
    tap($("wkX"),()=>{if(Date.now()-$("wake")._t<500)return;$("wake").classList.remove("on");setTimeout(()=>{if(!(S.fg||{}).nBgs){S.fg=S.fg||{};S.fg.nBgs=1;YG.save(S);$("bub").style.visibility="";say("배경에서 바꿔 볼 수 있어!",1);pointLater($("nBgs"))}},800);setTimeout(bgShowcase,1200)})};setTimeout(pop,500)})();
  return true}catch(e){return false}}
 // 처음 하는 것들: 버튼을 손가락으로 한 번씩 안내 (눌러 보면 다시 안 함)
