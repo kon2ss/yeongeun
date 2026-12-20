@@ -1,4 +1,14 @@
 if(location.hostname==="yeongeun.pages.dev"){try{window.stop()}catch(e){}try{navigator.serviceWorker&&navigator.serviceWorker.getRegistrations().then(a=>a.forEach(r=>r.unregister()))}catch(e){}document.documentElement.innerHTML='<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>연근이 키우기</title></head><body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#cfe8d8;font-family:-apple-system,sans-serif;color:#4A3A2A;text-align:center"><div style="padding:28px 24px;background:#FFF8EE;border-radius:20px;box-shadow:0 4px 16px rgba(0,0,0,.12);max-width:300px"><div style="font-size:42px">🪷</div><h2 style="margin:10px 0 6px;font-size:19px">이 주소는 닫혔어요</h2><p style="margin:0;font-size:14px;line-height:1.5;color:#7A6A5A">지금은 이 주소로 들어올 수 없어요</p></div></body>';throw new Error("closed")}
+// 오류 기록: 게임에서 오류가 나면 서버에 알려 줌 (오류 내용·버전·화면 크기만, 세이브·개인정보는 안 보냄) · 한 번 열 때 최대 6개, 같은 오류는 한 번만
+(function(){try{if(!/^https?:$/.test(location.protocol)||/^(localhost|127\.)/.test(location.hostname))return;let n=0;const seen=new Set();
+ const rid=()=>{let r=null;try{r=localStorage.getItem("ygRid")}catch(e){}if(!r||!/^[a-z0-9]{8,40}$/.test(r)){r=window.__ygEr||(window.__ygEr=(Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/[^a-z0-9]/g,"").slice(0,20))}return r};
+ const send=(k,m,st,f)=>{try{m=String(m||"").slice(0,400);if(!m||n>=6)return;const key=k+"|"+m+"|"+f;if(seen.has(key))return;seen.add(key);n++;let v="";try{v=VER}catch(e){}let w="";try{w=Math.round(innerWidth)+"x"+Math.round(innerHeight)+(()=>{try{return YGZ.on?" "+YGZ.mode:""}catch(e){return ""}})()}catch(e){}
+  const body=JSON.stringify({r:rid(),v,p:location.pathname.replace(/\.html$/,"")||"/",k,m,s:String(st||"").slice(0,1500),f:String(f||"").slice(0,160),w});
+  setTimeout(()=>{try{fetch("/api/err",{method:"POST",headers:{"content-type":"application/json"},body,keepalive:true}).catch(()=>{})}catch(e){}},0)}catch(e){}};
+ const fl=s=>String(s||"").replace(location.origin,"");
+ addEventListener("error",e=>{try{if(e.target&&e.target!==window)return;const m=e.message||"";if(!m||/^Script error\.?$/i.test(m))return;send("error",m,e.error&&e.error.stack,fl(e.filename)+":"+(e.lineno||0)+":"+(e.colno||0))}catch(_){}},true);
+ addEventListener("unhandledrejection",e=>{try{const r=e.reason;const m=r&&r.message?String(r.message):(typeof r==="string"?r:(()=>{try{return JSON.stringify(r)}catch(_){return String(r)}})());if(!m||m==="undefined")return;send("promise",m,r&&r.stack,"")}catch(_){}});
+ window.YGERR=(m,st)=>send("manual",m,st,"")}catch(e){}})();
 // 화면 맞춤: (1) 가로 화면·넓은 화면이면 세로 화면(430×931)을 통째로 가운데에 두고 바깥은 까맣게 (2) 홈 화면 앱으로 열면 시계·배터리 줄 아래부터 화면 시작. 팝업·효과·누르는 위치까지 같은 기준으로 맞춤
 const YGZ=(function(){const LW=430,LH=Math.round(LW/.462),de=document.documentElement,W0=window;
  const gd=(o,p)=>{try{return Object.getOwnPropertyDescriptor(o,p)}catch(e){return null}};
@@ -52,7 +62,7 @@ function zoomFit(){try{YGZ.sync()}catch(e){}}
 
 (function(){try{const st=document.createElement("style");st.textContent="html:not(.duo) #top{right:14px!important}html:not(.duo) #grow{right:14px!important}html:not(.duo) #quit{margin-right:0!important}html.duo #quit{margin-right:48px!important}";(document.head||document.documentElement).appendChild(st);const fx=()=>{try{const w=innerWidth,h=innerHeight;document.documentElement.classList.toggle("duo",w>=376&&w<=380&&h/w<1.9)}catch(e){}};fx();addEventListener("resize",fx);addEventListener("orientationchange",()=>setTimeout(fx,350))}catch(e){}})();
 (function(){try{document.addEventListener("scroll",e=>{const t=e.target;if(t&&t.nodeType===1&&t.scrollLeft&&t.matches&&t.matches(".modal,#shopIn,#tut,#morning,#svBox,#a2g,#acm,#mdm,#psm,#unlm,#resP,#ask,#endb,#ov,#wake"))t.scrollLeft=0},true)}catch(e){}})();
-const VER="v1.0.0";
+const VER="v1.0.1";
 const SLOTS=[["head","머리"],["face","얼굴"],["neck","목장식"],["clothes","상의"],["legs","하의"],["hand","손"]];
 const NAMES={dexcap:"도감 박사 학사모",silkhat:"금빛 리본 실크햇",gpants:"금줄 무대 바지",starband:"별 머리띠",goldtie:"금빛 넥타이",navyjacket:"밤하늘 재킷",navypants:"밤하늘 바지",starwand:"별 요술봉",flowercrown:"벚꽃 화관",pinkvest:"벚꽃 니트 조끼",creamshorts:"크림 반바지",lightstick:"분홍 응원봉",wguitar:"화이트 골드 기타",laptop:"연잎 노트북",bucket:"벙거지 모자",catphone:"고양이 헤드폰",cap:"분홍 야구모자",blacksg:"까만 선글라스",heartsg:"하트 선글라스",raincoat:"노란 우비",goldjacket:"반짝 금빛 재킷",micstand:"스탠드 마이크",keytar:"키타",straw:"밀짚모자",pick:"피크 목걸이",overall:"멜빵바지",chojang:"초장이",beanie:"털모자",glasses:"동그란 안경",pianoscarf:"건반 목도리",knitvest:"니트 조끼",chunjang:"춘장이",noteclip:"음표 핀",headset:"헤드셋 마이크",medal:"음표 목걸이",cape:"망토",crown:"왕관",sunglasses:"선글라스",bowtie:"나비넥타이",sequin:"스팽글 조끼",mic:"마이크",
  acoustic:"지민이",headphone:"헤드폰",beret:"베레모",scarf:"목도리",ukulele:"우쿨렐레",jazzmaster:"재즈마스터",notebook:"작곡 노트",lp:"LP판",apron:"앞치마",hoodie:"후드티",bouquet:"꽃다발",suit:"정장 재킷",tie:"넥타이",leather:"가죽 재킷",starglasses:"별 선글라스",
@@ -362,7 +372,8 @@ const ALLCLEAR=["아침부터 은하 너머까지, 모든 하늘을 지나왔어
 
 // 소식 (업데이트 알림) — 최신이 위
 const NEWS=[
-  {v:"v1.0.0",d:"12월 20일",t:"연근이 키우기 정식 출시",b:"연근이 키우기가 정식으로 문을 열었어요! 작은 씨앗을 물방울로 키워 꿈의 무대까지 함께 가 주세요. 앞으로 새로운 소식은 여기에서 알려 드릴게요."}];
+  {v:"v1.0.1",d:"12월 20일",t:"더 빨리 고칠 수 있게",b:"게임에서 문제가 생기면 저절로 알려 주도록 했어요. 그래서 고장 난 곳을 더 빨리 찾아 고칠 수 있어요. 세이브나 개인 정보는 보내지 않아요."},
+   {v:"v1.0.0",d:"12월 20일",t:"연근이 키우기 정식 출시",b:"연근이 키우기가 정식으로 문을 열었어요! 작은 씨앗을 물방울로 키워 꿈의 무대까지 함께 가 주세요. 앞으로 새로운 소식은 여기에서 알려 드릴게요."}];
 // 개발 기록 (정식 출시 전, 개발자 메뉴에서만 보여요) — 최신이 위
 const DEVNEWS=[
  {v:"v3.8.66",d:"12월 16일",t:"더 길어진 여정",b:"꿈의 무대까지 가는 길이 조금 더 길어졌어요. 그만큼 연근이와 함께하는 시간이 늘어나요. 일기와 안내 글도 문장이 어색하게 끊기지 않게 다듬었어요."},
