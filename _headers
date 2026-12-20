@@ -24,3 +24,5 @@
   Access-Control-Allow-Origin: *
 /*.webp
   Access-Control-Allow-Origin: *
+/ref/*
+  Access-Control-Allow-Origin: *
