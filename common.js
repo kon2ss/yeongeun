@@ -24,7 +24,7 @@ const YGZ=(function(){const LW=430,LH=Math.round(LW/.462),de=document.documentEl
  // 화면 좌표 ↔ 게임 화면 좌표
  const toL=(X,Y)=>Z.th===-90?[Z.W-Y,X-Z.ox]:Z.th===90?[Y,Z.H-X]:[(X-Z.ox)/Z.s,(Y-Z.oy)/Z.s];
  const toS=(x,y)=>Z.th===-90?[Z.ox+y,Z.W-x]:Z.th===90?[Z.H-y,x]:[x*Z.s+Z.ox,y*Z.s+Z.oy];
- function calc(){const W=rW(),H=rH();if(!W||!H)return {on:false,key:"off"};if(W>H&&isPh()){const i=getIns(),a=ang(),T=Math.round(a===90?i.l:i.r),Wl=H,Hl=W-T,th=a===90?-90:90;return {on:true,mode:"rot",th,W:Wl,H:Hl,s:1,ox:a===90?T:0,oy:0,key:"rot"+W+"x"+H+"@"+a+"-"+T}}if(W>H||(W/H>.56&&W>=560)){const i=getIns(),aw=Math.max(50,W-i.l-i.r),ah=Math.max(50,H-i.t-i.b),s=Math.min(aw/LW,ah/LH);return {on:true,mode:"z",W:LW,H:LH,s,ox:i.l+(aw-LW*s)/2,oy:i.t+(ah-LH*s)/2,key:"z"+W+"x"+H+"@"+s.toFixed(4)}}
+ function calc(){const W=rW(),H=rH();if(!W||!H)return {on:false,key:"off"};if(W>H&&isPh()){const i=getIns(),a=ang(),T=Math.round(a===90?i.l:i.r),Wl=H,Hl=W-T,th=a===90?-90:90;return {on:true,mode:"rot",th,W:Wl,H:Hl,s:1,ox:a===90?T:0,oy:0,key:"rot"+W+"x"+H+"@"+a+"-"+T}}if(W>H){const i=getIns(),aw=Math.max(50,W-i.l-i.r),ah=Math.max(50,H-i.t-i.b),s=Math.min(aw/LW,ah/LH);return {on:true,mode:"z",W:LW,H:LH,s,ox:i.l+(aw-LW*s)/2,oy:i.t+(ah-LH*s)/2,key:"z"+W+"x"+H+"@"+s.toFixed(4)}}
   if(SA){let t=getIns().t;if(t<20){let sh=0;try{sh=Math.max(screen.height,screen.width)}catch(e){}t=sh>=812?59:20}t=Math.round(t);return {on:true,mode:"sb",W,H:H-t,s:1,ox:0,oy:t,key:"sb"+W+"x"+H+"-"+t}}
   return {on:false,key:"off"}}
  // CSS 안의 vw·vh·안전영역 값을 맞춘 화면 기준 px로 바꾸고, 화면 크기 조건(@media)도 그 기준으로 맞춤
@@ -61,7 +61,7 @@ function zoomFit(){try{YGZ.sync()}catch(e){}}
 // 연근이 키우기 공통: 저장, 성장·해금 규칙, 캐릭터 레이어, 효과음
 (function(){
 
-(function(){try{const st=document.createElement("style");st.textContent="html:not(.duo) #top{right:14px!important}html:not(.duo) #grow{right:14px!important}html:not(.duo) #quit{margin-right:0!important}html.duo #quit{margin-right:48px!important}";(document.head||document.documentElement).appendChild(st);const fx=()=>{try{const w=innerWidth,h=innerHeight;document.documentElement.classList.toggle("duo",w>=376&&w<=380&&h/w<1.9)}catch(e){}};fx();addEventListener("resize",fx);addEventListener("orientationchange",()=>setTimeout(fx,350))}catch(e){}})();
+(function(){try{const st=document.createElement("style");st.textContent="html:not(.duo) #top{right:14px!important}html:not(.duo) #grow{right:14px!important}html:not(.duo) #quit{margin-right:0!important}html.duo #quit{margin-right:48px!important}";(document.head||document.documentElement).appendChild(st);const fx=()=>{try{const w=innerWidth,h=innerHeight;let sw=0;try{sw=Math.min(screen.width,screen.height)}catch(e){}document.documentElement.classList.toggle("duo",(w>=376&&w<=380)||(sw>=376&&sw<=380&&w<560))}catch(e){}};fx();addEventListener("resize",fx);addEventListener("orientationchange",()=>setTimeout(fx,350))}catch(e){}})();
 (function(){try{document.addEventListener("scroll",e=>{const t=e.target;if(t&&t.nodeType===1&&t.scrollLeft&&t.matches&&t.matches(".modal,#shopIn,#tut,#morning,#svBox,#a2g,#acm,#mdm,#psm,#unlm,#resP,#ask,#endb,#ov,#wake"))t.scrollLeft=0},true)}catch(e){}})();
 const VER="v1.0.1";
 const SLOTS=[["head","머리"],["face","얼굴"],["neck","목장식"],["clothes","상의"],["legs","하의"],["hand","손"]];
@@ -611,3 +611,6 @@ try{YG.goShowMsg=w=>{const n=w.n||"",p=/공연장$/.test(n)?n:n+" 무대",f=YG.V
 
 // 사파리 돋보기(길게 눌렀을 때 글자 확대경)·두 번 눌러 확대 막기
 (function(){try{const s=document.createElement("style");s.textContent='*,*::before,*::after{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important;-webkit-tap-highlight-color:transparent}input,textarea,[contenteditable]{-webkit-user-select:text!important;user-select:text!important}html,body{touch-action:manipulation}';(document.head||document.documentElement).appendChild(s)}catch(e){}})();
+
+// 카드·창을 누른 채 끌어도 화면이 스크롤처럼 따라 움직이지 않게(스크롤 칸 안은 그대로 스크롤)
+(function(){try{const sc=el=>{for(let n=el;n&&n!==document.body&&n!==document.documentElement;n=n.parentElement){const cs=getComputedStyle(n);if(/(auto|scroll)/.test(cs.overflowY+cs.overflowX)&&(n.scrollHeight>n.clientHeight+1||n.scrollWidth>n.clientWidth+1))return true}return false};document.addEventListener("touchmove",e=>{try{if(e.touches&&e.touches.length>1)return;const t=e.target;if(t&&t.closest&&t.closest("input,textarea,[contenteditable]"))return;if(!sc(t)&&e.cancelable)e.preventDefault()}catch(_){}},{passive:false});const st=document.createElement("style");st.textContent="html,body{overscroll-behavior:none}.modal,.card{overscroll-behavior:contain}";(document.head||document.documentElement).appendChild(st)}catch(e){}})();
