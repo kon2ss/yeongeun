@@ -8,7 +8,8 @@ if(location.hostname==="yeongeun.pages.dev"){try{window.stop()}catch(e){}try{nav
  const fl=s=>String(s||"").replace(location.origin,"");
  addEventListener("error",e=>{try{if(e.target&&e.target!==window)return;const m=e.message||"";if(!m||/^Script error\.?$/i.test(m))return;send("error",m,e.error&&e.error.stack,fl(e.filename)+":"+(e.lineno||0)+":"+(e.colno||0))}catch(_){}},true);
  addEventListener("unhandledrejection",e=>{try{const r=e.reason;const m=r&&r.message?String(r.message):(typeof r==="string"?r:(()=>{try{return JSON.stringify(r)}catch(_){return String(r)}})());if(!m||m==="undefined")return;send("promise",m,r&&r.stack,"")}catch(_){}});
- window.YGERR=(m,st)=>send("manual",m,st,"")}catch(e){}})();
+ window.YGERR=(m,st)=>send("manual",m,st,"");
+ if(/[?&]errtest\b/.test(location.search))addEventListener("load",()=>{fetch("/api/err",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({r:rid(),v:(()=>{try{return VER}catch(e){return ""}})(),p:location.pathname,k:"test",m:"오류 기록 시험",s:"",f:"",w:innerWidth+"x"+innerHeight})}).then(r=>r.text().then(t=>{document.title="errtest "+r.status+" "+t})).catch(e=>{document.title="errtest fail "+e})})}catch(e){}})();
 // 화면 맞춤: (1) 가로 화면·넓은 화면이면 세로 화면(430×931)을 통째로 가운데에 두고 바깥은 까맣게 (2) 홈 화면 앱으로 열면 시계·배터리 줄 아래부터 화면 시작. 팝업·효과·누르는 위치까지 같은 기준으로 맞춤
 const YGZ=(function(){const LW=430,LH=Math.round(LW/.462),de=document.documentElement,W0=window;
  const gd=(o,p)=>{try{return Object.getOwnPropertyDescriptor(o,p)}catch(e){return null}};

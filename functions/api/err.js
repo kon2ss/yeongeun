@@ -23,7 +23,7 @@ export async function onRequestPost({request,env:E0}){const RL=await relay(reque
   return J({list:r.results||[],kinds:c.c,total:c.s})}
  const rid=String(b.r||"");if(!/^[a-z0-9]{8,40}$/.test(rid))return J({err:"r"},400);
  const msg=S(b.m,400);if(!msg)return J({err:"m"},400);
- const d=day(now);const q=await db.prepare("INSERT INTO errq(r,d,c) VALUES(?,?,1) ON CONFLICT(r,d) DO UPDATE SET c=c+1 RETURNING c").bind(rid,d).first();
+ const d=day(now);await db.prepare("INSERT INTO errq(r,d,c) VALUES(?,?,1) ON CONFLICT(r,d) DO UPDATE SET c=c+1").bind(rid,d).run();const q=await db.prepare("SELECT c FROM errq WHERE r=? AND d=?").bind(rid,d).first();
  if(q&&q.c>PER_DAY)return J({ok:0,limit:1});
  const ver=S(b.v,20),pg=S(b.p,40),kind=S(b.k,12),stk=S(b.s,1500),src=S(b.f,160),scr=S(b.w,40),dv=dev(request.headers.get("user-agent"));
  const k=await hk([ver,pg,kind,msg,src].join("|"));
