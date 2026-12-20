@@ -128,7 +128,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none}
 #nav #nShow.pulse,#nav #goGame.pulse{animation:pls 1s ease-in-out infinite}@keyframes pls{0%,100%{transform:scale(1);box-shadow:0 3px 10px rgba(60,40,20,.2)}50%{transform:scale(1.08);box-shadow:0 0 0 6px rgba(160,140,240,.45)}}
 #point{position:absolute;font-size:30px;color:#FF8FA8;text-shadow:0 2px 6px rgba(0,0,0,.35),0 0 0 #fff;z-index:9;display:none;animation:tapH 1s ease-in-out infinite;pointer-events:none}
 .dress #sheet{height:46%;max-height:46%}.dress #grow,.dress #side,.dress #bub,.dress #point{opacity:0;pointer-events:none}.dress #scrim{background:transparent}
-#grow #gl{font-size:13.5px}#grow #gl b{font-size:14.5px}#grow .r .w{font-size:14px;font-weight:800;color:#2F7DB8}
+#grow #gh{margin-top:6px;font-size:12.5px;line-height:1.35;color:#3E7A4C;font-weight:700;background:linear-gradient(90deg,rgba(124,192,106,.18),rgba(124,192,106,.05));border-radius:10px;padding:5px 9px;word-break:keep-all}#grow #gh b{font-size:12.5px;color:#2E6B3C}#grow #gh .ar{color:#7CC06A;font-size:10px}#grow #gh.pop{animation:ghP .5s ease-out}@keyframes ghP{from{opacity:0}to{opacity:1}}#grow #gl{font-size:13.5px}#grow #gl b{font-size:14.5px}#grow .r .w{font-size:14px;font-weight:800;color:#2F7DB8}
 #gr img.fc{width:30px;height:30px;background:#E8F4E0;border-radius:50%;padding:2px}
 .flow b{font-size:12.5px}
 .vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.vgrid .vc.wide{grid-column:auto}.vgrid .vc .th,.vgrid .vc.wide .th{aspect-ratio:3/4;border-radius:14px}.vgrid .vc .nm{font-size:11.5px;padding:12px 6px 5px}.vgrid .vc .fc{width:28px;height:28px;left:4px;top:4px;padding:2px}.vgrid .vc .gt{height:28px;right:4px;bottom:4px}.vgrid .vc .cnd{font-size:11.5px;margin-top:3px}.vgrid .cnd small{font-size:9.5px}.vgrid .vc.lock .th:after{font-size:13px;right:5px;top:5px}
@@ -328,7 +328,7 @@ input[type=range]::-webkit-slider-runnable-track{-webkit-appearance:none;height:
 </style><style>.dstar{display:block;font-size:11px;letter-spacing:1px;color:#FFD84D;text-shadow:0 1px 3px rgba(0,0,0,.6);margin-top:1px}.dstar i{font-style:normal;color:rgba(255,255,255,.35)}</style></head><body><div id="bgfill"></div><div id="ph">
 <img id="bgimg" alt=""><div id="tod"></div>
 <div id="top"><h1><img id="topLogo" alt="연근이 키우기"><small id="ver"></small></h1><div class="chip" id="drops">💧 0</div><div class="chip" id="news" style="position:relative">📢<i id="newsDot" style="display:none;position:absolute;right:3px;top:3px;width:8px;height:8px;border-radius:50%;background:#E0607A"></i></div><div class="chip" id="toIntro" title="첫 화면" aria-label="첫 화면">🚪</div><div class="chip" id="cfg">⚙️</div><div class="chip" id="dev" style="display:none">🛠</div></div>
-<div id="grow" data-sfx="open"><div class="r"><span id="gl"></span><span id="gp" class="w"></span></div><div class="bar"><i id="gb"></i></div></div>
+<div id="grow" data-sfx="open"><div class="r"><span id="gl"></span><span id="gp" class="w"></span></div><div class="bar"><i id="gb"></i></div><div id="gh"></div></div>
 <div id="bub">오늘도 와줬네!</div>
 <div id="rays"></div><div id="sh"></div><div id="yg"><div id="glow"></div><div id="in"></div><div id="cov"></div></div><div id="gdots"></div><div id="ghint">✨</div>
 <div id="side"><button class="rb" id="shopBtn" data-sfx="open" style="display:none"></button><button class="rb" id="snap">📸<small>사진</small></button><button class="rb" id="alb">🖼<small>앨범</small></button><button class="rb" id="dia" style="display:none">📔</button><button class="rb" id="tourB" style="display:none">🎫<small>투어</small></button><button class="rb" id="rankB" style="display:none" data-sfx="open">🏆<small>순위</small></button></div>
@@ -345,7 +345,7 @@ input[type=range]::-webkit-slider-runnable-track{-webkit-appearance:none;height:
 <div id="shade"></div><div id="flash"></div><div id="msg"></div><div id="err"></div>
 <audio id="bgm" src="bgm_home2.mp3" loop preload="auto" playsinline></audio>
 </div>
-<script src="common.js?v=f556f5fd"></script>
+<script src="common.js?v=66d240ee"></script>
 <script>if(typeof YG==="undefined"){try{if(!sessionStorage.getItem("ygRL")){sessionStorage.setItem("ygRL","1");location.replace(location.pathname+"?r="+Date.now()+location.hash)}}catch(_){}throw new Error("YG 불러오기 실패")}try{sessionStorage.removeItem("ygRL")}catch(_){}
 
 onerror=(m,s,l)=>{const e=document.getElementById("err");e.style.display="block";e.textContent="오류: "+m+" ("+l+")"};
@@ -419,6 +419,7 @@ function growUI(total){try{shopUI()}catch(e){}const tot=total==null?S.total:tota
  else{const a=cur.at,left=Math.max(0,nx.at-tot);$("gl").innerHTML=S.view!=null?`<b>${((YG.STAGES[S.view]||{}).n)||cur.n}</b> <span style="color:#C9B193">· 미리보기</span>`:`${cur.icon} ${cur.n} <span style="color:#C9B193">→</span> <b>${YG.nxLb(S)}</b>`;
   {const wv=YG.waitShow(S),fee=wv?(YG.VFEE[wv.venue]||0):0,w=Math.max(0,tot-a);if(wv){$("gl").innerHTML=`<b>${cur.icon} ${cur.n}</b>`;$("gp").textContent=w>=fee?"🎤 공연장 가기!":"💧 "+(fee-w)+" 더";$("gb").style.width=Math.min(100,w/Math.max(1,fee)*100)+"%"}else{$("gp").textContent=left?"💧 "+left:"💧 준비 완료!";$("gb").style.width=Math.min(100,(tot-a)/(nx.at-a)*100)+"%"}}
 }
+ try{const VN=v=>((YG.DIARY||{})[v]||{}).t||v;let h="";const nx2=YG.next(S);if(S.view!=null)h="";else if(!nx2){const TL=YG.TOUR,td=((S.tour||{}).done)||[],k=TL.findIndex((_,i)=>!td.includes(i));if(S.ending&&k>=0)h=`🎤 오늘의 무대 <b>${TL[k].c}</b> · <b>공연하기</b>를 눌러요`;else if(S.ending)h=`👕 코스튬·배경 모으기 → <b>도감</b> 채우기`;}else{const wv=YG.waitShow(S),cur2=YG.LEVELS[S.lv];if(wv){const fee=YG.VFEE[wv.venue]||0,w=Math.max(0,S.total-cur2.at);h=w>=fee?`🎤 <b>${VN(wv.venue)}</b> 열림! · <b>공연하기</b>를 눌러요`:`💧 <b>${(fee-w).toLocaleString()}방울</b> 더 → <b>${VN(wv.venue)}</b> 공연 · <b>물 주기</b>로 모아요`}else{const left=Math.max(0,nx2.at-S.total);h=left?`💧 <b>${left.toLocaleString()}방울</b> 더 → <b>${YG.nxLb(S)}</b> · <b>물 주기</b>로 모아요`:`✨ 물방울 다 모았어요! 연근이가 곧 자라요`}}const g=$("gh");if(g){if(g._h!==h){g._h=h;g.innerHTML=h?`<span class="ar">▶</span> ${h}`:"";g.classList.remove("pop");void g.offsetWidth;if(h)g.classList.add("pop")}g.style.display=h?"":"none"}}catch(e){}
  $("nItems").innerHTML='<i>👕</i>코스튬'+(S.lastNew&&S.lastNew.length?'<span class="dot"></span>':"");
  $("nBgs").innerHTML='<i>🏞</i>배경'+(bgNew().length?'<span class="dot"></span>':"");YG.emojify&&YG.emojify($("nBgs"));
  $("nShow").classList.toggle("pulse",!!S.hint);diaryUI();placePoint()}
