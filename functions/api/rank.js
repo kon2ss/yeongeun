@@ -36,7 +36,7 @@ export async function onRequestPost({request,env:E0}){const RL=await relay(reque
   return J({ok:1,list:L})}
  const uid=String(b.uid||"");if(!/^[a-z0-9]{12,40}$/.test(uid))return J({err:"uid"},400);
  const now=Date.now();
- if(b.name!=null){const n=okName(b.name);if(!n)return J({err:"name"},400);if(vipName(n)&&!(await vipOk(b.vip)))return J({err:b.vip==null?"vip":"vipbad"},403);await env.DB.prepare("INSERT INTO us(uid,name,t) VALUES(?,?,?) ON CONFLICT(uid) DO UPDATE SET name=excluded.name,t=excluded.t").bind(uid,n,now).run()}
+ if(b.name!=null){const n=okName(b.name);if(!n)return J({err:"name"},400);if(vipName(n)&&!(await vipOk(b.vip)))return J({err:b.vip==null?"vip":"vipbad"},403);if(!vipName(n)){const k=n.toLowerCase().replace(/\s/g,"");const d=await env.DB.prepare("SELECT 1 FROM us WHERE lower(replace(name,' ',''))=? AND uid<>? LIMIT 1").bind(k,uid).first();if(d)return J({err:"dup"},409)}await env.DB.prepare("INSERT INTO us(uid,name,t) VALUES(?,?,?) ON CONFLICT(uid) DO UPDATE SET name=excluded.name,t=excluded.t").bind(uid,n,now).run()}
  if(b.score!=null){
   const sc=Math.floor(+b.score),dur=+b.dur,ph=Math.floor(+b.ph||0);
   if(!(sc>0&&sc<1e6&&dur>=5&&dur<=7200&&ph>=0&&ph<=8))return J({err:"range"},400);
