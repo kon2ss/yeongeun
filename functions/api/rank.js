@@ -10,7 +10,7 @@ async function init(db){if(READY.has(db))return;await db.batch([db.prepare("CREA
 function okName(n){n=(n||"").trim();if(n.length<2||n.length>8)return null;const l=n.toLowerCase().replace(/[\s0-9_.\-]/g,"").replace(/[ㅣ]/g,"");if(BAD.some(b=>l.includes(b)))return null;if(!/^[0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣ _.\-]+$/.test(n))return null;return n}
 // 연정 본인 이름("연정", "연정 공식" 등)은 비밀 코드가 있어야 씀 — 코드는 해시로만 보관
 const VIPH="fee5b390df1dcd5c3262907103964273b984fdb1fb79cea36bb62ed78d595780";
-function vipName(n){const k=n.toLowerCase().replace(/[^가-힣a-z]/g,"");return k==="연정"||k==="연정이"||k==="yeonjeong"||(/연정|yeonjeong/.test(k)&&/공식|본인|진짜|official|real/.test(k))}
+function vipName(n){const k=n.toLowerCase().replace(/[^가-힣a-z]/g,"");return k==="연정"||k==="연정이"||k==="연돌이"||k==="연돌"||k==="yeonjeong"||(/연정|yeonjeong/.test(k)&&/공식|본인|진짜|official|real/.test(k))}
 async function vipOk(c){if(c==null)return false;const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("yg-vip:"+String(c).replace(/\s/g,"")));return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("")===VIPH}
 function dayStart(t){const d=new Date(t+9*3600e3);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-9*3600e3}
 async function board(db,uid,kind,now){
