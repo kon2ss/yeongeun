@@ -1,13 +1,13 @@
 const PROD="https://yeongeun.pages.dev";function pick(request,e){const g=request.headers.get("x-yg-gift")==="1";return {DB:(g&&e.GIFT_DB)||e.DB,ADMIN_KEY:e.ADMIN_KEY,_g:g}}
 async function relay(request,e){if(e.DB||e.GIFT_DB)return null;const u=new URL(request.url),h=new Headers(request.headers);h.set("x-yg-gift","1");h.delete("host");return fetch(PROD+u.pathname+u.search,{method:request.method,headers:h,body:request.method==="GET"?undefined:await request.text()})}
 // 연근이 키우기 순위 (물 주기 한 판 최고 점수) — Cloudflare Pages Functions + D1(바인딩 이름 DB)
-const BAD=["시발","씨발","ㅅㅂ","병신","ㅂㅅ","좆","존나","개새","새끼","fuck","shit","bitch","섹스","sex","년아","니애미","느금"];
+const BAD=["시발","씨발","씨바","시바","씨빨","시빨","씨팔","시팔","ㅅㅂ","ㅆㅂ","병신","븅신","빙신","ㅂㅅ","ㅄ","좆","존나","졸라","ㅈㄴ","지랄","ㅈㄹ","개새","개색","개쌔","새끼","쌔끼","섹스","보지","자지","미친놈","미친년","염병","니애미","니미","애미","애비","엠창","느금","ㄴㄱㅁ","년아","닥쳐","꺼져","일베","운지","틀딱","한남충","김치녀","fuck","fck","fuk","shit","bitch","sex","porn","dick","pussy","nigg","fag"];
 const J=(o,s=200)=>new Response(JSON.stringify(o),{status:s,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store"}});
 function week(t){const d=new Date(t+9*3600e3);const wd=(d.getUTCDay()+6)%7;const m=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()-wd));return m.toISOString().slice(0,10)}
 function nextMon(t){const d=new Date(week(t)+"T00:00:00Z");return d.getTime()+7*864e5-9*3600e3}
 const READY=new WeakSet();
 async function init(db){if(READY.has(db))return;await db.batch([db.prepare("CREATE TABLE IF NOT EXISTS sc(uid TEXT,score INTEGER,wk TEXT,t INTEGER)"),db.prepare("CREATE INDEX IF NOT EXISTS sc_wk ON sc(wk,score)"),db.prepare("CREATE INDEX IF NOT EXISTS sc_uid ON sc(uid,t)"),db.prepare("CREATE TABLE IF NOT EXISTS us(uid TEXT PRIMARY KEY,name TEXT,t INTEGER)")]);READY.add(db)}
-function okName(n){n=(n||"").trim();if(n.length<2||n.length>8)return null;const l=n.toLowerCase().replace(/\s/g,"");if(BAD.some(b=>l.includes(b)))return null;if(!/^[0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣ _.\-]+$/.test(n))return null;return n}
+function okName(n){n=(n||"").trim();if(n.length<2||n.length>8)return null;const l=n.toLowerCase().replace(/[\s0-9_.\-]/g,"").replace(/[ㅣ]/g,"");if(BAD.some(b=>l.includes(b)))return null;if(!/^[0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣ _.\-]+$/.test(n))return null;return n}
 function dayStart(t){const d=new Date(t+9*3600e3);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())-9*3600e3}
 async function board(db,uid,kind,now){
  const W=kind==="week"?["s.wk=?",[week(now)]]:kind==="day"?["s.t>=?",[dayStart(now)]]:["1=1",[]];const w2=W[0].replace("s.","");
