@@ -340,7 +340,7 @@ input[type=range]::-webkit-slider-runnable-track{-webkit-appearance:none;height:
 <div id="shade"></div><div id="flash"></div><div id="msg"></div><div id="err"></div>
 <audio id="bgm" src="bgm_home2.mp3" loop preload="auto" playsinline></audio>
 </div>
-<script src="common.js?v=d1dbaf49"></script>
+<script src="common.js?v=001d0f12"></script>
 <script>if(typeof YG==="undefined"){try{if(!sessionStorage.getItem("ygRL")){sessionStorage.setItem("ygRL","1");location.replace(location.pathname+"?r="+Date.now()+location.hash)}}catch(_){}throw new Error("YG 불러오기 실패")}try{sessionStorage.removeItem("ygRL")}catch(_){}
 
 onerror=(m,s,l)=>{const e=document.getElementById("err");e.style.display="block";e.textContent="오류: "+m+" ("+l+")"};
@@ -457,7 +457,7 @@ const bgm=$("bgm");bgm.volume=.85;let bgB=null,bgS=null,bgWant=false;const BGEL=
 (function(){if(BGEL)return;const u=bgm.getAttribute("src")||"";const dec=buf=>{const ac=YG.ctx();if(!ac)return;try{const p=ac.decodeAudioData(buf,b=>{bgB=b;if(bgWant){bgm.pause();bgmOn()}},()=>{});if(p&&p.catch)p.catch(()=>{})}catch(e){}};
  try{if(u.startsWith("data:")){const s=atob(u.slice(u.indexOf(",")+1)),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);setTimeout(()=>dec(a.buffer),0)}
  else{const x=new XMLHttpRequest();x.open("GET",u);x.responseType="arraybuffer";x.onload=()=>{if(x.response&&x.response.byteLength)dec(x.response)};x.send()}}catch(e){}})();
-let bgG=null;function bgmOn(){bgWant=true;if(S.mute||G||!introDone||!S.tutDone&&!S.total&&!(S.shown||[]).length)return;if(BGEL){if(!bgm._s){bgm._s=1;bgm.src="bgm_home_s.mp3";bgm.loop=true}if(bgm.paused){try{const p=bgm.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}return}if(bgB){const ac=YG.ctx();if(!ac||bgS)return;bgS=YG.loopSrc(ac,bgB,"bgm_home");const g=ac.createGain();g.gain.setValueAtTime(0,ac.currentTime);g.gain.linearRampToValueAtTime(.85*YG.MV(),ac.currentTime+1.8);bgG=g;bgS.connect(g);g.connect(ac.destination);bgS.start();return}}
+let bgG=null;function bgmOn(){bgWant=true;if(window._credOn)return;if(S.mute||G||!introDone||!S.tutDone&&!S.total&&!(S.shown||[]).length)return;if(BGEL){if(!bgm._s){bgm._s=1;bgm.src="bgm_home_s.mp3";bgm.loop=true}if(bgm.paused){try{const p=bgm.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}return}if(bgB){const ac=YG.ctx();if(!ac||bgS)return;bgS=YG.loopSrc(ac,bgB,"bgm_home");const g=ac.createGain();g.gain.setValueAtTime(0,ac.currentTime);g.gain.linearRampToValueAtTime(.85*YG.MV(),ac.currentTime+1.8);bgG=g;bgS.connect(g);g.connect(ac.destination);bgS.start();return}}
 addEventListener("ygctxreset",()=>{try{bgS&&bgS.disconnect()}catch(e){}bgS=null;bgG=null;if(bgWant&&!S.mute)setTimeout(()=>{try{bgmOn()}catch(e){}},350)});function bgmOff(){if(bgS){const s0=bgS,g0=bgG,ac=YG.ctx();try{g0.gain.cancelScheduledValues(ac.currentTime);g0.gain.setValueAtTime(g0.gain.value,ac.currentTime);g0.gain.linearRampToValueAtTime(0,ac.currentTime+.3);setTimeout(()=>{try{s0.stop()}catch(e){}},330)}catch(e){try{s0.stop()}catch(_){}}}bgS=null;bgm.pause()}
 let DEVOK=(()=>{try{return !/^https?:$/.test(location.protocol)||localStorage.getItem("ygDevOK2")==="1"}catch(e){return false}})();if(!DEVOK&&S.dev){S.dev=false;YG.save(S)}
 function devChip(){$("dev").style.display=S.dev&&DEVOK?"":"none";try{$("ver").textContent=YG.VER+(S.dev?" · 개발자":"")}catch(e){}}devChip();
