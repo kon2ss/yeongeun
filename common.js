@@ -25,7 +25,9 @@ const YGZ=(function(){const LW=430,LH=Math.round(LW/.462),de=document.documentEl
  const toL=(X,Y)=>Z.th===-90?[Z.W-Y,X-Z.ox]:Z.th===90?[Y,Z.H-X]:[(X-Z.ox)/Z.s,(Y-Z.oy)/Z.s];
  const toS=(x,y)=>Z.th===-90?[Z.ox+y,Z.W-x]:Z.th===90?[Z.H-y,x]:[x*Z.s+Z.ox,y*Z.s+Z.oy];
  function calc(){const W=rW(),H=rH();if(!W||!H)return {on:false,key:"off"};if(W>H&&isPh()){const i=getIns(),a=ang(),T=Math.round(a===90?i.l:i.r),Wl=H,Hl=W-T,th=a===90?-90:90;return {on:true,mode:"rot",th,W:Wl,H:Hl,s:1,ox:a===90?T:0,oy:0,key:"rot"+W+"x"+H+"@"+a+"-"+T}}if(W>H){const i=getIns(),aw=Math.max(50,W-i.l-i.r),ah=Math.max(50,H-i.t-i.b),s=Math.min(aw/LW,ah/LH);return {on:true,mode:"z",W:LW,H:LH,s,ox:i.l+(aw-LW*s)/2,oy:i.t+(ah-LH*s)/2,key:"z"+W+"x"+H+"@"+s.toFixed(4)}}
-  if(SA){let t=getIns().t;if(t<20){let sh=0;try{sh=Math.max(screen.height,screen.width)}catch(e){}t=sh>=812?59:20}t=Math.round(t);return {on:true,mode:"sb",W,H:H-t,s:1,ox:0,oy:t,key:"sb"+W+"x"+H+"-"+t}}
+  if(SA){let t=getIns().t;if(t<20){let sh=0,ih=0;try{sh=Math.max(screen.height,screen.width);ih=Math.max(W,H)}catch(e){}
+   // 안전영역 값이 0일 때: 화면이 상태표시줄 밑까지 꽉 차 있을 때만(아이폰 홈 화면 앱) 기본값을 씀. 듀오 바깥 화면·안드로이드 홈 화면 앱처럼 상태표시줄이 이미 화면 밖이면 0 그대로 → 위 검은 띠 없음
+   const under=sh>0&&ih>0&&Math.abs(sh-ih)<=2;t=under?(sh>=812?59:20):0}t=Math.round(t);return {on:true,mode:"sb",W,H:H-t,s:1,ox:0,oy:t,key:"sb"+W+"x"+H+"-"+t}}
   return {on:false,key:"off"}}
  // CSS 안의 vw·vh·안전영역 값을 맞춘 화면 기준 px로 바꾸고, 화면 크기 조건(@media)도 그 기준으로 맞춤
  let recs=[],done=new WeakSet();const RX=/(-?\d*\.?\d+)(?:s|l|d)?v(w|h|min|max)\b/g,EXA=/env\(\s*safe-area-inset-(?:top|bottom|left|right)\s*(?:,[^()]*)?\)/g,EXT=/env\(\s*safe-area-inset-top\s*(?:,[^()]*)?\)/g;
@@ -378,6 +380,8 @@ const NEWS=[
    {v:"v1.0.0",d:"12월 20일",t:"연근이 키우기 정식 출시",b:"연근이 키우기가 정식으로 문을 열었어요! 작은 씨앗을 물방울로 키워 꿈의 무대까지 함께 가 주세요. 앞으로 새로운 소식은 여기에서 알려 드릴게요."}];
 // 개발 기록 (정식 출시 전, 개발자 메뉴에서만 보여요) — 최신이 위
 const DEVNEWS=[
+ {v:"v1.0.3",d:"12월 21일",t:"물 주기 배속",b:"엔딩을 본 뒤에는 물 주기 시작 화면에 ⚡ 배속 버튼이 생겨요. 누를 때마다 꺼짐 → 1.5배 → 2배로 바뀌어요. 공연의 배속처럼 한 판이 더 빨리 끝나요."},
+ {v:"v1.0.3",d:"12월 21일",t:"홈 화면 앱 위쪽 검은 띠 없애기",b:"홈 화면에 추가해서 열었을 때, 듀오 바깥 화면이나 안드로이드에서 화면 위에 검은 띠가 생기던 것을 고쳤어요. 상태표시줄이 화면을 가릴 때만 그만큼 비워 둬요."},
  {v:"v1.0.3",d:"12월 21일",t:"물 주기가 더 부드러워졌어요",b:"물 주기 중 화면이 뚝뚝 끊기던 원인을 찾아 고쳤어요.<br>· 매 순간 물받이 위치를 새로 재던 걸, 한 번 재 두고 움직인 만큼만 더해서 쓰게 했어요<br>· 물방울 하나만 움직여도 화면 전체를 다시 확인하던 부분을 없앴어요<br>· 통이 출렁이거나 점수가 통통 튀는 효과를 다시 틀 때 화면 배치를 억지로 다시 계산하지 않게 했어요<br>· 떨어지는 물방울·아이템 그림 93장을 미리 풀어 둬서 처음 나올 때 멈칫하지 않아요"},
  {v:"v3.8.66",d:"12월 16일",t:"더 길어진 여정",b:"꿈의 무대까지 가는 길이 조금 더 길어졌어요. 그만큼 연근이와 함께하는 시간이 늘어나요. 일기와 안내 글도 문장이 어색하게 끊기지 않게 다듬었어요."},
  {v:"v3.8.53",d:"12월 16일",t:"새 공연곡과 음악 듣기",b:"돔 공연곡과 엔딩곡, 앙코르 투어 공연곡이 모두 새 곡으로 바뀌었어요. 첫 화면에도 잔잔한 배경음이 흘러요. 공연장 화면의 '음악 듣기'에서 한 번 마친 공연의 곡을 처음부터 끝까지 들을 수 있어요. 효과음도 더 부드럽게 다듬었어요."},
