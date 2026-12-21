@@ -732,9 +732,14 @@ function tutMaybe(){try{if(localStorage.getItem("ygTut"))return;const S=YG.load(
   else if(step===2){tm+=.1;if(tm>1&&bads.length<2&&tm>1+bads.length*1.6)bads.push(drop(true));if(bads.length===2&&bads.every(o=>!items.includes(o)||o.y>ph.clientHeight)){step=3;tm=0;say("준비 끝! 이제 진짜 시작이에요","물방울을 모아 연근이를 키워 줘요");hearts=3;setHearts();try{YG.sfx("sparkle")}catch(e){}}}
   else if(step===3){tm+=.1;if(tm>2.2)finish(false)}
  },100)}
-</script><script>function showStart(){try{const o=document.getElementById("stImg");if(o)o.remove();const m=document.createElement("img");m.id="stImg";m.src="t_start.webp";m.alt="";document.body.appendChild(m);setTimeout(()=>m.remove(),1800);if(MODE==="expert"){const g=document.createElement("div");g.id="xpG";g.innerHTML='<span class="xpB"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>전문가 모드</span>';document.body.appendChild(g);setTimeout(()=>g.remove(),1900)}try{YG.sfx("unlock")}catch(e){}}catch(e){}}(function(){const p=new Image();p.src="t_start.webp";const b=new Image();b.src="ui_bubble.webp"})()</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "be31db282e5a4157b968fd70df137db2"}'>
+</script><script>function showStart(){try{const o=document.getElementById("stImg");if(o)o.remove();const m=document.createElement("img");m.id="stImg";m.src="t_start.webp";m.alt="";document.body.appendChild(m);setTimeout(()=>m.remove(),1800);if(MODE==="expert"){const g=document.createElement("div");g.id="xpG";g.innerHTML='<span class="xpB"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>전문가 모드</span>';document.body.appendChild(g);setTimeout(()=>g.remove(),1900)}try{YG.sfx("unlock")}catch(e){}}catch(e){}}(function(){const p=new Image();p.src="t_start.webp";const b=new Image();b.src="ui_bubble.webp"})()
 // :has() 선택자는 물주기 중 물방울이 움직일 때마다 화면 전체 스타일을 다시 계산하게 해서 프레임이 끊김 → 같은 효과를 클래스로
-(function(){const ov=document.getElementById("ov"),ph=document.getElementById("ph"),rs=document.getElementById("result");if(!ov||!ph)return;
+;(function(){const ov=document.getElementById("ov"),ph=document.getElementById("ph"),rs=document.getElementById("result");if(!ov||!ph)return;
  const f1=()=>ph.classList.toggle("ovOn",!(ov.getAttribute("style")||"").includes("none")),f2=()=>{if(rs)ov.classList.toggle("hasRes",rs.childNodes.length>0)};
  f1();f2();new MutationObserver(f1).observe(ov,{attributes:true,attributeFilter:["style"]});if(rs)new MutationObserver(f2).observe(rs,{childList:true})})();
-</script><!-- End Cloudflare Web Analytics --></body></html>
+
+// 그림 미리 풀어두기: 물방울·아이템 그림(i_*.webp)을 처음 떨어질 때 푸느라 끊기지 않게, 게임 화면이 열리면 한가할 때 미리 디코딩
+;(function(){const go=()=>{try{const names=new Set();const E=(window.YG&&YG.EMO)||{};for(const v of Object.values(E))names.add(String(v).split(":")[0]);window._warm=[];
+ for(const n of names){const im=new Image();im.src="i_"+n+".webp";window._warm.push(im);if(im.decode)im.decode().catch(()=>{})}}catch(_){}};
+ (window.requestIdleCallback?requestIdleCallback(go,{timeout:2500}):setTimeout(go,800))})();
+</script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "be31db282e5a4157b968fd70df137db2"}'></script><!-- End Cloudflare Web Analytics --></body></html>
